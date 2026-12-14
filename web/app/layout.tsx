@@ -4,6 +4,8 @@ import "./globals.css";
 import { meta } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
 import EntitySearch from "@/components/EntitySearch";
+import NavLinks from "@/components/NavLinks";
+import { RouteTracker } from "@/components/BackLink";
 import { entities } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -12,14 +14,6 @@ export const metadata: Metadata = {
     "Serie histórica 2012–2026 de las clasificaciones de riesgo publicadas por la SBS: 6 clasificadoras, más de 100 entidades.",
 };
 
-const NAV = [
-  ["/", "Panorama"],
-  ["/entidades", "Entidades"],
-  ["/comparar", "Comparar"],
-  ["/clasificadoras", "Clasificadoras"],
-  ["/transiciones", "Transiciones"],
-  ["/metodologia", "Metodología"],
-] as const;
 
 // Evita el parpadeo: fija el tema antes de pintar.
 const themeScript = `try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}`;
@@ -38,19 +32,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="block text-[15px] font-semibold tracking-tight">Clasificaciones de riesgo</span>
               <span className="block text-xs text-ink-2">Sistema financiero y de seguros del Perú · 2012–2026</span>
             </Link>
-            <nav className="flex flex-wrap gap-1 text-sm">
-              {NAV.map(([href, label]) => (
-                <Link key={href} href={href} className="rounded-md px-2.5 py-1.5 text-ink-2 hover:bg-surface-2 hover:text-ink">
-                  {label}
-                </Link>
-              ))}
-            </nav>
+            <NavLinks />
             <div className="ml-auto flex items-center gap-2">
               <EntitySearch entidades={lista} />
               <ThemeToggle />
             </div>
           </div>
         </header>
+        <RouteTracker />
         <main className="mx-auto max-w-7xl px-5 py-8">{children}</main>
         <footer className="border-t border-line">
           <div className="mx-auto max-w-7xl space-y-1 px-5 py-6 text-xs text-ink-2">

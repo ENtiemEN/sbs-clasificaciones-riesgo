@@ -65,11 +65,12 @@
   --series-7: #9887ef;
   --series-8: #eb6263;
 
-  --ord-5: #cce3fd;
-  --ord-4: #84b9f3;
+  /* A (5) = azul profundo, E (1) = el más claro: A nunca se confunde con "vacío" */
+  --ord-5: #1757ac;
+  --ord-4: #2370cd;
   --ord-3: #519ced;
-  --ord-2: #2370cd;
-  --ord-1: #1757ac;
+  --ord-2: #84b9f3;
+  --ord-1: #cce3fd;
   --seq-0: #1d2533;
   --seq-1: #9dc8f7;
   --seq-ink-hi: #0b0b0b;

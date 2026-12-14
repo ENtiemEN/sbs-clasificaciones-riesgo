@@ -21,6 +21,7 @@ def test_cambios_y_validacion_contra_flechas():
     assert list(c["escalones"].dropna()) == [1, 1, -1]
     v = analytics.validar_contra_sbs(c)
     assert v["comparables"] == 3 and v["tasa"] == 1.0
+    assert v["cambios_publicados"] == 3 and v["cambios_detectados"] == 3 and v["cambios_coinciden"] == 3
 
 
 def test_hueco_no_es_consecutivo():

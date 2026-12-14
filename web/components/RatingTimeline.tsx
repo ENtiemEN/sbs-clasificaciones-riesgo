@@ -28,8 +28,8 @@ export default function RatingTimeline({
   );
 
   const option: EChartsOption = {
-    grid: { left: 44, right: etiquetasFinales ? 128 : 20, top: 16, bottom: 40 },
-    legend: series.length > 1 && !etiquetasFinales ? { bottom: 0, icon: "roundRect", itemWidth: 14, itemHeight: 4, textStyle: { color: "var(--ink-2)" } } : undefined,
+    grid: { left: 44, right: etiquetasFinales ? 128 : 20, top: 24, bottom: 40 },
+    legend: series.length > 1 && !etiquetasFinales ? { data: series.map((s) => s.nombre), bottom: 0, icon: "roundRect", itemWidth: 14, itemHeight: 4, textStyle: { color: "var(--ink-2)" } } : undefined,
     tooltip: {
       ...tooltipBase,
       trigger: "axis",
@@ -82,7 +82,11 @@ export default function RatingTimeline({
         itemStyle: { color: s.color, borderColor: "var(--surface)", borderWidth: 2 },
         emphasis: { focus: "series" as const },
         labelLayout: { moveOverlap: "shiftY" as const },
-        endLabel: etiquetasFinales
+        // Una serie de un solo punto no tiene "final": se etiqueta el propio punto.
+        label: etiquetasFinales && s.puntos.length === 1
+          ? { show: true, position: "right" as const, formatter: () => s.nombre, color: "var(--ink)", fontSize: 12 }
+          : undefined,
+        endLabel: etiquetasFinales && s.puntos.length > 1
           ? { show: true, color: "var(--ink)", formatter: () => s.nombre, distance: 8, fontSize: 12 }
           : undefined,
       })),

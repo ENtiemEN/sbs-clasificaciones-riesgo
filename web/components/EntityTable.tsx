@@ -51,6 +51,9 @@ export default function EntityTable({ filas, tipos }: { filas: FilaEntidad[]; ti
     );
   }, [filas, q, tipo, soloVigentes, orden]);
 
+  // Oculta columnas de clasificadoras sin ninguna nota en la vista filtrada (p. ej. Class, que ya no publica).
+  const columnas = ECR_ORDEN.filter((c) => vista.some((f) => f.ultimas[c]));
+
   const sel = "rounded-md border border-line bg-surface px-3 py-1.5 text-sm";
   return (
     <div>
@@ -76,7 +79,7 @@ export default function EntityTable({ filas, tipos }: { filas: FilaEntidad[]; ti
           <thead>
             <tr className="text-left text-xs text-ink-2">
               <th className="px-3 py-2 font-medium">Entidad</th>
-              {ECR_ORDEN.map((c) => <th key={c} className="px-3 py-2 font-medium whitespace-nowrap">{ECR_NOMBRE[c]}</th>)}
+              {columnas.map((c) => <th key={c} className="px-3 py-2 font-medium whitespace-nowrap">{ECR_NOMBRE[c]}</th>)}
               <th className="px-3 py-2 font-medium">Trayectoria 2012–2026</th>
               <th className="px-3 py-2 font-medium">Tendencia 2 años</th>
             </tr>
@@ -91,7 +94,7 @@ export default function EntityTable({ filas, tipos }: { filas: FilaEntidad[]; ti
                     {!f.vigente && ` · hasta ${etiquetaPeriodo(f.hasta)}`}
                   </div>
                 </td>
-                {ECR_ORDEN.map((c) => (
+                {columnas.map((c) => (
                   <td key={c} className="border-t border-line px-3 py-2">
                     {f.ultimas[c] ? <Nota nota={f.ultimas[c]} /> : <span className="text-ink-3">·</span>}
                   </td>

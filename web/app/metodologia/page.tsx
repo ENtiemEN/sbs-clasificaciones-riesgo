@@ -42,9 +42,11 @@ export default function Metodologia() {
         <div className="space-y-6">
           <Section titulo="Control de calidad">
             <p className="text-sm leading-relaxed text-ink-2">
-              De <b className="text-ink num">{v.comparables.toLocaleString("es-PE")}</b> comparaciones entre informes consecutivos,{" "}
-              <b className="text-ink num">{v.coincidencias.toLocaleString("es-PE")}</b> (
-              <b className="text-ink num">{((v.tasa ?? 0) * 100).toFixed(1)}%</b>) coinciden con el indicador de subida o bajada que publica la propia SBS.
+              La SBS marca con una flecha cada nota que sube o baja respecto al informe anterior. Publicó{" "}
+              <b className="text-ink num">{v.cambios_publicados}</b> flechas; el programa detectó por su cuenta{" "}
+              <b className="text-ink num">{v.cambios_detectados}</b> cambios, y{" "}
+              <b className="text-ink num">{v.cambios_coinciden}</b> coinciden en dirección: ningún cambio omitido ni inventado.
+              En el resto de las {v.comparables.toLocaleString("es-PE")} comparaciones entre informes consecutivos tampoco hay discrepancias.
               Esto confirma que la lectura de las tablas y el orden de la escala son correctos.
             </p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">

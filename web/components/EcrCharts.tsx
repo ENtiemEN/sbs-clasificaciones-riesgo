@@ -59,20 +59,21 @@ export function Acuerdo({ ecrs, matriz }: { ecrs: string[]; matriz: { i: number;
       ...tooltipBase,
       formatter: (p) => {
         const d = (p as unknown as { data: { value: [number, number, number | null]; n: number } }).data;
-        const [i, j, v] = d.value;
+        const [i, j0, v] = d.value;
+        const j = j0 + 1;
         return v == null
           ? `${nombres[j]} · ${nombres[i]}<br/>Sin entidades en común`
           : `${nombres[j]} · ${nombres[i]}<br/><b>${v}%</b> de coincidencia exacta<br/><span style="color:var(--ink-2)">${d.n} pares entidad-semestre</span>`;
       },
     },
-    xAxis: { type: "category", data: nombres, axisLabel: { color: "var(--ink-2)", rotate: 30, interval: 0 }, axisLine: { show: false }, axisTick: { show: false }, splitArea: { show: false } },
-    yAxis: { type: "category", data: nombres, axisLabel: { color: "var(--ink-2)" }, axisLine: { show: false }, axisTick: { show: false } },
+    xAxis: { type: "category", data: nombres.slice(0, -1), axisLabel: { color: "var(--ink-2)", rotate: 30, interval: 0 }, axisLine: { show: false }, axisTick: { show: false }, splitArea: { show: false } },
+    yAxis: { type: "category", data: nombres.slice(1), axisLabel: { color: "var(--ink-2)" }, axisLine: { show: false }, axisTick: { show: false } },
     visualMap: { show: false, min: 0, max: 100, inRange: { color: ["var(--seq-0)", "var(--seq-1)"] } },
     series: [
       {
         type: "heatmap",
-        data: matriz.filter((m) => m.i !== m.j).map((m) => ({ value: [m.i, m.j, m.v], n: m.n, label: (m.v ?? 0) > 55 ? { color: "var(--seq-ink-hi)", textBorderWidth: 0 } : undefined })),
-        label: { show: true, formatter: (p) => { const v = (p.data as { value: (number | null)[] }).value[2]; return v == null ? "—" : `${v}%`; }, color: "var(--ink)", fontSize: 11, textBorderColor: "var(--surface)", textBorderWidth: 2 },
+        data: matriz.filter((m) => m.i < m.j).map((m) => ({ value: [m.i, m.j - 1, m.v], n: m.n, label: (m.v ?? 0) > 55 ? { color: "var(--seq-ink-hi)" } : undefined })),
+        label: { show: true, formatter: (p) => { const v = (p.data as { value: (number | null)[] }).value[2]; return v == null ? "—" : `${v}%`; }, color: "var(--ink)", fontSize: 12 },
         itemStyle: { borderColor: "var(--surface)", borderWidth: 2, borderRadius: 4 },
       },
     ],

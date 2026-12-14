@@ -76,7 +76,7 @@ export default function Clasificadoras() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section titulo="Cobertura en el tiempo" nota="Número de entidades clasificadas por cada ECR en cada informe semestral.">
+        <Section titulo="Cobertura en el tiempo" nota="Número de entidades clasificadas por cada ECR en cada informe semestral. Class & Asociados deja de publicar en 2023 y, desde entonces, buena parte de las entidades que clasificaba aparecen con Moody's Local.">
           <Cobertura periodos={periodos} series={cobertura} />
         </Section>
         <Section titulo="¿Cuánto discrepan?" nota="De las entidades evaluadas por dos o más clasificadoras, porcentaje cuyas notas no son idénticas.">

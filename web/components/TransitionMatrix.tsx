@@ -7,6 +7,7 @@ import type { Transition } from "@/lib/types";
 import { GRUPOS, LETRAS, SECTORES_PRINCIPALES, sectorCorto } from "@/lib/scale";
 
 const DESTINOS = [...LETRAS, "Sale"] as const;
+const MIN_CASOS = 20;
 
 export default function TransitionMatrix({ datos, anios }: { datos: Transition[]; anios: string[] }) {
   const [sector, setSector] = useState("");
@@ -42,7 +43,7 @@ export default function TransitionMatrix({ datos, anios }: { datos: Transition[]
       formatter: (p) => {
         const d = (p as unknown as { data: { value: [number, number, number | null]; n: number } }).data;
         const [j, i] = d.value;
-        return `Desde <b>${LETRAS[i]}</b> → ${DESTINOS[j] === "Sale" ? "<b>deja de figurar</b>" : `<b>${DESTINOS[j]}</b>`}<br/>${d.value[2] ?? 0}% · ${d.n} casos de ${totales[i]}`;
+        return `${totales[i] < MIN_CASOS ? '<span style="color:var(--ink-2)">Muestra pequeña</span><br/>' : ""}Desde <b>${LETRAS[i]}</b> → ${DESTINOS[j] === "Sale" ? "<b>deja de figurar</b>" : `<b>${DESTINOS[j]}</b>`}<br/>${d.value[2] ?? 0}% · ${d.n} casos de ${totales[i]}`;
       },
     },
     xAxis: {
@@ -56,7 +57,7 @@ export default function TransitionMatrix({ datos, anios }: { datos: Transition[]
     yAxis: {
       type: "category",
       inverse: true,
-      data: LETRAS.map((l, i) => `${l} · ${GRUPOS[l]} (${totales[i]})`),
+      data: LETRAS.map((l, i) => `${l} · ${GRUPOS[l]} (${totales[i]})${totales[i] < MIN_CASOS ? " *" : ""}`),
       axisLabel: { color: "var(--ink-2)" },
       axisLine: { show: false },
       axisTick: { show: false },
@@ -65,12 +66,18 @@ export default function TransitionMatrix({ datos, anios }: { datos: Transition[]
     series: [
       {
         type: "heatmap",
-        data: celdas.map((c) => ({ value: [c.j, c.i, c.pct], n: c.n, label: (c.pct ?? 0) > 55 ? { color: "var(--seq-ink-hi)", textBorderWidth: 0 } : undefined })),
+        data: celdas.map((c) => {
+          const pequena = totales[c.i] < MIN_CASOS;
+          return {
+            value: [c.j, c.i, c.pct],
+            n: c.n,
+            itemStyle: pequena ? { opacity: 0.35 } : undefined,
+            label: (c.pct ?? 0) > 55 && !pequena ? { color: "var(--seq-ink-hi)" } : undefined,
+          };
+        }),
         label: {
           show: true,
           color: "var(--ink)",
-          textBorderColor: "var(--surface)",
-          textBorderWidth: 2,
           formatter: (p) => {
             const v = (p.data as { value: (number | null)[] }).value[2];
             return v == null ? "—" : v === 0 ? "0" : `${v}%`;
@@ -116,6 +123,11 @@ export default function TransitionMatrix({ datos, anios }: { datos: Transition[]
         ))}
       </div>
       <Chart option={option} height={300} ariaLabel="Matriz de transición semestral entre letras de clasificación" />
+      {totales.some((t) => t > 0 && t < MIN_CASOS) && (
+        <p className="mt-2 text-xs text-ink-2">
+          * Fila atenuada: menos de {MIN_CASOS} casos en la selección. Los porcentajes son poco fiables con muestras tan pequeñas.
+        </p>
+      )}
     </div>
   );
 }

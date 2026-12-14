@@ -32,12 +32,12 @@ export default async function EntidadPage({ params }: PageProps<"/entidad/[id]">
   if (medianas.length) {
     series.push({
       id: "sector",
-      nombre: `Mediana ${sectorCorto(ent.tipo).toLowerCase()}`,
+      nombre: `Promedio ${sectorCorto(ent.tipo).toLowerCase()}`,
       color: "var(--ink-3)",
       dashed: true,
       puntos: medianas
         .filter((m) => rango.includes(m.periodo))
-        .map((m) => ({ c: "sector", p: m.periodo, n: notaDeRango(Math.round(m.mediana)), r: m.mediana, s: null })),
+        .map((m) => ({ c: "sector", p: m.periodo, n: `${notaDeRango(Math.round(m.media))} (${m.media.toFixed(1)})`, r: m.media, s: null })),
     });
   }
 
@@ -100,7 +100,7 @@ export default async function EntidadPage({ params }: PageProps<"/entidad/[id]">
 
       <Section
         titulo="Evolución de la clasificación"
-        nota={<>Eje vertical en escala ordinal de fortaleza financiera (A+ arriba). Cada línea es una clasificadora; la línea punteada es la mediana de su sector como referencia. Los rombos marcan notas especiales (p. ej. RET = clasificación retirada).</>}
+        nota={<>Eje vertical en escala ordinal de fortaleza financiera (A+ arriba). Cada línea es una clasificadora; la línea punteada es el promedio de su sector como referencia. Los rombos marcan notas especiales (p. ej. RET = clasificación retirada).</>}
       >
         <RatingTimeline series={series} periodos={rango} ariaLabel={`Serie de tiempo de las clasificaciones de ${ent.nombre}`} />
       </Section>

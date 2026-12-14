@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { ecrSlot, LETRA_VAR } from "@/lib/scale";
+import BackLink from "./BackLink";
 
 export function PageHeader({ titulo, bajada, children }: { titulo: string; bajada?: ReactNode; children?: ReactNode }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-3xl">
+        <BackLink />
         <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">{titulo}</h1>
         {bajada && <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{bajada}</p>}
       </div>

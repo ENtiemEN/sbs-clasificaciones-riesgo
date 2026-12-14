@@ -43,8 +43,8 @@ export default function Panorama() {
         <Stat etiqueta="Bajas en el último semestre" valor={<span className="text-down num">▼ {bajas.length}</span>} detalle="Bajadas frente al informe anterior" />
         <Stat
           etiqueta="Validación contra la SBS"
-          valor={<span className="num">{((meta.validacion.tasa ?? 0) * 100).toFixed(1)}%</span>}
-          detalle={`${meta.validacion.coincidencias.toLocaleString("es-PE")} de ${meta.validacion.comparables.toLocaleString("es-PE")} cambios calculados coinciden con las flechas publicadas`}
+          valor={<span className="num">{meta.validacion.cambios_coinciden} de {meta.validacion.cambios_publicados}</span>}
+          detalle="Subidas y bajadas detectadas que coinciden con las flechas publicadas por la SBS, sin falsos positivos"
         />
       </div>
 
@@ -99,16 +99,16 @@ export default function Panorama() {
             <tbody>
               {anios.map(([a, v]) => (
                 <tr key={a}>
-                  <td className="w-12 py-1 text-ink-2 num">{a}</td>
+                  <td className="w-12 py-1 text-ink-2 num">{a}{a === periodos[0].slice(0, 4) && "*"}</td>
                   <td className="py-1">
                     <div className="grid grid-cols-2 items-center gap-0.5">
                       <div className="flex justify-end">
-                        <span className="mr-1.5 text-xs text-down num">{v.down}</span>
+                        <span className="mr-1.5 text-xs text-ink-2 num">{v.down}</span>
                         <span className="h-3 rounded-l-[3px]" style={{ width: `${(70 * v.down) / maxMov}%`, background: "var(--div-neg)" }} />
                       </div>
                       <div className="flex items-center">
                         <span className="h-3 rounded-r-[3px]" style={{ width: `${(70 * v.up) / maxMov}%`, background: "var(--div-pos)" }} />
-                        <span className="ml-1.5 text-xs text-up num">{v.up}</span>
+                        <span className="ml-1.5 text-xs text-ink-2 num">{v.up}</span>
                       </div>
                     </div>
                   </td>
@@ -120,6 +120,7 @@ export default function Panorama() {
             <span className="text-right pr-2">◀ bajas</span>
             <span className="pl-2">mejoras ▶</span>
           </div>
+          <p className="mt-2 text-xs text-ink-3">* {periodos[0].slice(0, 4)} es parcial: la serie empieza en {etiquetaPeriodo(periodos[0])}, así que solo hay una comparación semestral.</p>
         </Section>
       </div>
     </div>

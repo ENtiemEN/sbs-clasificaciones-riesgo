@@ -50,7 +50,7 @@ export type Meta = {
   escala: { nota: string; rango: number; grupo: string }[];
   especiales: Record<string, string>;
   cobertura: ({ periodo: string; entidades: number; notas: number; con_informe: number } & Record<string, number | string>)[];
-  validacion: { comparables: number; coincidencias: number; tasa: number | null };
+  validacion: { comparables: number; coincidencias: number; tasa: number | null; cambios_publicados: number; cambios_detectados: number; cambios_coinciden: number };
   totales: { registros: number; entidades: number; periodos: number; clasificadoras: number };
   fuentes: Record<string, string>;
 };

@@ -33,7 +33,12 @@ def validar_contra_sbs(c: pd.DataFrame) -> dict:
     base = c[c["consecutivo"] & c["escalones"].notna()]
     calc = base["escalones"].map(lambda x: "sube" if x > 0 else "baja" if x < 0 else "")
     coincide = (calc == base["cambio_sbs"])
+    # La prueba exigente: los cambios reales (las coincidencias "sin cambio / sin flecha" son casi seguras).
+    publicados = base["cambio_sbs"] != ""
+    detectados = base["escalones"] != 0
     return dict(comparables=int(len(base)), coincidencias=int(coincide.sum()),
+                cambios_publicados=int(publicados.sum()), cambios_detectados=int(detectados.sum()),
+                cambios_coinciden=int((publicados & detectados & coincide).sum()),
                 tasa=round(float(coincide.mean()), 4) if len(base) else None,
                 discrepancias=base.loc[~coincide, ["periodo", "entidad", "ecr", "nota_previa", "nota", "cambio_sbs"]]
                 .head(50).astype(str).to_dict("records"))
