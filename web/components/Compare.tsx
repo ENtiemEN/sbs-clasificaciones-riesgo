@@ -24,7 +24,7 @@ export default function Compare({ entidades, periodos }: { entidades: EntCompare
   useEffect(() => {
     const u = new URLSearchParams(window.location.search);
     const ids = (u.get("e") ?? "").split(",").filter((id) => entidades.some((e) => e.id === id)).slice(0, MAX);
-    setSel(ids.length ? ids : ["banco-de-credito", "bbva", "scotiabank-peru", "interbank"].filter((id) => entidades.some((e) => e.id === id)));
+    setSel(ids.length ? ids : ["mibanco", "banco-falabella", "banco-ripley", "alfin-banco"].filter((id) => entidades.some((e) => e.id === id)));
     const f = u.get("f");
     if (f) setFuente(f);
   }, [entidades]);

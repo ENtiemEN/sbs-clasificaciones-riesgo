@@ -17,7 +17,7 @@ export function PageHeader({ titulo, bajada, children }: { titulo: string; bajad
 
 export function Section({ titulo, nota, children, className = "" }: { titulo: string; nota?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`card p-5 ${className}`}>
+    <section className={`card min-w-0 p-5 ${className}`}>
       <div className="mb-4">
         <h2 className="text-[15px] font-semibold">{titulo}</h2>
         {nota && <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{nota}</p>}

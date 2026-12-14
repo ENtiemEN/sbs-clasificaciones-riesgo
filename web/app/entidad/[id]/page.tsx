@@ -100,7 +100,7 @@ export default async function EntidadPage({ params }: PageProps<"/entidad/[id]">
 
       <Section
         titulo="Evolución de la clasificación"
-        nota={<>Eje vertical en escala ordinal de fortaleza financiera (A+ arriba). Cada línea es una clasificadora; la línea punteada es el promedio de su sector como referencia. Los rombos marcan notas especiales (p. ej. RET = clasificación retirada).</>}
+        nota={<>Eje vertical en escala ordinal de fortaleza financiera (A+ arriba). Cada línea es una clasificadora; la línea punteada es el promedio de su sector como referencia. Los rombos marcan notas especiales (p. ej. RET = clasificación retirada). Las líneas que coinciden se dibujan ligeramente separadas para que no se tapen.</>}
       >
         <RatingTimeline series={series} periodos={rango} ariaLabel={`Serie de tiempo de las clasificaciones de ${ent.nombre}`} />
       </Section>

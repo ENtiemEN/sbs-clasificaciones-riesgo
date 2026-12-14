@@ -66,6 +66,7 @@ export default function Panorama() {
           {recientes.length === 0 ? (
             <p className="text-sm text-ink-2">Sin cambios de nota en este semestre.</p>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr>
@@ -92,6 +93,7 @@ export default function Panorama() {
                 })}
               </tbody>
             </table>
+            </div>
           )}
         </Section>
         <Section className="lg:col-span-2" titulo="Mejoras y bajas por año" nota="Número de cambios de nota publicados en cada año (dos informes semestrales).">

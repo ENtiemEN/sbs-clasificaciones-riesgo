@@ -20,9 +20,14 @@ export default function RatingTimeline({
   ariaLabel: string;
 }) {
   const valores = series.flatMap((s) => s.puntos.map((p) => p.r).filter((r): r is number => r != null));
-  const min = Math.max(1, Math.floor(Math.min(...valores)) - 1);
-  const max = Math.min(15, Math.ceil(Math.max(...valores)) + 1);
+  const min = Math.max(0, Math.floor(Math.min(...valores)) - 1); // 0 y 16: margen sin etiqueta
+  const max = Math.min(16, Math.ceil(Math.max(...valores)) + 1);
   const etiquetasFinales = series.length <= 4;
+  const movibles = series.filter((s) => s.id !== "sector").map((s) => s.id);
+  const desplazamiento = (id: string) => {
+    const k = movibles.indexOf(id);
+    return k < 0 || movibles.length < 2 ? 0 : (k - (movibles.length - 1) / 2) * 0.09;
+  };
   const especiales = series.flatMap((s) =>
     s.puntos.filter((p) => p.r == null).map((p) => ({ ...p, serie: s })),
   );
@@ -67,13 +72,15 @@ export default function RatingTimeline({
     },
     series: [
       ...series.map((s) => ({
+        // Separación visual mínima entre series para que las notas idénticas no se tapen.
+        // Solo afecta al dibujo: eje y tooltip muestran la nota real.
         type: "line" as const,
         name: s.nombre,
         step: "end" as const,
         connectNulls: false,
         data: periodos.map((p) => {
           const pt = s.puntos.find((x) => x.p === p);
-          return pt?.r ?? null;
+          return pt?.r == null ? null : pt.r + desplazamiento(s.id);
         }),
         symbol: "circle",
         symbolSize: 8,

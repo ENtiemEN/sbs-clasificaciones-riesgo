@@ -125,6 +125,7 @@ export default function Clasificadoras() {
       </div>
 
       <Section titulo={`Mayores discrepancias · ${etiquetaPeriodo(ultimoPeriodo)}`} nota="Entidades con la mayor distancia entre su nota más alta y la más baja.">
+        <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -158,6 +159,7 @@ export default function Clasificadoras() {
             })}
           </tbody>
         </table>
+        </div>
       </Section>
     </div>
   );
