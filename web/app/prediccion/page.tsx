@@ -119,11 +119,7 @@ export default function PaginaPrediccion() {
         </Section>
       </div>
 
-      <details className="group">
-        <summary className="card cursor-pointer px-5 py-4 text-[15px] font-semibold">
-          Detalle técnico: todas las métricas
-        </summary>
-        <div className="mt-6 space-y-6">
+      <h2 className="pt-4 text-xl font-semibold tracking-tight">Métricas de los modelos</h2>
         <Section titulo="Cuatro modelos empatan" nota="Macro-F1: acierto en bajas, permanencias y subidas por igual. La línea es el margen de error (95%). En gris, las reglas sin aprendizaje.">
           <ComparaModelos filas={ids.map((m) => ({ nombre: d.nombres[m], f1: c.modelos[m].macro_f1, ic: c.modelos[m].ic_macro_f1, base: BASES.includes(m) }))} />
         </Section>
@@ -186,8 +182,6 @@ export default function PaginaPrediccion() {
           </div>
         </Section>
       </div>
-        </div>
-      </details>
     </div>
   );
 }

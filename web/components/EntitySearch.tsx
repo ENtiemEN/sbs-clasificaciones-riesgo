@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 type Item = { id: string; nombre: string; tipo: string; vigente: boolean };
 
-const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+export const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export default function EntitySearch({ entidades }: { entidades: Item[] }) {
   const [q, setQ] = useState("");
