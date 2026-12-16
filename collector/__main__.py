@@ -51,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
         d = indicadores.construir()
         print(f"Indicadores: {len(d)} filas · {d['entidad_id'].nunique()} entidades · {d['mes'].min()} a {d['mes'].max()}")
     if a.cmd == "modelar":
+        import warnings
+        warnings.filterwarnings("ignore", category=FutureWarning)  # aviso repetido de scikit-learn; no afecta al resultado
         from modelos import evaluar, exportar
         evaluar.ejecutar()
         exportar.todo()

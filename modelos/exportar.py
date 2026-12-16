@@ -254,6 +254,7 @@ def latex(R):
 
 def web(R):
     q = lambda o: {k: q(v) for k, v in o.items()} if isinstance(o, dict) else [q(v) for v in o] if isinstance(o, list) else round(o, 6) if isinstance(o, float) else o
+    WEB_DATA.mkdir(parents=True, exist_ok=True)
     (WEB_DATA / "prediccion.json").write_text(json.dumps(q(R), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
