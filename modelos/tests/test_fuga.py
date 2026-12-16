@@ -1,4 +1,6 @@
 """Pruebas de lectura de indicadores y, sobre todo, de ausencia de fuga de datos."""
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -7,6 +9,7 @@ from collector import indicadores as I
 from collector.config import PROCESSED
 from modelos import entrenar as E
 from modelos import panel as P
+from modelos.evaluar import SALIDA
 
 pytestmark = pytest.mark.skipif(not (PROCESSED / "indicadores.parquet").exists(), reason="faltan indicadores")
 
@@ -94,3 +97,11 @@ def test_preparacion_no_mira_la_prueba():
     mu = z.mu.copy()
     z.transform(np.array([[1e9]]))
     assert (z.mu == mu).all() and abs(z.transform(np.array([[1e9]]))[0, 0]) < 3
+
+
+def test_niveles_de_riesgo_cubren_toda_la_prueba():
+    R = json.loads((SALIDA / "resultados.json").read_text(encoding="utf-8"))
+    N, C = R["resumen"]["niveles"], R["cambio"]["modelos"][R["vigente"]["modelo"]]
+    assert sum(x["n"] for x in N) == C["n"] and sum(x["bajas"] for x in N) == sum(C["confusion"][0])
+    assert sum(R["resumen"]["vigente"].values()) == len(R["vigente"]["filas"])
+    assert [x["tasa"] for x in N] == sorted(x["tasa"] for x in N)

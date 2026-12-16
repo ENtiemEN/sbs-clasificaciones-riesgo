@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 import matplotlib
+import matplotlib.patches
 import matplotlib.ticker
 
 matplotlib.use("Agg")
@@ -60,7 +61,7 @@ def figuras(R):
     ejes[0].set_yticks(range(len(ORDEN)), [N[m] for m in reversed(ORDEN)])
     fig.tight_layout(); _guarda(fig, "comparacion")
     # 2. Matriz de confusión del mejor
-    M = np.array(C["modelos"][C["mejor"]]["confusion"]); F = M / M.sum(1, keepdims=True)
+    M = np.array(C["modelos"][R["vigente"]["modelo"]]["confusion"]); F = M / M.sum(1, keepdims=True)
     fig, ax = plt.subplots(figsize=(3.9, 3.1))
     ax.imshow(F, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("s", ["#f3f7fc", "#0e3d7e"]), vmin=0, vmax=1, aspect="auto")
     for a in range(3):
@@ -81,15 +82,15 @@ def figuras(R):
     ax.barh([x["familia"] for x in I], v, color=AZUL, height=.6)
     ax.errorbar(v, range(len(I)), xerr=[x["sd_pr_auc"] for x in I], fmt="none", ecolor=TINTA, lw=1)
     ax.axvline(0, color="#c2c2c2", lw=1); ax.tick_params(length=0); ax.grid(axis="x", color="#e7e7e7", lw=.8); ax.set_axisbelow(True)
-    ax.set_xlabel("Caída de la PR-AUC de “baja” al permutar la familia")
+    ax.set_xlabel("Cuánto empeora la detección de bajas sin esa información")
     _guarda(fig, "importancia")
     # 4. Por periodo: frecuencia real de bajas frente a macro-F1
-    P = C["modelos"][C["mejor"]]["por_periodo"]
+    P = C["modelos"][R["vigente"]["modelo"]]["por_periodo"]
     import pandas as pd
     oof = pd.read_csv(SALIDA / "predicciones_cambio.csv", dtype={"periodo": str})
     per = sorted(P)
     real = oof.groupby("periodo")["real"].apply(lambda s: (s == 0).mean())
-    prev = oof.groupby("periodo")[f"{C['mejor']}_p0"].mean()
+    prev = oof.groupby("periodo")[f"{R['vigente']['modelo']}_p0"].mean()
     fig, ax = plt.subplots(figsize=(8.2, 2.7))
     x = range(len(per))
     ax.plot(x, [100 * real[p] for p in per], color=NARANJA, lw=2, label="Bajas observadas")
@@ -98,6 +99,97 @@ def figuras(R):
     ax.set_ylabel("% de las notas"); ax.set_ylim(0); ax.grid(axis="y", color="#e7e7e7", lw=.8); ax.tick_params(length=0)
     ax.legend(frameon=False, loc="upper right", fontsize=9, labelcolor=GRIS)
     _guarda(fig, "periodos")
+
+
+COLOR_NIVEL = {"Bajo": "#8a8a8a", "Medio": "#e5a00d", "Alto": "#c62f30"}
+SIGLA = {"pcr": "PCR", "jcr": "JCR", "class": "Class", "apoyo": "Apoyo", "moodys": "Moody's", "microrate": "MicroRate"}
+NOTAS = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "E+", "E", "E-"]
+
+
+def nombre(e):
+    t = e.title()
+    for a, b in (("Cmac", "CMAC"), ("Crac", "CRAC"), ("Cmcp", "CMCP"), ("Financ.", "Financiera"), (" Xp S.A.", " XP"), ("Infinance", "InFinance"), ("Del Santa", "del Santa")):
+        t = t.replace(a, b)
+    return t
+
+
+def uno_de(t):
+    r = 1 / t
+    return f"1 de cada {round(r)}" if abs(r - round(r)) / r < .05 else f"más de 1 de cada {int(np.ceil(r))}"
+
+
+def figuras_intuitivas(R):
+    S = R["resumen"]
+    limpio = lambda ax: (ax.tick_params(length=0), ax.set_axisbelow(True))
+    # Niveles: lo que ocurrió de verdad
+    fig, ax = plt.subplots(figsize=(6.6, 2.5))
+    N = list(reversed(S["niveles"]))
+    ax.barh(range(3), [100 * x["tasa"] for x in reversed(N)], color=[COLOR_NIVEL[x["nivel"]] for x in reversed(N)], height=.62)
+    for j, x in enumerate(reversed(N)):
+        ax.text(100 * x["tasa"] + .4, j, f"{pct(x['tasa'])} %", va="center", fontsize=13, fontweight="bold")
+        ax.text(100 * x["tasa"] + 6.2, j, f"{uno_de(x['tasa'])}  ({x['bajas']} de {x['n']})", va="center", fontsize=9.5, color=GRIS)
+    ax.set_yticks(range(3), [f"Riesgo {x['nivel'].lower()}" for x in reversed(N)], fontsize=11)
+    ax.set_xlim(0, 43); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); limpio(ax)
+    _guarda(fig, "niveles")
+    # Curva de revisión
+    fig, ax = plt.subplots(figsize=(5.4, 3.3))
+    x, y = [100 * r["revisado"] for r in S["revision"]], [100 * r["encontrado"] for r in S["revision"]]
+    ax.plot([0, 100], [0, 100], color="#8a8a8a", lw=1.5, ls=(0, (4, 3))); ax.plot(x, y, color=AZUL, lw=2.4)
+    k = x.index(20); ax.plot([20, 20], [0, y[k]], color=TINTA, lw=.8); ax.plot([0, 20], [y[k], y[k]], color=TINTA, lw=.8)
+    ax.plot(20, y[k], "o", ms=9, color=AZUL, mec="white", mew=1.5)
+    ax.annotate(f"Revisando el 20 %\nse encuentra el {y[k]:.0f} %", (20, y[k]), xytext=(23, y[k] + 1), va="top", fontsize=10.5, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1.5))
+    ax.text(66, 56, "Eligiendo al azar", color=GRIS, fontsize=9.5); ax.text(62, 88, "Con el modelo", color=AZUL, fontsize=9.5, va="top")
+    ax.set_xlim(0, 100); ax.set_ylim(0, 102); ax.set_xlabel("% de notas revisadas, de mayor a menor riesgo"); ax.set_ylabel("% de bajas encontradas")
+    ax.grid(color="#eeeeee", lw=.8); limpio(ax); _guarda(fig, "revision")
+    # Ejemplos: dos gráficos alineados por entidad
+    fig, ejes = plt.subplots(2, 2, figsize=(9, 3.9), sharex="col", height_ratios=[1, 1.1])
+    for col, e in enumerate(S["ejemplos"]):
+        P = e["puntos"]; xs = range(len(P)); a, b = ejes[0][col], ejes[1][col]
+        a.step(xs, [q["rango"] for q in P], where="mid", color=TINTA, lw=2)
+        rs = sorted({q["rango"] for q in P}); a.set_yticks(rs, [NOTAS[15 - r] for r in rs]); a.set_ylim(min(rs) - .6, max(rs) + .6)
+        a.set_title(f"{nombre(e['entidad'])} ({SIGLA[e['ecr']]})", loc="left", fontsize=11, fontweight="bold")
+        b.bar(xs, [100 * q["p"] for q in P], color=[COLOR_NIVEL["Alto" if q["p"] >= .15 else "Medio" if q["p"] >= .05 else "Bajo"] for q in P], width=.72)
+        for j, q in enumerate(P):
+            if q["bajo"]:
+                b.text(j, 100 * q["p"] + .8, "▼", ha="center", fontsize=8.5, color=TINTA)
+        b.set_xticks([j for j, q in enumerate(P) if q["periodo"].endswith("01")], [q["periodo"][:4] for q in P if q["periodo"].endswith("01")])
+        b.set_ylim(0, 34); b.set_yticks([0, 10, 20, 30], ["0", "10 %", "20 %", "30 %"])
+        for q in (a, b):
+            q.grid(axis="y", color="#eeeeee", lw=.8); limpio(q)
+    ejes[0][0].set_ylabel("Nota"); ejes[1][0].set_ylabel("Riesgo estimado")
+    fig.tight_layout(); _guarda(fig, "ejemplo")
+    # Por tipo: bajas avisadas y no avisadas
+    fig, ax = plt.subplots(figsize=(6.8, 2.6))
+    T = list(reversed(S["tipos"]))
+    for j, t in enumerate(T):
+        av, no = t["en_alerta"], t["bajas"] - t["en_alerta"]
+        ax.barh(j, av, color=AZUL, height=.6); ax.barh(j, no, left=av + .15, color="#c9c9c6", height=.6)
+        ax.text(t["bajas"] + .8, j, f"{av} de {t['bajas']}", va="center", fontweight="bold")
+    ax.set_yticks(range(len(T)), [t["tipo"] for t in T], fontsize=11); ax.set_xlim(0, 40); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); limpio(ax)
+    ax.legend(handles=[matplotlib.patches.Patch(color=AZUL, label="Bajas avisadas (riesgo medio o alto)"), matplotlib.patches.Patch(color="#c9c9c6", label="No avisadas")],
+              frameon=False, ncols=2, loc="upper left", bbox_to_anchor=(-.02, 1.2), fontsize=9, labelcolor=GRIS)
+    _guarda(fig, "tipos")
+    # Vigente
+    V = list(reversed(R["vigente"]["filas"][:12]))
+    fig, ax = plt.subplots(figsize=(6.8, 4))
+    niv = ["Alto" if v["p_baja"] >= .15 else "Medio" if v["p_baja"] >= .05 else "Bajo" for v in V]
+    ax.barh(range(len(V)), [100 * v["p_baja"] for v in V], color=[COLOR_NIVEL[q] for q in niv], height=.66)
+    for j, v in enumerate(V):
+        ax.text(100 * v["p_baja"] + .35, j, f"{pct(v['p_baja'], 0)} %", va="center", fontweight="bold")
+    ax.set_yticks(range(len(V)), [f"{nombre(v['entidad'])} · {SIGLA[v['ecr']]} · {v['nota']}" for v in V]); ax.set_xlim(0, 27); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); limpio(ax)
+    ax.legend(handles=[matplotlib.patches.Patch(color=COLOR_NIVEL[q], label=f"Riesgo {q.lower()}") for q in ("Alto", "Medio")], frameon=False, loc="lower right", labelcolor=GRIS)
+    _guarda(fig, "vigente")
+
+
+def _macros_resumen(R):
+    S, m = R["resumen"], {}
+    for x in S["niveles"]:
+        k = x["nivel"]
+        m.update({f"Niv{k}": pct(x["tasa"]), f"Niv{k}N": x["n"], f"Niv{k}B": x["bajas"], f"Niv{k}Uno": uno_de(x["tasa"]), f"Hoy{k}": S["vigente"][k]})
+    tot = sum(x["bajas"] for x in S["niveles"]); al = sum(x["bajas"] for x in S["niveles"][1:]); casos = sum(x["n"] for x in S["niveles"])
+    r = {round(100 * q["revisado"]): q["encontrado"] for q in S["revision"]}
+    m.update(RevVeinte=pct(r[20], 0), BajasTot=tot, BajasAlerta=al, PctAlerta=pct(sum(x["n"] for x in S["niveles"][1:]) / casos, 0), PctBajasAlerta=pct(al / tot, 0))
+    return m
 
 
 def latex(R):
@@ -116,6 +208,9 @@ def latex(R):
                PanelFilas=f"{pan['filas']:,}".replace(",", "."), PanelObj=f"{pan['con_objetivo']:,}".replace(",", "."),
                PanelEnt=pan["entidades"], PanelVar=pan["variables"], PanelExc=pan["excluidas"],
                PanelBaja=pan["clases"]["baja"], PanelIgual=f"{pan['clases']['mantiene']:,}".replace(",", "."), PanelSube=pan["clases"]["sube"],
+               **_macros_resumen(R), VigF=n(C["modelos"][R["vigente"]["modelo"]]["macro_f1"]), VigPR=n(C["modelos"][R["vigente"]["modelo"]]["pr_auc_baja"]),
+               VigBA=n(C["modelos"][R["vigente"]["modelo"]]["balanced_acc"]), VigDiflo=n(C["modelos"][R["vigente"]["modelo"]]["dif_vs_base"]["ic"][0]),
+               VigDifhi=n(C["modelos"][R["vigente"]["modelo"]]["dif_vs_base"]["ic"][1]),
                Vig=N[R["vigente"]["modelo"]], VigRecall=pct(C["modelos"][R["vigente"]["modelo"]]["recall_baja"], 0),
                VigPrec=pct(C["modelos"][R["vigente"]["modelo"]]["precision_baja"], 0), VigN=len(R["vigente"]["filas"]),
                VigROC=n(C["modelos"][R["vigente"]["modelo"]]["roc_auc_baja"]),
@@ -136,7 +231,7 @@ def latex(R):
     tp = [x["tipo"] for x in pan["por_tipo"]]
     tabla("tipos", [[q, str(int(r["n"])), str(sum(r["confusion"][0])), str(sum(r["confusion"][2])), n(b["macro_f1"]), n(r["macro_f1"]), n(r["balanced_acc"]),
                      n(r.get("roc_auc_baja")), n(r.get("pr_auc_baja")), pct(r["recall_baja"], 0) + r"\,\%"]
-                    for q in tp for r, b in [(mej["por_tipo"][q], per["por_tipo"][q])]])
+                    for q in tp for r, b in [(C["modelos"][R["vigente"]["modelo"]]["por_tipo"][q], per["por_tipo"][q])]])
     tabla("panel", [[x["tipo"], str(x["entidades"]), str(x["filas"]), str(x["baja"]), str(x["mantiene"]), str(x["sube"])] for x in pan["por_tipo"]])
     tabla("ablacion", [[N[m], n(a["macro_f1"]), n(C["modelos"][m]["macro_f1"]), n(a["roc_auc_baja"]), n(C["modelos"][m]["roc_auc_baja"]), n(a["pr_auc_baja"]), n(C["modelos"][m]["pr_auc_baja"])]
                        for m, a in R["ablacion"].items()])
@@ -146,7 +241,7 @@ def latex(R):
     nom = dict(C="C", peso="peso", hoja="mín. por hoja", prof="profundidad", arboles="árboles", oculta="unidades", l2="L2")
     tabla("hiper", [[N[m], "; ".join(f"{nom[k]} = {str(v).replace('.', ',')}" for k, v in R["hiperparametros"]["cambio"][m].items() if k in nom),
                      n(R["hiperparametros"]["cambio"][m]["macro_f1_ajuste"])] for m in ML])
-    tabla("vigente", [[v["entidad"].title().replace("Cmac", "CMAC").replace("Crac", "CRAC").replace("Cmcp", "CMCP"), v["tipo"], v["ecr"].upper() if v["ecr"] in ("pcr", "jcr") else v["ecr"].title(), v["nota"],
+    tabla("vigente", [[nombre(v["entidad"]), v["tipo"], SIGLA[v["ecr"]], v["nota"],
                        pct(v["p_baja"], 0) + r"\,\%", pct(v["p_mantiene"], 0) + r"\,\%", pct(v["p_sube"], 0) + r"\,\%"] for v in R["vigente"]["filas"][:10]])
 
 
@@ -157,5 +252,5 @@ def web(R):
 
 def todo():
     R = json.loads((SALIDA / "resultados.json").read_text(encoding="utf-8"))
-    figuras(R); latex(R); web(R)
+    figuras(R); figuras_intuitivas(R); latex(R); web(R)
     print("Figuras, tablas LaTeX y JSON de la web actualizados.")

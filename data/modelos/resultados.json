@@ -5398,74 +5398,74 @@
  },
  "importancia": [
   {
-   "familia": "Calidad de cartera",
-   "pr_auc": 0.09337362296851794,
-   "macro_f1": 0.04819535348746191,
-   "sd_pr_auc": 0.00959989729206331,
-   "sd_macro_f1": 0.008875527240661492
-  },
-  {
    "familia": "Rentabilidad",
-   "pr_auc": 0.08825107135703322,
-   "macro_f1": 0.044013433311631225,
-   "sd_pr_auc": 0.017275942737399134,
-   "sd_macro_f1": 0.010007083182417989
+   "pr_auc": 0.04553535314672813,
+   "macro_f1": 0.0481364131075754,
+   "sd_pr_auc": 0.020109962953968216,
+   "sd_macro_f1": 0.009854920426420482
   },
   {
-   "familia": "Tipo de entidad",
-   "pr_auc": 0.03169248133540873,
-   "macro_f1": 0.014317010033154687,
-   "sd_pr_auc": 0.009821235983200402,
-   "sd_macro_f1": 0.007835145591980975
-  },
-  {
-   "familia": "Solvencia",
-   "pr_auc": 0.026044091678186988,
-   "macro_f1": 0.020861400363809107,
-   "sd_pr_auc": 0.019739567406798962,
-   "sd_macro_f1": 0.0103833696270647
-  },
-  {
-   "familia": "Liquidez",
-   "pr_auc": 0.02176230147603394,
-   "macro_f1": 0.021565878948611568,
-   "sd_pr_auc": 0.015904755427239053,
-   "sd_macro_f1": 0.007571867680122072
-  },
-  {
-   "familia": "Otras clasificadoras",
-   "pr_auc": 0.019316145654265628,
-   "macro_f1": 0.02161293187551267,
-   "sd_pr_auc": 0.012341991117173707,
-   "sd_macro_f1": 0.007143851478968648
+   "familia": "Calidad de cartera",
+   "pr_auc": 0.029950487016426146,
+   "macro_f1": 0.028846951272207377,
+   "sd_pr_auc": 0.017756618931529872,
+   "sd_macro_f1": 0.00854027528033227
   },
   {
    "familia": "Nota actual",
-   "pr_auc": 0.019307217968243383,
-   "macro_f1": 0.04134679324801755,
-   "sd_pr_auc": 0.007328899869945894,
-   "sd_macro_f1": 0.009305241960223634
-  },
-  {
-   "familia": "Eficiencia",
-   "pr_auc": 0.015540014375695355,
-   "macro_f1": 0.015795816931519234,
-   "sd_pr_auc": 0.013163290144819102,
-   "sd_macro_f1": 0.010672581004290707
-  },
-  {
-   "familia": "Identidad de la clasificadora",
-   "pr_auc": 0.010357482488344016,
-   "macro_f1": 0.021231299351017936,
-   "sd_pr_auc": 0.007398148023344846,
-   "sd_macro_f1": 0.009505969234291216
+   "pr_auc": 0.028438539050102407,
+   "macro_f1": 0.0393124028715026,
+   "sd_pr_auc": 0.007979302751149876,
+   "sd_macro_f1": 0.006574771763534448
   },
   {
    "familia": "Historial de la nota",
-   "pr_auc": 0.005267980957828588,
-   "macro_f1": 0.018574225732284094,
-   "sd_pr_auc": 0.01298424871507387,
-   "sd_macro_f1": 0.005738947003304764
+   "pr_auc": 0.01148305408516923,
+   "macro_f1": 0.01748416216175459,
+   "sd_pr_auc": 0.004858798579917933,
+   "sd_macro_f1": 0.00352791107675899
+  },
+  {
+   "familia": "Eficiencia",
+   "pr_auc": 0.005682459971756407,
+   "macro_f1": 0.015307690596794165,
+   "sd_pr_auc": 0.007560510713873174,
+   "sd_macro_f1": 0.004900810696034494
+  },
+  {
+   "familia": "Otras clasificadoras",
+   "pr_auc": 0.0028462012177500827,
+   "macro_f1": 0.00829452584971178,
+   "sd_pr_auc": 0.004241252238991409,
+   "sd_macro_f1": 0.0024397050111724114
+  },
+  {
+   "familia": "Identidad de la clasificadora",
+   "pr_auc": 0.00016020296684908785,
+   "macro_f1": 0.002997193340382487,
+   "sd_pr_auc": 0.00026738603590007625,
+   "sd_macro_f1": 0.001448216917426947
+  },
+  {
+   "familia": "Tipo de entidad",
+   "pr_auc": -8.865417966957278e-05,
+   "macro_f1": 0.0013059982647826486,
+   "sd_pr_auc": 0.0020603375598265616,
+   "sd_macro_f1": 0.0009643567042186406
+  },
+  {
+   "familia": "Liquidez",
+   "pr_auc": -0.001547189707060684,
+   "macro_f1": 0.009836791278736412,
+   "sd_pr_auc": 0.009010123658965169,
+   "sd_macro_f1": 0.006670813785716027
+  },
+  {
+   "familia": "Solvencia",
+   "pr_auc": -0.002625321778713102,
+   "macro_f1": 0.02507506228122095,
+   "sd_pr_auc": 0.027044378990486808,
+   "sd_macro_f1": 0.012673625071606921
   }
  ],
  "vigente": {
@@ -6581,5 +6581,473 @@
     "observada": 0.3305084745762712
    }
   ]
+ },
+ "resumen": {
+  "modelo": "xgboost",
+  "niveles": [
+   {
+    "nivel": "Bajo",
+    "desde": 0.0,
+    "hasta": 0.05,
+    "n": 775,
+    "bajas": 11,
+    "tasa": 0.014193548387096775
+   },
+   {
+    "nivel": "Medio",
+    "desde": 0.05,
+    "hasta": 0.15,
+    "n": 465,
+    "bajas": 45,
+    "tasa": 0.0967741935483871
+   },
+   {
+    "nivel": "Alto",
+    "desde": 0.15,
+    "hasta": 1.0,
+    "n": 242,
+    "bajas": 54,
+    "tasa": 0.2231404958677686
+   }
+  ],
+  "revision": [
+   {
+    "revisado": 0.0,
+    "encontrado": 0.0
+   },
+   {
+    "revisado": 0.05,
+    "encontrado": 0.22727272727272727
+   },
+   {
+    "revisado": 0.1,
+    "encontrado": 0.35454545454545455
+   },
+   {
+    "revisado": 0.15,
+    "encontrado": 0.4636363636363636
+   },
+   {
+    "revisado": 0.2,
+    "encontrado": 0.6090909090909091
+   },
+   {
+    "revisado": 0.25,
+    "encontrado": 0.6636363636363637
+   },
+   {
+    "revisado": 0.3,
+    "encontrado": 0.7636363636363637
+   },
+   {
+    "revisado": 0.35,
+    "encontrado": 0.8454545454545455
+   },
+   {
+    "revisado": 0.4,
+    "encontrado": 0.8636363636363636
+   },
+   {
+    "revisado": 0.45,
+    "encontrado": 0.8818181818181818
+   },
+   {
+    "revisado": 0.5,
+    "encontrado": 0.9
+   },
+   {
+    "revisado": 0.55,
+    "encontrado": 0.9090909090909091
+   },
+   {
+    "revisado": 0.6,
+    "encontrado": 0.9363636363636364
+   },
+   {
+    "revisado": 0.65,
+    "encontrado": 0.9545454545454546
+   },
+   {
+    "revisado": 0.7,
+    "encontrado": 0.9636363636363636
+   },
+   {
+    "revisado": 0.75,
+    "encontrado": 0.990909090909091
+   },
+   {
+    "revisado": 0.8,
+    "encontrado": 1.0
+   },
+   {
+    "revisado": 0.85,
+    "encontrado": 1.0
+   },
+   {
+    "revisado": 0.9,
+    "encontrado": 1.0
+   },
+   {
+    "revisado": 0.95,
+    "encontrado": 1.0
+   },
+   {
+    "revisado": 1.0,
+    "encontrado": 1.0
+   }
+  ],
+  "ejemplos": [
+   {
+    "entidad_id": "financiera-qapaq",
+    "entidad": "FINANCIERA QAPAQ",
+    "ecr": "pcr",
+    "clase": "acierto",
+    "puntos": [
+     {
+      "periodo": "201701",
+      "p": 0.08124,
+      "nota": "B",
+      "rango": 11,
+      "bajo": false
+     },
+     {
+      "periodo": "201702",
+      "p": 0.23746,
+      "nota": "B",
+      "rango": 11,
+      "bajo": false
+     },
+     {
+      "periodo": "201801",
+      "p": 0.09916,
+      "nota": "B",
+      "rango": 11,
+      "bajo": true
+     },
+     {
+      "periodo": "201802",
+      "p": 0.12747,
+      "nota": "B",
+      "rango": 11,
+      "bajo": true
+     },
+     {
+      "periodo": "201901",
+      "p": 0.13505,
+      "nota": "B-",
+      "rango": 10,
+      "bajo": false
+     },
+     {
+      "periodo": "201902",
+      "p": 0.14564,
+      "nota": "B-",
+      "rango": 10,
+      "bajo": false
+     },
+     {
+      "periodo": "202001",
+      "p": 0.13264,
+      "nota": "B-",
+      "rango": 10,
+      "bajo": false
+     },
+     {
+      "periodo": "202002",
+      "p": 0.22886,
+      "nota": "B-",
+      "rango": 10,
+      "bajo": true
+     },
+     {
+      "periodo": "202101",
+      "p": 0.12303,
+      "nota": "B-",
+      "rango": 10,
+      "bajo": true
+     },
+     {
+      "periodo": "202102",
+      "p": 0.11806,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": false
+     },
+     {
+      "periodo": "202201",
+      "p": 0.23098,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": false
+     },
+     {
+      "periodo": "202202",
+      "p": 0.17637,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": false
+     },
+     {
+      "periodo": "202301",
+      "p": 0.27311,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": false
+     },
+     {
+      "periodo": "202302",
+      "p": 0.25881,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": true
+     },
+     {
+      "periodo": "202401",
+      "p": 0.26709,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": true
+     },
+     {
+      "periodo": "202402",
+      "p": 0.24812,
+      "nota": "C",
+      "rango": 8,
+      "bajo": false
+     },
+     {
+      "periodo": "202501",
+      "p": 0.26043,
+      "nota": "C",
+      "rango": 8,
+      "bajo": false
+     },
+     {
+      "periodo": "202502",
+      "p": 0.11267,
+      "nota": "C",
+      "rango": 8,
+      "bajo": false
+     }
+    ]
+   },
+   {
+    "entidad_id": "cmac-sullana",
+    "entidad": "CMAC SULLANA",
+    "ecr": "class",
+    "clase": "fallo",
+    "puntos": [
+     {
+      "periodo": "201701",
+      "p": 0.01862,
+      "nota": "B",
+      "rango": 11,
+      "bajo": true
+     },
+     {
+      "periodo": "201702",
+      "p": 0.06039,
+      "nota": "B",
+      "rango": 11,
+      "bajo": true
+     },
+     {
+      "periodo": "201801",
+      "p": 0.2391,
+      "nota": "B-",
+      "rango": 10,
+      "bajo": true
+     },
+     {
+      "periodo": "201802",
+      "p": 0.29059,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": false
+     },
+     {
+      "periodo": "201901",
+      "p": 0.27677,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": false
+     },
+     {
+      "periodo": "201902",
+      "p": 0.20706,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": true
+     },
+     {
+      "periodo": "202001",
+      "p": 0.233,
+      "nota": "C+",
+      "rango": 9,
+      "bajo": true
+     },
+     {
+      "periodo": "202002",
+      "p": 0.10303,
+      "nota": "C",
+      "rango": 8,
+      "bajo": true
+     },
+     {
+      "periodo": "202101",
+      "p": 0.13822,
+      "nota": "C",
+      "rango": 8,
+      "bajo": true
+     },
+     {
+      "periodo": "202102",
+      "p": 0.20031,
+      "nota": "C-",
+      "rango": 7,
+      "bajo": false
+     }
+    ]
+   }
+  ],
+  "tipos": [
+   {
+    "tipo": "Bancos",
+    "n": 602,
+    "bajas": 14,
+    "tasa": 0.023255813953488372,
+    "en_alerta": 7,
+    "niveles": [
+     {
+      "nivel": "Bajo",
+      "desde": 0.0,
+      "hasta": 0.05,
+      "n": 423,
+      "bajas": 7,
+      "tasa": 0.016548463356973995
+     },
+     {
+      "nivel": "Medio",
+      "desde": 0.05,
+      "hasta": 0.15,
+      "n": 155,
+      "bajas": 4,
+      "tasa": 0.025806451612903226
+     },
+     {
+      "nivel": "Alto",
+      "desde": 0.15,
+      "hasta": 1.0,
+      "n": 24,
+      "bajas": 3,
+      "tasa": 0.125
+     }
+    ]
+   },
+   {
+    "tipo": "Financieras",
+    "n": 296,
+    "bajas": 33,
+    "tasa": 0.11148648648648649,
+    "en_alerta": 32,
+    "niveles": [
+     {
+      "nivel": "Bajo",
+      "desde": 0.0,
+      "hasta": 0.05,
+      "n": 165,
+      "bajas": 1,
+      "tasa": 0.006060606060606061
+     },
+     {
+      "nivel": "Medio",
+      "desde": 0.05,
+      "hasta": 0.15,
+      "n": 66,
+      "bajas": 7,
+      "tasa": 0.10606060606060606
+     },
+     {
+      "nivel": "Alto",
+      "desde": 0.15,
+      "hasta": 1.0,
+      "n": 65,
+      "bajas": 25,
+      "tasa": 0.38461538461538464
+     }
+    ]
+   },
+   {
+    "tipo": "Cajas municipales",
+    "n": 399,
+    "bajas": 29,
+    "tasa": 0.07268170426065163,
+    "en_alerta": 27,
+    "niveles": [
+     {
+      "nivel": "Bajo",
+      "desde": 0.0,
+      "hasta": 0.05,
+      "n": 149,
+      "bajas": 2,
+      "tasa": 0.013422818791946308
+     },
+     {
+      "nivel": "Medio",
+      "desde": 0.05,
+      "hasta": 0.15,
+      "n": 154,
+      "bajas": 12,
+      "tasa": 0.07792207792207792
+     },
+     {
+      "nivel": "Alto",
+      "desde": 0.15,
+      "hasta": 1.0,
+      "n": 96,
+      "bajas": 15,
+      "tasa": 0.15625
+     }
+    ]
+   },
+   {
+    "tipo": "Cajas rurales",
+    "n": 185,
+    "bajas": 34,
+    "tasa": 0.1837837837837838,
+    "en_alerta": 33,
+    "niveles": [
+     {
+      "nivel": "Bajo",
+      "desde": 0.0,
+      "hasta": 0.05,
+      "n": 38,
+      "bajas": 1,
+      "tasa": 0.02631578947368421
+     },
+     {
+      "nivel": "Medio",
+      "desde": 0.05,
+      "hasta": 0.15,
+      "n": 90,
+      "bajas": 22,
+      "tasa": 0.24444444444444444
+     },
+     {
+      "nivel": "Alto",
+      "desde": 0.15,
+      "hasta": 1.0,
+      "n": 57,
+      "bajas": 11,
+      "tasa": 0.19298245614035087
+     }
+    ]
+   }
+  ],
+  "vigente": {
+   "Bajo": 74,
+   "Medio": 9,
+   "Alto": 3
+  }
  }
 }

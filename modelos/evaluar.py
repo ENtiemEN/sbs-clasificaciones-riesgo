@@ -105,6 +105,13 @@ def importancia(modelos, X, S, y, cols, es_gru, n=10):
     return sorted(out, key=lambda r: -r["pr_auc"])
 
 
+def importancia_elegido(R, X, S, y, i, cols, est):
+    nom = elegido(R)
+    hp = {a: b for a, b in R["hiperparametros"]["cambio"][nom].items() if a != "macro_f1_ajuste"}
+    _, _, _, mods = E.validar(nom, X, S, y, i, 3, (cols, est), hp, guardar=True)
+    return importancia(mods, X, S, y, cols, nom == "gru")
+
+
 def calibracion(oof, nom):
     """Probabilidad de baja prevista frente a frecuencia observada, fuera de muestra."""
     b = pd.cut(oof[f"{nom}_p0"], [-1, .02, .05, .1, .2, 1], labels=["0-2 %", "2-5 %", "5-10 %", "10-20 %", "más de 20 %"])
@@ -112,12 +119,52 @@ def calibracion(oof, nom):
     return [dict(tramo=str(k), n=int(len(v)), prevista=float(v[f"{nom}_p0"].mean()), observada=float(v["z"].mean())) for k, v in g]
 
 
-def vigentes(R, p, X, S, cols, est, per):
-    """Probabilidades actuales. Regla: entre los modelos cuyo macro-F1 no difiere del mejor (el intervalo de la
+def elegido(R):
+    """Modelo que se usa. Regla: entre los modelos cuyo macro-F1 no difiere del mejor (el intervalo de la
     diferencia incluye 0), el de menor error de Brier, porque aquí importa la calidad de la probabilidad."""
     C = R["cambio"]
     empatados = [C["mejor"]] + [m for m, ic in C["mejor_vs_otros"].items() if ic[0] <= 0]
-    nom = min(empatados, key=lambda m: C["modelos"][m]["brier"])
+    return min(empatados, key=lambda m: C["modelos"][m]["brier"])
+
+
+# Cortes redondos para comunicar; se fijaron después de ver los resultados (no intervienen en los modelos).
+NIVELES = [("Bajo", 0.0, 0.05), ("Medio", 0.05, 0.15), ("Alto", 0.15, 1.0)]
+EJEMPLOS = [("financiera-qapaq", "pcr", "acierto"), ("cmac-sullana", "class", "fallo")]
+
+
+def nivel(prob):
+    return next(n for n, desde, _ in reversed(NIVELES) if prob >= desde)
+
+
+def resumen_intuitivo(R):
+    """Lo mismo que miden las métricas, en términos directos: de los casos que el modelo marcó, cuántos bajaron."""
+    m = R["vigente"]["modelo"]
+    d = pd.read_csv(SALIDA / "predicciones_cambio.csv", dtype={"periodo": str})
+    d["p"], d["baja"] = d[f"{m}_p0"], d["real"] == 0
+    d["nivel"] = d["p"].map(nivel)
+    d["tipo"] = d["tipo"].map(TIPOS)
+
+    def niveles(g):
+        return [dict(nivel=n, desde=a, hasta=b, n=int((g["nivel"] == n).sum()), bajas=int(g.loc[g["nivel"] == n, "baja"].sum()),
+                     tasa=float(g.loc[g["nivel"] == n, "baja"].mean()) if (g["nivel"] == n).any() else None) for n, a, b in NIVELES]
+    o = d.sort_values("p", ascending=False, kind="stable")["baja"].to_numpy()
+    rev = [dict(revisado=q / 100, encontrado=float(o[:round(len(o) * q / 100)].sum() / o.sum())) for q in range(0, 101, 5)]
+    ej = []
+    for e, c, clase in EJEMPLOS:
+        g = d[(d["entidad_id"] == e) & (d["ecr"] == c)].sort_values("periodo")
+        ej.append(dict(entidad_id=e, entidad=g["entidad"].iloc[0], ecr=c, clase=clase, puntos=[
+            dict(periodo=r.periodo, p=float(r.p), nota=r.nota, rango=int(r.rango), bajo=bool(r.baja)) for r in g.itertuples()]))
+    v = pd.DataFrame(R["vigente"]["filas"])
+    return dict(modelo=m, niveles=niveles(d), revision=rev, ejemplos=ej,
+                tipos=[dict(tipo=t, n=int(len(g)), bajas=int(g["baja"].sum()), tasa=float(g["baja"].mean()),
+                            en_alerta=int(g.loc[g["nivel"] != "Bajo", "baja"].sum()), niveles=niveles(g))
+                       for t, g in ((t, d[d["tipo"] == t]) for t in TIPOS.values())],
+                vigente={n: int((v["p_baja"].map(nivel) == n).sum()) for n, _, _ in NIVELES})
+
+
+def vigentes(R, p, X, S, cols, est, per):
+    """Probabilidades actuales con el modelo elegido."""
+    nom = elegido(R)
     hp = {a: b for a, b in R["hiperparametros"]["cambio"][nom].items() if a != "macro_f1_ajuste"}
     i, y = p["i"].to_numpy(), p["y"].to_numpy()
     hoy, a = np.flatnonzero(i == i.max()), np.flatnonzero(y >= 0)  # se entrena con todas las etiquetas conocidas
@@ -213,10 +260,10 @@ def ejecutar(n_boot=1000, log=print) -> dict:
     hp = {a: b for a, b in R["hiperparametros"]["cambio"][mejor].items() if a != "macro_f1_ajuste"}
     ix, P, Q, _ = E.validar(mejor, X, S, y, i, 3, (cols, est), hp, baraja=True)
     R["etiquetas_barajadas"] = metricas(y[ix], P, Q, 3)
-    _, _, _, mods = E.validar(mejor, X, S, y, i, 3, (cols, est), hp, guardar=True)
-    R["importancia"] = importancia(mods, X, S, y, cols, mejor == "gru")
+    R["importancia"] = importancia_elegido(R, X, S, y, i, cols, est)
 
     R.update(vigentes(R, p, X, S, cols, est, per))
+    R["resumen"] = resumen_intuitivo(R)
     (SALIDA / "resultados.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"Listo en {time.time() - t0:.0f} s. Mejor: {mejor}")
     return R

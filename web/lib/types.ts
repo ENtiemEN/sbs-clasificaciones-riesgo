@@ -83,6 +83,7 @@ export type Vigente = {
   p_sube: number;
   senal: "baja" | "mantiene" | "sube";
 };
+export type NivelRiesgo = "Bajo" | "Medio" | "Alto";
 export type Prediccion = {
   periodos_prueba: [string, string];
   panel: { filas: number; con_objetivo: number; entidades: number; variables: number };
@@ -92,4 +93,11 @@ export type Prediccion = {
   ablacion: Record<string, Metricas>;
   importancia: { familia: string; pr_auc: number }[];
   vigente: { origen: string; modelo: string; filas: Vigente[] };
+  resumen: {
+    niveles: { nivel: NivelRiesgo; n: number; bajas: number; tasa: number }[];
+    revision: { revisado: number; encontrado: number }[];
+    ejemplos: { entidad_id: string; entidad: string; ecr: string; clase: "acierto" | "fallo"; puntos: { periodo: string; p: number; nota: string; rango: number; bajo: boolean }[] }[];
+    tipos: { tipo: string; n: number; bajas: number; en_alerta: number }[];
+    vigente: Record<NivelRiesgo, number>;
+  };
 };

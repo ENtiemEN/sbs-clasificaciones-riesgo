@@ -96,7 +96,7 @@ uv pip install -e . pytest nbformat nbconvert ipykernel
 .venv/Scripts/python -m playwright install chromium     # en Linux/Mac: .venv/bin/python
 
 # 2. Pruebas
-.venv/Scripts/python -m pytest                          # 43 pruebas
+.venv/Scripts/python -m pytest                          # 44 pruebas
 
 # 3. Dashboard en local
 cd web
@@ -203,7 +203,7 @@ clasificada), **SC** (sin clasificación) y **EP** (en proceso).
   semestre y que no haya duplicados. Si algo no cuadra, el proceso se detiene.
 - **Validación externa:** la SBS marca con una flecha cada nota que sube o baja. El programa calcula los
   cambios por su cuenta y los compara: **232 de 232** coinciden, sin falsos positivos.
-- 43 pruebas automáticas cubren la lectura, la escala, la analítica y la ausencia de fuga de datos.
+- 44 pruebas automáticas cubren la lectura, la escala, la analítica y la ausencia de fuga de datos.
 
 **Limitaciones:**
 - **2012 es un año parcial:** la serie empieza en marzo de 2012.
@@ -221,6 +221,16 @@ clasificada), **SC** (sin clasificación) y **EP** (en proceso).
 ## 12. Predicción a 12 meses
 
 **Pregunta:** ¿la clasificadora bajará, mantendrá o subirá la nota en los próximos 12 meses? Bancos, financieras, cajas municipales y cajas rurales.
+
+**Respuesta corta:** en parte. El modelo separa bien las notas con más riesgo de las que tienen menos. En 1.482 casos de prueba:
+
+| Riesgo que marcó el modelo | Bajaron de verdad |
+|---|---|
+| Alto (15 % o más) | 22,3 % |
+| Medio (5 % a 15 %) | 9,7 % |
+| Bajo (menos de 5 %) | 1,4 % |
+
+Revisando solo el 20 % de notas con más riesgo se encuentra el 61 % de las bajas. Se usa **XGBoost**: empata con MLP, regresión logística y GRU dentro del margen de error, y da las probabilidades más fiables.
 
 | Modelo | Macro-F1 | ROC-AUC baja | PR-AUC baja |
 |---|---|---|---|

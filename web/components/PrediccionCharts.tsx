@@ -2,6 +2,8 @@
 
 import type { EChartsOption } from "echarts";
 import Chart, { tooltipBase } from "./Chart";
+import { COLOR_NIVEL, nivelDe } from "@/lib/riesgo";
+import { etiquetaPeriodo, notaDeRango } from "@/lib/scale";
 
 const num = (v: number, d = 3) => v.toLocaleString("es-PE", { minimumFractionDigits: d, maximumFractionDigits: d });
 
@@ -51,4 +53,91 @@ export function Importancia({ filas }: { filas: { familia: string; pr_auc: numbe
     series: [{ name: "Caída de PR-AUC", type: "bar", barMaxWidth: 18, itemStyle: { color: "var(--series-1)", borderRadius: [0, 4, 4, 0] }, data: d.map((f) => f.pr_auc) }],
   };
   return <Chart option={option} height={330} ariaLabel="Importancia de cada familia de variables para anticipar bajas" />;
+}
+
+const pct0 = (v: number) => `${Math.round(v)}%`;
+
+/** Cuántas bajas se encuentran al revisar las notas de mayor a menor riesgo. */
+export function CurvaRevision({ puntos }: { puntos: { revisado: number; encontrado: number }[] }) {
+  const clave = puntos.find((p) => Math.round(100 * p.revisado) === 20)!;
+  const option: EChartsOption = {
+    grid: { left: 8, right: 20, top: 16, bottom: 28, containLabel: true },
+    tooltip: {
+      ...tooltipBase,
+      trigger: "axis",
+      formatter: (p) => {
+        const [x, y] = (p as unknown as { value: [number, number] }[])[0].value;
+        return `Revisando el <b>${pct0(x)}</b> de las notas<br/>se encuentra el <b>${pct0(y)}</b> de las bajas<br/><span style="color:var(--ink-2)">Al azar: ${pct0(x)}</span>`;
+      },
+    },
+    xAxis: { type: "value", max: 100, name: "Notas revisadas, de mayor a menor riesgo", nameLocation: "middle", nameGap: 28, nameTextStyle: { color: "var(--ink-2)" }, axisLabel: { color: "var(--ink-2)", formatter: "{value}%" }, splitLine: { show: false } },
+    yAxis: { type: "value", max: 100, axisLabel: { color: "var(--ink-2)", formatter: "{value}%" }, splitLine: { lineStyle: { color: "var(--grid)" } } },
+    series: [
+      {
+        name: "Con el modelo",
+        type: "line",
+        symbol: "none",
+        lineStyle: { width: 2.5, color: "var(--series-1)" },
+        data: puntos.map((p) => [100 * p.revisado, 100 * p.encontrado]),
+        markPoint: {
+          symbol: "circle",
+          symbolSize: 11,
+          itemStyle: { color: "var(--series-1)", borderColor: "var(--surface)", borderWidth: 2 },
+          label: { show: true, position: "right", distance: 10, offset: [0, 10], backgroundColor: "var(--surface)", padding: [2, 4], color: "var(--ink)", fontWeight: 600, formatter: `20% revisado:\n${pct0(100 * clave.encontrado)} encontrado` },
+          data: [{ name: "20%", coord: [20, 100 * clave.encontrado] }],
+        },
+      },
+      {
+        name: "Al azar",
+        type: "line",
+        silent: true,
+        showSymbol: true,
+        symbolSize: 0.01,
+        lineStyle: { width: 1.5, type: "dashed", color: "var(--ink-3)" },
+        data: [[0, 0], { value: [70, 70], label: { show: true, position: "bottom", offset: [26, 8], color: "var(--ink-2)", formatter: "Al azar" } }, [100, 100]],
+      },
+    ],
+  };
+  return <Chart option={option} height={290} ariaLabel={`Revisando el 20% de las notas con más riesgo se encuentra el ${pct0(100 * clave.encontrado)} de las bajas`} />;
+}
+
+type Punto = { periodo: string; p: number; nota: string; rango: number; bajo: boolean };
+
+/** Nota y riesgo estimado en dos gráficos alineados que comparten el eje de tiempo. */
+export function CasoReal({ puntos, nombre }: { puntos: Punto[]; nombre: string }) {
+  const x = puntos.map((p) => etiquetaPeriodo(p.periodo));
+  const rangos = puntos.map((p) => p.rango);
+  const eje = { type: "category" as const, data: x, axisTick: { show: false }, axisLine: { lineStyle: { color: "var(--axis)" } } };
+  const option: EChartsOption = {
+    axisPointer: { link: [{ xAxisIndex: "all" }] },
+    grid: [{ left: 48, right: 12, top: 28, height: 100 }, { left: 48, right: 12, top: 172, height: 130 }],
+    title: [
+      { text: "Nota publicada", left: 0, top: 0, textStyle: { fontSize: 12, fontWeight: 600, color: "var(--ink)" } },
+      { text: "Riesgo de baja estimado entonces", left: 0, top: 144, textStyle: { fontSize: 12, fontWeight: 600, color: "var(--ink)" } },
+    ],
+    tooltip: {
+      ...tooltipBase,
+      trigger: "axis",
+      formatter: (q) => {
+        const d = puntos[(q as unknown as { dataIndex: number }[])[0].dataIndex];
+        return `<b>${etiquetaPeriodo(d.periodo)}</b><br/>Nota: ${d.nota}<br/>Riesgo estimado: ${pct0(100 * d.p)} (${nivelDe(d.p).toLowerCase()})<br/>${d.bajo ? "▼ La nota bajó en los 12 meses siguientes" : "No bajó en los 12 meses siguientes"}`;
+      },
+    },
+    xAxis: [{ ...eje, gridIndex: 0, axisLabel: { show: false } }, { ...eje, gridIndex: 1, axisLabel: { color: "var(--ink-2)", hideOverlap: true } }],
+    yAxis: [
+      { type: "value", gridIndex: 0, min: Math.min(...rangos) - 0.5, max: Math.max(...rangos) + 0.5, interval: 0.5, axisLabel: { color: "var(--ink-2)", formatter: (v: number) => (Number.isInteger(v) ? notaDeRango(v) : "") }, splitLine: { show: false } },
+      { type: "value", gridIndex: 1, max: 35, interval: 10, axisLabel: { color: "var(--ink-2)", formatter: (v: number) => (v > 30 ? "" : `${v}%`) }, splitLine: { lineStyle: { color: "var(--grid)" } } },
+    ],
+    series: [
+      { type: "line", step: "middle", symbol: "none", lineStyle: { width: 2.5, color: "var(--ink)" }, data: rangos },
+      {
+        type: "bar",
+        xAxisIndex: 1,
+        yAxisIndex: 1,
+        barMaxWidth: 26,
+        data: puntos.map((p) => ({ value: 100 * p.p, itemStyle: { color: COLOR_NIVEL[nivelDe(p.p)], borderRadius: [4, 4, 0, 0] }, label: { show: p.bajo, position: "top", formatter: "▼", color: "var(--ink)" } })),
+      },
+    ],
+  };
+  return <Chart option={option} height={332} ariaLabel={`Nota y riesgo estimado de ${nombre} en el tiempo`} />;
 }
