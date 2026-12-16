@@ -9,6 +9,7 @@ export const NAV = [
   ["/comparar", "Comparar"],
   ["/clasificadoras", "Clasificadoras"],
   ["/transiciones", "Transiciones"],
+  ["/prediccion", "Predicción"],
   ["/metodologia", "Metodología"],
 ] as const;
 

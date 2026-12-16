@@ -1,0 +1,87 @@
+﻿entidad_id,entidad,ecr,tipo,nota,p_baja,p_mantiene,p_sube,senal
+crac-los-andes,CRAC LOS ANDES,jcr,Cajas rurales,B-,0.2284,0.7386,0.033,baja
+cmac-del-santa,CMAC DEL SANTA,apoyo,Cajas municipales,C-,0.1691,0.8025,0.0283,baja
+crac-los-andes,CRAC LOS ANDES,microrate,Cajas rurales,C+,0.1529,0.7766,0.0705,baja
+cmac-paita,CMAC PAITA,microrate,Cajas municipales,C,0.1247,0.8268,0.0485,baja
+cmac-paita,CMAC PAITA,apoyo,Cajas municipales,C,0.124,0.8275,0.0485,baja
+cmac-del-santa,CMAC DEL SANTA,microrate,Cajas municipales,D+,0.1118,0.8274,0.0608,baja
+financ-proempresa,FINANC. PROEMPRESA,apoyo,Financieras,C,0.0942,0.7634,0.1423,sube
+financ-proempresa,FINANC. PROEMPRESA,moodys,Financieras,C,0.0939,0.7653,0.1408,sube
+infinance-xp-s-a,INFINANCE XP S.A.,apoyo,Financieras,A-,0.0627,0.8547,0.0826,sube
+infinance-xp-s-a,INFINANCE XP S.A.,moodys,Financieras,A-,0.0624,0.858,0.0796,sube
+crac-incasur,CRAC INCASUR,moodys,Cajas rurales,C-,0.0536,0.8723,0.0741,sube
+crac-incasur,CRAC INCASUR,apoyo,Cajas rurales,C-,0.0529,0.8728,0.0743,sube
+banco-pichincha,BANCO PICHINCHA,moodys,Bancos,A-,0.046,0.9033,0.0507,mantiene
+banco-pichincha,BANCO PICHINCHA,apoyo,Bancos,A-,0.0451,0.9036,0.0514,mantiene
+crac-prymera,CRAC PRYMERA,jcr,Cajas rurales,C,0.0406,0.8595,0.0999,sube
+cmac-maynas,CMAC MAYNAS,moodys,Cajas municipales,B-,0.0381,0.8205,0.1414,sube
+cmac-maynas,CMAC MAYNAS,apoyo,Cajas municipales,B-,0.0376,0.8207,0.1418,sube
+bancom,BANCOM,moodys,Bancos,B+,0.0352,0.8783,0.0865,sube
+bancom,BANCOM,apoyo,Bancos,B+,0.0339,0.8812,0.0849,sube
+crac-prymera,CRAC PRYMERA,apoyo,Cajas rurales,C,0.0328,0.8886,0.0786,sube
+alfin-banco,ALFIN BANCO,jcr,Bancos,A-,0.0325,0.9217,0.0458,mantiene
+alfin-banco,ALFIN BANCO,pcr,Bancos,B+,0.0314,0.8521,0.1164,sube
+crac-cencosud-scotia,CRAC CENCOSUD SCOTIA,moodys,Cajas rurales,A-,0.0243,0.8492,0.1265,sube
+banco-ripley,BANCO RIPLEY,moodys,Bancos,B+,0.0241,0.8463,0.1296,sube
+banco-ripley,BANCO RIPLEY,pcr,Bancos,B+,0.0241,0.8461,0.1298,sube
+crac-cencosud-scotia,CRAC CENCOSUD SCOTIA,apoyo,Cajas rurales,A-,0.0236,0.8496,0.1269,sube
+financiera-confianza,FINANCIERA CONFIANZA,apoyo,Financieras,A-,0.0233,0.9264,0.0504,mantiene
+financiera-surgir,FINANCIERA SURGIR,moodys,Financieras,A-,0.023,0.9343,0.0427,mantiene
+financiera-confianza,FINANCIERA CONFIANZA,moodys,Financieras,A-,0.0228,0.9275,0.0498,mantiene
+financiera-surgir,FINANCIERA SURGIR,apoyo,Financieras,A-,0.0223,0.9349,0.0428,mantiene
+cmac-piura,CMAC PIURA,microrate,Cajas municipales,B+,0.0221,0.9118,0.0661,mantiene
+banco-gnb,BANCO GNB,pcr,Bancos,A,0.0208,0.891,0.0883,sube
+banco-gnb,BANCO GNB,moodys,Bancos,A,0.0205,0.8922,0.0873,sube
+cmac-trujillo,CMAC TRUJILLO,moodys,Cajas municipales,B+,0.0185,0.7832,0.1983,sube
+cmac-trujillo,CMAC TRUJILLO,apoyo,Cajas municipales,B+,0.018,0.7833,0.1987,sube
+cmac-piura,CMAC PIURA,moodys,Cajas municipales,B,0.0174,0.8075,0.1751,sube
+bank-of-china-peru,BANK OF CHINA (PERU),moodys,Bancos,A,0.0162,0.955,0.0288,mantiene
+bn-santander-cons,BN. SANTANDER CONS.,moodys,Bancos,A,0.0158,0.928,0.0562,mantiene
+bn-santander-cons,BN. SANTANDER CONS.,apoyo,Bancos,A,0.0155,0.9281,0.0564,mantiene
+mitsui-auto-finance,MITSUI AUTO FINANCE,apoyo,Financieras,A,0.0143,0.9522,0.0335,mantiene
+financiera-qapaq,FINANCIERA QAPAQ,apoyo,Financieras,C+,0.0143,0.9378,0.048,mantiene
+banbif,BANBIF,moodys,Bancos,A,0.0143,0.948,0.0377,mantiene
+cmcp-lima,CMCP LIMA,microrate,Cajas municipales,B-,0.0141,0.875,0.1109,sube
+cmac-ica,CMAC ICA,pcr,Cajas municipales,B+,0.014,0.8569,0.1291,sube
+banco-bci,BANCO BCI,moodys,Bancos,A,0.014,0.958,0.0281,mantiene
+cmac-tacna,CMAC TACNA,jcr,Cajas municipales,C+,0.0139,0.8582,0.1278,sube
+banco-bci,BANCO BCI,apoyo,Bancos,A,0.0139,0.958,0.0281,mantiene
+cmac-tacna,CMAC TACNA,moodys,Cajas municipales,C+,0.0138,0.8555,0.1307,sube
+cmac-ica,CMAC ICA,jcr,Cajas municipales,B+,0.0136,0.8342,0.1522,sube
+cmcp-lima,CMCP LIMA,jcr,Cajas municipales,B-,0.0132,0.8555,0.1313,sube
+banco-falabella,BANCO FALABELLA,moodys,Bancos,A,0.0125,0.8812,0.1063,sube
+banco-falabella,BANCO FALABELLA,apoyo,Bancos,A,0.0121,0.8813,0.1065,sube
+icbc-peru-bank-s-a,ICBC PERU BANK S.A.,pcr,Bancos,A,0.0113,0.9348,0.054,mantiene
+compartamos-banco,COMPARTAMOS BANCO,jcr,Bancos,A,0.0112,0.9613,0.0275,mantiene
+bank-of-china-peru,BANK OF CHINA (PERU),apoyo,Bancos,A+,0.0104,0.984,0.0056,mantiene
+financiera-qapaq,FINANCIERA QAPAQ,pcr,Financieras,C,0.0104,0.9105,0.0791,sube
+compartamos-banco,COMPARTAMOS BANCO,apoyo,Bancos,A,0.0097,0.9699,0.0204,mantiene
+santander-peru,SANTANDER PERU,moodys,Bancos,A+,0.0097,0.9773,0.013,mantiene
+santander-peru,SANTANDER PERU,apoyo,Bancos,A+,0.0096,0.9769,0.0134,mantiene
+mitsui-auto-finance,MITSUI AUTO FINANCE,moodys,Financieras,A-,0.0092,0.9339,0.0569,mantiene
+banbif,BANBIF,pcr,Bancos,A+,0.0089,0.9834,0.0077,mantiene
+banco-efectiva,BANCO EFECTIVA,jcr,Bancos,A,0.0088,0.9614,0.0298,mantiene
+mibanco,MIBANCO,moodys,Bancos,A,0.0083,0.9334,0.0583,mantiene
+mibanco,MIBANCO,apoyo,Bancos,A,0.008,0.9335,0.0584,mantiene
+compartamos-banco,COMPARTAMOS BANCO,moodys,Bancos,A-,0.0079,0.9401,0.052,mantiene
+cmac-arequipa,CMAC AREQUIPA,pcr,Cajas municipales,A-,0.0079,0.9433,0.0488,mantiene
+cmac-arequipa,CMAC AREQUIPA,jcr,Cajas municipales,A-,0.0078,0.9322,0.06,mantiene
+icbc-peru-bank-s-a,ICBC PERU BANK S.A.,apoyo,Bancos,A+,0.0077,0.9835,0.0088,mantiene
+bbva,BBVA,moodys,Bancos,A+,0.0065,0.9618,0.0317,mantiene
+bbva,BBVA,apoyo,Bancos,A+,0.0064,0.9615,0.0321,mantiene
+banco-efectiva,BANCO EFECTIVA,pcr,Bancos,A-,0.0063,0.9409,0.0529,mantiene
+banco-efectiva,BANCO EFECTIVA,moodys,Bancos,A-,0.0063,0.941,0.0528,mantiene
+cmac-cusco,CMAC CUSCO,jcr,Cajas municipales,A-,0.0055,0.9164,0.0781,sube
+cmac-cusco,CMAC CUSCO,pcr,Cajas municipales,A-,0.0055,0.9303,0.0642,mantiene
+cmac-huancayo,CMAC HUANCAYO,pcr,Cajas municipales,A-,0.005,0.9676,0.0274,mantiene
+scotiabank-peru,SCOTIABANK PERU,moodys,Bancos,A+,0.0049,0.9753,0.0199,mantiene
+interbank,INTERBANK,moodys,Bancos,A+,0.0049,0.9665,0.0286,mantiene
+cmac-cusco,CMAC CUSCO,apoyo,Cajas municipales,A-,0.0048,0.9364,0.0588,mantiene
+scotiabank-peru,SCOTIABANK PERU,apoyo,Bancos,A+,0.0047,0.9754,0.0199,mantiene
+cmac-huancayo,CMAC HUANCAYO,jcr,Cajas municipales,A-,0.0046,0.9653,0.0301,mantiene
+interbank,INTERBANK,apoyo,Bancos,A+,0.0043,0.9699,0.0258,mantiene
+banco-de-credito,BANCO DE CREDITO,moodys,Bancos,A+,0.0026,0.9792,0.0182,mantiene
+banco-de-credito,BANCO DE CREDITO,apoyo,Bancos,A+,0.0026,0.9792,0.0182,mantiene
+banco-de-credito,BANCO DE CREDITO,pcr,Bancos,A+,0.0026,0.9798,0.0176,mantiene
+citibank-del-peru,CITIBANK DEL PERU,pcr,Bancos,A+,0.0021,0.9916,0.0063,mantiene
+citibank-del-peru,CITIBANK DEL PERU,apoyo,Bancos,A+,0.0021,0.9916,0.0063,mantiene

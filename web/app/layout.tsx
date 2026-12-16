@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-screen antialiased">
         <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-3 px-5 py-4">
             <Link href="/" className="leading-tight">
               <span className="block text-[15px] font-semibold tracking-tight">Clasificaciones de riesgo</span>
               <span className="block text-xs text-ink-2">Sistema financiero y de seguros del Perú · 2012–2026</span>

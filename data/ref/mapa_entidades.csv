@@ -1,0 +1,98 @@
+﻿tipo,nombre_fuente,entidad_id,motivo
+Banco,B. Continental,bbva,Nombre anterior de BBVA Perú (hasta 2019)
+Banco,B. BBVA Perú,bbva,Nombre actual
+Banco,B. De Comercio,bancom,Nombre anterior de Bancom
+Banco,BANCOM,bancom,Nombre actual
+Banco,B. De Crédito del Perú (con sucursales en el exterior),banco-de-credito,Mismo nombre
+Banco,B. Financiero,banco-pichincha,Nombre anterior de Banco Pichincha (hasta 2018)
+Banco,B. Pichincha,banco-pichincha,Nombre actual
+Banco,B. Interamericano de Finanzas,banbif,BanBif es su nombre comercial
+Banco,Scotiabank Perú (con Sucursales en el Exterior),scotiabank-peru,Mismo nombre
+Banco,Scotiabank Perú,scotiabank-peru,Mismo nombre
+Banco,Citibank,citibank-del-peru,Mismo nombre
+Banco,Interbank,interbank,Mismo nombre
+Banco,Interbank (con sucursales en el exterior),interbank,Mismo nombre
+Banco,Mibanco,mibanco,Mismo nombre
+Banco,HSBC Bank Perú,banco-gnb,Adquirido y renombrado Banco GNB (2013)
+Banco,B. GNB,banco-gnb,Nombre actual
+Banco,B. Falabella Perú,banco-falabella,Mismo nombre
+Banco,B. Santander Perú,santander-peru,Mismo nombre
+Banco,B. Ripley,banco-ripley,Mismo nombre
+Banco,B. Azteca Perú,alfin-banco,Nombre anterior de Alfin Banco (hasta 2021)
+Banco,Alfin Banco,alfin-banco,Nombre actual
+Banco,Deutsche Bank Perú,deutsche-bank-peru,Mismo nombre
+Banco,B. Cencosud,crac-cencosud-scotia,Antecesor: se convirtió en caja rural (CRAC CAT) en 2019
+Banco,B. ICBC,icbc-peru-bank-s-a,Mismo nombre
+Banco,B. China Perú,bank-of-china-peru,Mismo nombre
+Banco,Bank of China,bank-of-china-peru,Mismo nombre
+Banco,B. BCI Perú,banco-bci,Mismo nombre
+Banco,Compartamos Banco,compartamos-banco,Se convirtió de financiera a banco
+Banco,Santander Consumer Bank,bn-santander-cons,Antes CrediScotia; se convirtió en banco
+Banco,B. Efectiva,banco-efectiva,Se convirtió de financiera a banco (2026)
+Financiera,Crediscotia Financiera,bn-santander-cons,Antecesor de Santander Consumer
+Financiera,Financiera Santander Consumer,bn-santander-cons,Nombre de transición (2025)
+Financiera,Financiera TFC S.A.,financiera-tfc-el,Mismo nombre; en liquidación desde 2019
+Financiera,Financiera Edyficar,financiera-edyficar,Mismo nombre; se fusionó con Mibanco
+Financiera,Financiera Crear,compartamos-banco,Antecesor de Compartamos Financiera (2013)
+Financiera,Compartamos Financiera,compartamos-banco,Antes de convertirse en banco
+Financiera,Financiera Confianza,financiera-confianza,Mismo nombre
+Financiera,Financiera Efectiva,banco-efectiva,Antes de convertirse en banco
+Financiera,Financiera Universal,financiera-qapaq,Nombre anterior de Qapaq
+Financiera,Financiera Qapaq,financiera-qapaq,Nombre actual
+Financiera,Financiera UNO,infinance-xp-s-a,Nombre anterior (hasta 2016)
+Financiera,Financiera Oh!,infinance-xp-s-a,Nombre anterior (hasta 2025)
+Financiera,InFinance XP,infinance-xp-s-a,Nombre actual
+Financiera,Amérika Financiera,amerika-financ-el,Mismo nombre
+Financiera,Mitsui Auto Finance,mitsui-auto-finance,Mismo nombre
+Financiera,Financiera Proempresa,financ-proempresa,Mismo nombre
+Financiera,Financiera Nueva Visión,financ-credinka,Antecesor: absorbió a CRAC Credinka y tomó su nombre (2015)
+Financiera,Financiera Credinka,financ-credinka,Nombre posterior a la fusión
+Financiera,Financiera Surgir,financiera-surgir,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Arequipa,cmac-arequipa,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Cusco,cmac-cusco,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Del Santa,cmac-del-santa,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Huancayo,cmac-huancayo,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Ica,cmac-ica,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Maynas,cmac-maynas,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Paita,cmac-paita,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Pisco,cmac-pisco,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Piura,cmac-piura,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Sullana,cmac-sullana,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Tacna,cmac-tacna,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMAC Trujillo,cmac-trujillo,Mismo nombre
+Caja Municipal de Ahorro y Crédito,CMCP Lima,cmcp-lima,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Cajamarca,crac-cajamarca,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Chavín,crac-raiz-en-liquida,Antecesor: se fusionó con Edpyme Raíz (2016). Sus notas C-/D de 2012-2015 lo confirman
+Caja Rural de Ahorro y Crédito,CRAC Raíz,crac-raiz-en-liquida,Nombre posterior a la fusión
+Caja Rural de Ahorro y Crédito,CRAC Sipán,crac-sipan-liquid,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Libertadores Ayacucho,caja-los-libertadore,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Los Andes,crac-los-andes,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Nuestra Gente,crac-nuestra-gente,Se fusionó con Financiera Confianza (2013)
+Caja Rural de Ahorro y Crédito,CRAC Profinanzas,crac-profinanzas,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Prymera,crac-prymera,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC Credinka,crac-credinka,Absorbida por Financiera Nueva Visión (2015)
+Caja Rural de Ahorro y Crédito,CRAC Señor de Luren,cr-sr-luren-el,Mismo nombre; intervenida en 2015
+Caja Rural de Ahorro y Crédito,CRAC Incasur,crac-incasur,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC del Centro,crac-del-centro,Mismo nombre
+Caja Rural de Ahorro y Crédito,CRAC CAT,crac-cencosud-scotia,Nombre de transición (2019-2020)
+Caja Rural de Ahorro y Crédito,CRAC Cencosud Scotia,crac-cencosud-scotia,Nombre actual
+Empresa de Créditos,Nueva Visión,financ-credinka,Antes de convertirse en financiera (solo aporta historial)
+Empresa de Créditos,Proempresa,financ-proempresa,Antes de convertirse en financiera (solo aporta historial)
+Empresa de Créditos,Alternativa,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Acceso Crediticio,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Credivisión,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Pro Negocios,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Raíz,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Solidaridad,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Micasita,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Credijet,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Marcimex,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Inversiones La Cruz,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,BBVA Consumer Finance,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,GMG,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Santander,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Progreso,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Servicios Financieros Total,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Volvo Finance,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Santander Consumo,,Fuera de alcance: empresa de créditos
+Empresa de Créditos,Vívela,,Fuera de alcance: empresa de créditos

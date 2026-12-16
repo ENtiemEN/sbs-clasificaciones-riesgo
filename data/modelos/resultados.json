@@ -1,0 +1,6585 @@
+{
+ "horizonte_meses": 12,
+ "periodos_prueba": [
+  "201701",
+  "202502"
+ ],
+ "panel": {
+  "filas": 2814,
+  "con_objetivo": 2384,
+  "entidades": 57,
+  "variables": 86,
+  "excluidas": 176,
+  "clases": {
+   "baja": 187,
+   "mantiene": 2045,
+   "sube": 152
+  },
+  "por_tipo": [
+   {
+    "tipo": "Bancos",
+    "entidades": 22,
+    "filas": 933,
+    "baja": 26,
+    "mantiene": 863,
+    "sube": 44
+   },
+   {
+    "tipo": "Cajas municipales",
+    "entidades": 13,
+    "filas": 636,
+    "baja": 63,
+    "mantiene": 509,
+    "sube": 64
+   },
+   {
+    "tipo": "Cajas rurales",
+    "entidades": 13,
+    "filas": 325,
+    "baja": 52,
+    "mantiene": 259,
+    "sube": 14
+   },
+   {
+    "tipo": "Financieras",
+    "entidades": 13,
+    "filas": 490,
+    "baja": 46,
+    "mantiene": 414,
+    "sube": 30
+   }
+  ],
+  "letras": {
+   "A": 1002,
+   "B": 836,
+   "C": 429,
+   "D/E": 117
+  }
+ },
+ "nombres": {
+  "persistencia": "Persistencia (línea base)",
+  "transicion": "Matriz de transición",
+  "logistica": "Regresión logística",
+  "random_forest": "Random Forest",
+  "xgboost": "XGBoost",
+  "mlp": "MLP",
+  "gru": "GRU"
+ },
+ "hiperparametros": {
+  "cambio": {
+   "logistica": {
+    "C": 0.03,
+    "peso": 0.5,
+    "macro_f1_ajuste": 0.4162496104419879
+   },
+   "random_forest": {
+    "hoja": 3,
+    "peso": 1.0,
+    "macro_f1_ajuste": 0.4125583282613106
+   },
+   "xgboost": {
+    "prof": 2,
+    "arboles": 100,
+    "peso": 1.0,
+    "macro_f1_ajuste": 0.3866992542457856
+   },
+   "mlp": {
+    "oculta": 16,
+    "l2": 0.001,
+    "peso": 0.5,
+    "macro_f1_ajuste": 0.4143039680451834
+   },
+   "gru": {
+    "oculta": 32,
+    "l2": 0.001,
+    "peso": 0.5,
+    "macro_f1_ajuste": 0.418641565153193
+   }
+  },
+  "letra": {
+   "logistica": {
+    "C": 0.3,
+    "peso": 0.5,
+    "macro_f1_ajuste": 0.766649681316371
+   },
+   "random_forest": {
+    "hoja": 3,
+    "peso": 0.5,
+    "macro_f1_ajuste": 0.8511581011581011
+   },
+   "xgboost": {
+    "prof": 2,
+    "arboles": 100,
+    "peso": 0.5,
+    "macro_f1_ajuste": 0.9124869209020682
+   },
+   "mlp": {
+    "oculta": 64,
+    "l2": 0.001,
+    "peso": 1.0,
+    "macro_f1_ajuste": 0.74726781728568
+   },
+   "gru": {
+    "oculta": 32,
+    "l2": 0.1,
+    "peso": 1.0,
+    "macro_f1_ajuste": 0.823156530969031
+   }
+  }
+ },
+ "cambio": {
+  "clases": [
+   "baja",
+   "mantiene",
+   "sube"
+  ],
+  "modelos": {
+   "persistencia": {
+    "n": 1482,
+    "macro_f1": 0.307915758896151,
+    "balanced_acc": 0.3333333333333333,
+    "accuracy": 0.8582995951417004,
+    "roc_auc_baja": 0.5,
+    "pr_auc_baja": 0.07422402159244265,
+    "recall_baja": 0.0,
+    "precision_baja": null,
+    "roc_auc_sube": 0.5,
+    "pr_auc_sube": 0.06747638326585695,
+    "recall_sube": 0.0,
+    "precision_sube": null,
+    "brier": 0.2834008097165992,
+    "ic_macro_f1": [
+     0.29994483521443854,
+     0.3145798811120756
+    ],
+    "dif_vs_base": {
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.5,
+     0.5
+    ],
+    "ic_pr_auc_baja": [
+     0.04283961631921402,
+     0.11400874439461883
+    ],
+    "confusion": [
+     [
+      0,
+      110,
+      0
+     ],
+     [
+      0,
+      1272,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.3227649243073408,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9385382059800664,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.023255813953488372,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.03820598006644518,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.12292358803986711,
+      "confusion": [
+       [
+        0,
+        14,
+        0
+       ],
+       [
+        0,
+        565,
+        0
+       ],
+       [
+        0,
+        23,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.3032535297728668,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8344594594594594,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.11148648648648649,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.05405405405405406,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3310810810810811,
+      "confusion": [
+       [
+        0,
+        33,
+        0
+       ],
+       [
+        0,
+        247,
+        0
+       ],
+       [
+        0,
+        16,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.29307116104868913,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7844611528822055,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.07268170426065163,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.14285714285714285,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.43107769423558895,
+      "confusion": [
+       [
+        0,
+        29,
+        0
+       ],
+       [
+        0,
+        313,
+        0
+       ],
+       [
+        0,
+        57,
+        0
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.29518072289156627,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7945945945945946,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.1837837837837838,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.021621621621621623,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.41081081081081083,
+      "confusion": [
+       [
+        0,
+        34,
+        0
+       ],
+       [
+        0,
+        147,
+        0
+       ],
+       [
+        0,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.3127572016460905,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8837209302325582,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.046511627906976744,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.06976744186046512,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.23255813953488372
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.3045267489711934,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8409090909090909,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.06818181818181818,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.09090909090909091,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3181818181818182
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.294478527607362,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7912087912087912,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.07692307692307693,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.13186813186813187,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.4175824175824176
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.3064182194616977,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8505747126436781,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.04597701149425287,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.10344827586206896,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2988505747126437
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.3134920634920635,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8876404494382022,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.10112359550561797,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.011235955056179775,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2247191011235955
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.3130081300813008,
+      "balanced_acc": 0.5,
+      "accuracy": 0.8850574712643678,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.11494252873563218,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "recall_sube": null,
+      "precision_sube": null,
+      "brier": 0.22988505747126436
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.3164556962025316,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.08433734939759036,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.012048192771084338,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.1927710843373494
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.29914529914529914,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.813953488372093,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.13953488372093023,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.046511627906976744,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.37209302325581395
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.2913907284768212,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7764705882352941,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.16470588235294117,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.058823529411764705,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.4470588235294118
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.3096774193548387,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8674698795180723,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.07228915662650602,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.060240963855421686,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.26506024096385544
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.29357798165137616,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7868852459016393,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.06557377049180328,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.14754098360655737,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.4262295081967213
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.30303030303030304,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8333333333333334,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.07575757575757576,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.09090909090909091,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3333333333333333
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.31422505307855625,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.891566265060241,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.060240963855421686,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.04819277108433735,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.21686746987951808
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.3164556962025316,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.07228915662650602,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.024096385542168676,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.1927710843373494
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.31223628691983124,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8809523809523809,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.07142857142857142,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.047619047619047616,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.23809523809523808
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.3224400871459695,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9367088607594937,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.02531645569620253,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.0379746835443038,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.12658227848101267
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.30905077262693154,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8641975308641975,
+      "roc_auc_baja": 0.5,
+      "pr_auc_baja": 0.037037037037037035,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.09876543209876543,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2716049382716049
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.30385487528344673,
+      "balanced_acc": 0.5,
+      "accuracy": 0.8375,
+      "recall_baja": null,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5,
+      "pr_auc_sube": 0.1625,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.325
+     }
+    }
+   },
+   "transicion": {
+    "n": 1482,
+    "macro_f1": 0.307915758896151,
+    "balanced_acc": 0.3333333333333333,
+    "accuracy": 0.8582995951417004,
+    "roc_auc_baja": 0.7187085873310365,
+    "pr_auc_baja": 0.13912881285617534,
+    "recall_baja": 0.0,
+    "precision_baja": null,
+    "roc_auc_sube": 0.65188494934877,
+    "pr_auc_sube": 0.10070729837834086,
+    "recall_sube": 0.0,
+    "precision_sube": null,
+    "brier": 0.23996832553262604,
+    "ic_macro_f1": [
+     0.29994483521443854,
+     0.3145798811120756
+    ],
+    "dif_vs_base": {
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.6189653186070163,
+     0.8064999836247061
+    ],
+    "ic_pr_auc_baja": [
+     0.08645779896870336,
+     0.2218630583392492
+    ],
+    "confusion": [
+     [
+      0,
+      110,
+      0
+     ],
+     [
+      0,
+      1272,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.3227649243073408,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9385382059800664,
+      "roc_auc_baja": 0.44387755102040816,
+      "pr_auc_baja": 0.02612896196281554,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.6014868213561613,
+      "pr_auc_sube": 0.07014608264429893,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.11668287755355007,
+      "confusion": [
+       [
+        0,
+        14,
+        0
+       ],
+       [
+        0,
+        565,
+        0
+       ],
+       [
+        0,
+        23,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.3032535297728668,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8344594594594594,
+      "roc_auc_baja": 0.8011291623458923,
+      "pr_auc_baja": 0.29993142952553986,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.7799107142857142,
+      "pr_auc_sube": 0.11206563269291642,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2653260520806612,
+      "confusion": [
+       [
+        0,
+        33,
+        0
+       ],
+       [
+        0,
+        247,
+        0
+       ],
+       [
+        0,
+        16,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.29307116104868913,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7844611528822055,
+      "roc_auc_baja": 0.5924510717614165,
+      "pr_auc_baja": 0.0867618778869493,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.49635785369857394,
+      "pr_auc_sube": 0.1404669037654152,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.36677991055933157,
+      "confusion": [
+       [
+        0,
+        29,
+        0
+       ],
+       [
+        0,
+        313,
+        0
+       ],
+       [
+        0,
+        57,
+        0
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.29518072289156627,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7945945945945946,
+      "roc_auc_baja": 0.6003116478379431,
+      "pr_auc_baja": 0.23582314739490787,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.42403314917127066,
+      "pr_auc_sube": 0.022495968943337365,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3270717320165712,
+      "confusion": [
+       [
+        0,
+        34,
+        0
+       ],
+       [
+        0,
+        147,
+        0
+       ],
+       [
+        0,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.3127572016460905,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8837209302325582,
+      "roc_auc_baja": 0.6234756097560976,
+      "pr_auc_baja": 0.07741738066095472,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.6187499999999999,
+      "pr_auc_sube": 0.12786871224193969,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.21154133281623314
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.3045267489711934,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8409090909090909,
+      "roc_auc_baja": 0.7164634146341464,
+      "pr_auc_baja": 0.125,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.54453125,
+      "pr_auc_sube": 0.10478068354780684,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.28286252248541294
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.294478527607362,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7912087912087912,
+      "roc_auc_baja": 0.7253401360544218,
+      "pr_auc_baja": 0.1355889724310777,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.580168776371308,
+      "pr_auc_sube": 0.17627880393837841,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3540539088739684
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.3064182194616977,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8505747126436781,
+      "roc_auc_baja": 0.7575301204819277,
+      "pr_auc_baja": 0.11267942583732057,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.6331908831908831,
+      "pr_auc_sube": 0.15646214090860794,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2620276645686802
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.3134920634920635,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8876404494382022,
+      "roc_auc_baja": 0.7694444444444444,
+      "pr_auc_baja": 0.2318263607737292,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.36363636363636365,
+      "pr_auc_sube": 0.013333333333333334,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.1934685238901511
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.3130081300813008,
+      "balanced_acc": 0.5,
+      "accuracy": 0.8850574712643678,
+      "roc_auc_baja": 0.775974025974026,
+      "pr_auc_baja": 0.26659629368988974,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "recall_sube": null,
+      "precision_sube": null,
+      "brier": 0.19258956873460772
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.3164556962025316,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.5986842105263157,
+      "pr_auc_baja": 0.17059835982585805,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.7621951219512195,
+      "pr_auc_sube": 0.029411764705882353,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.18315979184629044
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.29914529914529914,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.813953488372093,
+      "roc_auc_baja": 0.713963963963964,
+      "pr_auc_baja": 0.2482558139534884,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.41768292682926833,
+      "pr_auc_sube": 0.05182724252491694,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3024679045909939
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.2913907284768212,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7764705882352941,
+      "roc_auc_baja": 0.7464788732394365,
+      "pr_auc_baja": 0.30132308242445915,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.5475,
+      "pr_auc_sube": 0.1265597147950089,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.35112957038412845
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.3096774193548387,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8674698795180723,
+      "roc_auc_baja": 0.487012987012987,
+      "pr_auc_baja": 0.0820674000349223,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.9307692307692308,
+      "pr_auc_sube": 0.6625,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.23598347866799801
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.29357798165137616,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.7868852459016393,
+      "roc_auc_baja": 0.7149122807017545,
+      "pr_auc_baja": 0.11950146627565983,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.8397435897435896,
+      "pr_auc_sube": 0.5301075268817204,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3351985150178879
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.30303030303030304,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8333333333333334,
+      "roc_auc_baja": 0.8114754098360655,
+      "pr_auc_baja": 0.18917748917748917,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.8152777777777778,
+      "pr_auc_sube": 0.24920255183413076,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2640969116859491
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.31422505307855625,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.891566265060241,
+      "roc_auc_baja": 0.8615384615384616,
+      "pr_auc_baja": 0.2021680216802168,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.9034810126582278,
+      "pr_auc_sube": 0.2554347826086957,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.17821189584528777
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.3164556962025316,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.8852813852813852,
+      "pr_auc_baja": 0.27073906485671195,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.8703703703703703,
+      "pr_auc_sube": 0.09090909090909091,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.1582577158065747
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.31223628691983124,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8809523809523809,
+      "roc_auc_baja": 0.8568376068376068,
+      "pr_auc_baja": 0.22905982905982905,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.75,
+      "pr_auc_sube": 0.09294871794871795,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.19179374150907563
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.3224400871459695,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.9367088607594937,
+      "roc_auc_baja": 0.922077922077922,
+      "pr_auc_baja": 0.14285714285714285,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.6644736842105263,
+      "pr_auc_sube": 0.08823529411764706,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.11463699003646945
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.30905077262693154,
+      "balanced_acc": 0.3333333333333333,
+      "accuracy": 0.8641975308641975,
+      "roc_auc_baja": 0.9230769230769231,
+      "pr_auc_baja": 0.2,
+      "recall_baja": 0.0,
+      "precision_baja": null,
+      "roc_auc_sube": 0.6738013698630136,
+      "pr_auc_sube": 0.20151072124756333,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.23475671925763367
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.30385487528344673,
+      "balanced_acc": 0.5,
+      "accuracy": 0.8375,
+      "recall_baja": null,
+      "precision_baja": null,
+      "roc_auc_sube": 0.6854190585533868,
+      "pr_auc_sube": 0.2595223325062035,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2865672420394536
+     }
+    }
+   },
+   "logistica": {
+    "n": 1482,
+    "macro_f1": 0.465324097217263,
+    "balanced_acc": 0.46495044787497614,
+    "accuracy": 0.7982456140350878,
+    "roc_auc_baja": 0.8117744500397561,
+    "pr_auc_baja": 0.27434688460949624,
+    "recall_baja": 0.32727272727272727,
+    "precision_baja": 0.32727272727272727,
+    "roc_auc_sube": 0.6079015918958033,
+    "pr_auc_sube": 0.11397292210230998,
+    "recall_sube": 0.18,
+    "precision_sube": 0.1836734693877551,
+    "brier": 0.24867981358290486,
+    "ic_macro_f1": [
+     0.41755823117314095,
+     0.5129932169228487
+    ],
+    "dif_vs_base": {
+     "media": 0.15588776111390976,
+     "ic": [
+      0.10756332497285057,
+      0.20464952385481053
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.7245102142329772,
+     0.8767386753401186
+    ],
+    "ic_pr_auc_baja": [
+     0.17316781985117474,
+     0.3986940696845292
+    ],
+    "confusion": [
+     [
+      36,
+      69,
+      5
+     ],
+     [
+      68,
+      1129,
+      75
+     ],
+     [
+      6,
+      76,
+      18
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.43718740806119444,
+      "balanced_acc": 0.4120522545301306,
+      "accuracy": 0.8986710963455149,
+      "roc_auc_baja": 0.6943634596695821,
+      "pr_auc_baja": 0.22187174133726284,
+      "recall_baja": 0.2857142857142857,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.5349553202673274,
+      "pr_auc_sube": 0.04414490165591958,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.12877998165872045,
+      "confusion": [
+       [
+        4,
+        9,
+        1
+       ],
+       [
+        3,
+        537,
+        25
+       ],
+       [
+        1,
+        22,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.5070305251828551,
+      "balanced_acc": 0.5276320901320901,
+      "accuracy": 0.7702702702702703,
+      "roc_auc_baja": 0.8590851480585322,
+      "pr_auc_baja": 0.36554038138829564,
+      "recall_baja": 0.42424242424242425,
+      "precision_baja": 0.4,
+      "roc_auc_sube": 0.5566964285714286,
+      "pr_auc_sube": 0.1704995443189904,
+      "recall_sube": 0.3125,
+      "precision_sube": 0.2,
+      "brier": 0.28037922066189974,
+      "confusion": [
+       [
+        14,
+        16,
+        3
+       ],
+       [
+        21,
+        209,
+        17
+       ],
+       [
+        0,
+        11,
+        5
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.44412546517809676,
+      "balanced_acc": 0.4577484252660957,
+      "accuracy": 0.6967418546365914,
+      "roc_auc_baja": 0.8244175209692451,
+      "pr_auc_baja": 0.24082651551812576,
+      "recall_baja": 0.3448275862068966,
+      "precision_baja": 0.2127659574468085,
+      "roc_auc_sube": 0.6195239560890531,
+      "pr_auc_sube": 0.22226453924354095,
+      "recall_sube": 0.21052631578947367,
+      "precision_sube": 0.3157894736842105,
+      "brier": 0.3636767988753312,
+      "confusion": [
+       [
+        10,
+        18,
+        1
+       ],
+       [
+        32,
+        256,
+        25
+       ],
+       [
+        5,
+        40,
+        12
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.42947542617509615,
+      "balanced_acc": 0.44974656529278373,
+      "accuracy": 0.7351351351351352,
+      "roc_auc_baja": 0.6618620958317103,
+      "pr_auc_baja": 0.34201049711188214,
+      "recall_baja": 0.23529411764705882,
+      "precision_baja": 0.4,
+      "roc_auc_sube": 0.6477900552486189,
+      "pr_auc_sube": 0.1577419755385857,
+      "recall_sube": 0.25,
+      "precision_sube": 0.1111111111111111,
+      "brier": 0.34010077137370687,
+      "confusion": [
+       [
+        8,
+        26,
+        0
+       ],
+       [
+        12,
+        127,
+        8
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.35446570972886765,
+      "balanced_acc": 0.34941520467836257,
+      "accuracy": 0.7906976744186046,
+      "roc_auc_baja": 0.5548780487804879,
+      "pr_auc_baja": 0.07030698853615519,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.5916666666666667,
+      "pr_auc_sube": 0.16066145758431633,
+      "recall_sube": 0.16666666666666666,
+      "precision_sube": 0.2,
+      "brier": 0.27261779432423516
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.3455988455988456,
+      "balanced_acc": 0.35735735735735735,
+      "accuracy": 0.7727272727272727,
+      "roc_auc_baja": 0.8252032520325203,
+      "pr_auc_baja": 0.2163205862054967,
+      "recall_baja": 0.16666666666666666,
+      "precision_baja": 0.16666666666666666,
+      "roc_auc_sube": 0.375,
+      "pr_auc_sube": 0.07702543854536159,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.33402596728713296
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.42794486215538846,
+      "balanced_acc": 0.4437830687830688,
+      "accuracy": 0.7472527472527473,
+      "roc_auc_baja": 0.8588435374149659,
+      "pr_auc_baja": 0.5881656426011265,
+      "recall_baja": 0.42857142857142855,
+      "precision_baja": 0.42857142857142855,
+      "roc_auc_sube": 0.5126582278481012,
+      "pr_auc_sube": 0.135589403990308,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3468346008989385
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.41379310344827586,
+      "balanced_acc": 0.38588588588588585,
+      "accuracy": 0.735632183908046,
+      "roc_auc_baja": 0.7801204819277108,
+      "pr_auc_baja": 0.1144110275689223,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.6424501424501424,
+      "pr_auc_sube": 0.42823405121277464,
+      "recall_sube": 0.3333333333333333,
+      "precision_sube": 0.5,
+      "brier": 0.31360326653752457
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.43481953290870495,
+      "balanced_acc": 0.41068917018284107,
+      "accuracy": 0.8314606741573034,
+      "roc_auc_baja": 0.875,
+      "pr_auc_baja": 0.5079977094043591,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.6704545454545454,
+      "pr_auc_sube": 0.03333333333333333,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.19355109707607082
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.4459259259259259,
+      "balanced_acc": 0.6350649350649351,
+      "accuracy": 0.8160919540229885,
+      "roc_auc_baja": 0.790909090909091,
+      "pr_auc_baja": 0.5965121806298276,
+      "recall_baja": 0.4,
+      "precision_baja": 0.5,
+      "recall_sube": null,
+      "precision_sube": 0.0,
+      "brier": 0.18724064950098987
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.3392290249433107,
+      "balanced_acc": 0.3365079365079365,
+      "accuracy": 0.7951807228915663,
+      "roc_auc_baja": 0.5056390977443609,
+      "pr_auc_baja": 0.12977058983569228,
+      "recall_baja": 0.14285714285714285,
+      "precision_baja": 0.125,
+      "roc_auc_sube": 0.6463414634146342,
+      "pr_auc_sube": 0.03333333333333333,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.21513450121844177
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.4676767676767677,
+      "balanced_acc": 0.5857142857142857,
+      "accuracy": 0.686046511627907,
+      "roc_auc_baja": 0.8186936936936937,
+      "pr_auc_baja": 0.431655711527035,
+      "recall_baja": 0.25,
+      "precision_baja": 0.375,
+      "roc_auc_sube": 0.7987804878048781,
+      "pr_auc_sube": 0.2567307692307692,
+      "recall_sube": 0.75,
+      "precision_sube": 0.1875,
+      "brier": 0.2971116827299413
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.44412132961751283,
+      "balanced_acc": 0.5203463203463204,
+      "accuracy": 0.6941176470588235,
+      "roc_auc_baja": 0.7927565392354124,
+      "pr_auc_baja": 0.43855595142410675,
+      "recall_baja": 0.14285714285714285,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.66,
+      "pr_auc_sube": 0.12150450846918043,
+      "recall_sube": 0.6,
+      "precision_sube": 0.1875,
+      "brier": 0.34149314783577844
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.4261460761460762,
+      "balanced_acc": 0.4185185185185185,
+      "accuracy": 0.7951807228915663,
+      "roc_auc_baja": 0.7597402597402598,
+      "pr_auc_baja": 0.30478321576719747,
+      "recall_baja": 0.16666666666666666,
+      "precision_baja": 0.1111111111111111,
+      "roc_auc_sube": 0.6000000000000001,
+      "pr_auc_sube": 0.2763707326063516,
+      "recall_sube": 0.2,
+      "precision_sube": 0.3333333333333333,
+      "brier": 0.24053967374862936
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.4074074074074074,
+      "balanced_acc": 0.47222222222222215,
+      "accuracy": 0.7540983606557377,
+      "roc_auc_baja": 0.8859649122807018,
+      "pr_auc_baja": 0.32234848484848483,
+      "recall_baja": 0.5,
+      "precision_baja": 0.25,
+      "roc_auc_sube": 0.5341880341880343,
+      "pr_auc_sube": 0.18561755219301646,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3408609410339678
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.3784239359460598,
+      "balanced_acc": 0.3575757575757576,
+      "accuracy": 0.7424242424242424,
+      "roc_auc_baja": 0.8426229508196722,
+      "pr_auc_baja": 0.4641698841698842,
+      "recall_baja": 0.2,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.6805555555555556,
+      "pr_auc_sube": 0.15683713594330656,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.2798855902678348
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.4705215419501134,
+      "balanced_acc": 0.5018018018018018,
+      "accuracy": 0.8433734939759037,
+      "roc_auc_baja": 0.823076923076923,
+      "pr_auc_baja": 0.45357142857142857,
+      "recall_baja": 0.6,
+      "precision_baja": 0.42857142857142855,
+      "roc_auc_sube": 0.6012658227848101,
+      "pr_auc_sube": 0.13403263403263405,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.19683619648866327
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.5579797979797979,
+      "balanced_acc": 0.5377777777777778,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.9502164502164503,
+      "pr_auc_baja": 0.7675925925925926,
+      "recall_baja": 0.6666666666666666,
+      "precision_baja": 0.8,
+      "roc_auc_sube": 0.9074074074074073,
+      "pr_auc_sube": 0.16233766233766234,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.12771062716968845
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.7153153153153152,
+      "balanced_acc": 0.7042042042042042,
+      "accuracy": 0.9047619047619048,
+      "roc_auc_baja": 0.9423076923076924,
+      "pr_auc_baja": 0.7642045454545454,
+      "recall_baja": 0.6666666666666666,
+      "precision_baja": 1.0,
+      "roc_auc_sube": 0.76875,
+      "pr_auc_sube": 0.32303921568627453,
+      "recall_sube": 0.5,
+      "precision_sube": 0.3333333333333333,
+      "brier": 0.16771131228429664
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.6172413793103448,
+      "balanced_acc": 0.6996996996996997,
+      "accuracy": 0.9113924050632911,
+      "roc_auc_baja": 0.974025974025974,
+      "pr_auc_baja": 0.41666666666666663,
+      "recall_baja": 0.5,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.763157894736842,
+      "pr_auc_sube": 0.6842105263157894,
+      "recall_sube": 0.6666666666666666,
+      "precision_sube": 0.4,
+      "brier": 0.11882744003805541
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.5555555555555556,
+      "balanced_acc": 0.6749999999999999,
+      "accuracy": 0.8271604938271605,
+      "roc_auc_baja": 0.9743589743589743,
+      "pr_auc_baja": 0.4777777777777778,
+      "recall_baja": 1.0,
+      "precision_baja": 0.42857142857142855,
+      "roc_auc_sube": 0.7414383561643836,
+      "pr_auc_sube": 0.20910854654061178,
+      "recall_sube": 0.125,
+      "precision_sube": 0.25,
+      "brier": 0.23674632682679264
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.3812056737588652,
+      "balanced_acc": 0.5470723306544203,
+      "accuracy": 0.8125,
+      "recall_baja": null,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.7864523536165328,
+      "pr_auc_sube": 0.4411170885308816,
+      "recall_sube": 0.15384615384615385,
+      "precision_sube": 0.6666666666666666,
+      "brier": 0.2761156160556966
+     }
+    }
+   },
+   "random_forest": {
+    "n": 1482,
+    "macro_f1": 0.4174192404926513,
+    "balanced_acc": 0.43025728987993145,
+    "accuracy": 0.7982456140350878,
+    "roc_auc_baja": 0.8122979061754572,
+    "pr_auc_baja": 0.23000993853004714,
+    "recall_baja": 0.35454545454545455,
+    "precision_baja": 0.2727272727272727,
+    "roc_auc_sube": 0.6725,
+    "pr_auc_sube": 0.11663423755346836,
+    "recall_sube": 0.04,
+    "precision_sube": 0.1,
+    "brier": 0.2552033384306383,
+    "ic_macro_f1": [
+     0.37308649375414304,
+     0.4534790726766294
+    ],
+    "dif_vs_base": {
+     "media": 0.10740460807852449,
+     "ic": [
+      0.06560259477525204,
+      0.14505951471252496
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.735157868385599,
+     0.8762919731433283
+    ],
+    "ic_pr_auc_baja": [
+     0.13228827030462154,
+     0.35289000444569163
+    ],
+    "confusion": [
+     [
+      39,
+      67,
+      4
+     ],
+     [
+      100,
+      1140,
+      32
+     ],
+     [
+      4,
+      92,
+      4
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4007713950325141,
+      "balanced_acc": 0.3877755180563953,
+      "accuracy": 0.9219269102990033,
+      "roc_auc_baja": 0.717444120505345,
+      "pr_auc_baja": 0.20798979580594879,
+      "recall_baja": 0.14285714285714285,
+      "precision_baja": 0.25,
+      "roc_auc_sube": 0.7637606067432605,
+      "pr_auc_sube": 0.11344722208030211,
+      "recall_sube": 0.043478260869565216,
+      "precision_sube": 0.09090909090909091,
+      "brier": 0.11437164281453112,
+      "confusion": [
+       [
+        2,
+        9,
+        3
+       ],
+       [
+        6,
+        552,
+        7
+       ],
+       [
+        0,
+        22,
+        1
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.4679586563307494,
+      "balanced_acc": 0.5007923363186522,
+      "accuracy": 0.7398648648648649,
+      "roc_auc_baja": 0.8725659638207167,
+      "pr_auc_baja": 0.35987432714393996,
+      "recall_baja": 0.5757575757575758,
+      "precision_baja": 0.37254901960784315,
+      "roc_auc_sube": 0.70703125,
+      "pr_auc_sube": 0.11675552732929372,
+      "recall_sube": 0.125,
+      "precision_sube": 0.10526315789473684,
+      "brier": 0.28615598688932864,
+      "confusion": [
+       [
+        19,
+        14,
+        0
+       ],
+       [
+        32,
+        198,
+        17
+       ],
+       [
+        0,
+        14,
+        2
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.3675069431774413,
+      "balanced_acc": 0.4144998572962832,
+      "accuracy": 0.6942355889724311,
+      "roc_auc_baja": 0.7465051258154706,
+      "pr_auc_baja": 0.18030396135466853,
+      "recall_baja": 0.3793103448275862,
+      "precision_baja": 0.1896551724137931,
+      "roc_auc_sube": 0.5727403303580589,
+      "pr_auc_sube": 0.189130109264757,
+      "recall_sube": 0.017543859649122806,
+      "precision_sube": 0.16666666666666666,
+      "brier": 0.39416757650054574,
+      "confusion": [
+       [
+        11,
+        18,
+        0
+       ],
+       [
+        43,
+        265,
+        5
+       ],
+       [
+        4,
+        52,
+        1
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.3537159676232524,
+      "balanced_acc": 0.3520741629985327,
+      "accuracy": 0.7135135135135136,
+      "roc_auc_baja": 0.6297234125438255,
+      "pr_auc_baja": 0.26314653316870357,
+      "recall_baja": 0.20588235294117646,
+      "precision_baja": 0.2692307692307692,
+      "roc_auc_sube": 0.8936464088397791,
+      "pr_auc_sube": 0.1296099290780142,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3642409915508062,
+      "confusion": [
+       [
+        7,
+        26,
+        1
+       ],
+       [
+        19,
+        125,
+        3
+       ],
+       [
+        0,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.29914529914529914,
+      "balanced_acc": 0.30701754385964913,
+      "accuracy": 0.813953488372093,
+      "roc_auc_baja": 0.6829268292682927,
+      "pr_auc_baja": 0.10318223443223443,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.5979166666666667,
+      "pr_auc_sube": 0.12005208215734531,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.22126873305633332
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.2807017543859649,
+      "balanced_acc": 0.2882882882882883,
+      "accuracy": 0.7272727272727273,
+      "roc_auc_baja": 0.7703252032520326,
+      "pr_auc_baja": 0.14946681046084975,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.490625,
+      "pr_auc_sube": 0.11593335521356833,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.3053553486305411
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.4567099567099567,
+      "balanced_acc": 0.5006613756613757,
+      "accuracy": 0.7802197802197802,
+      "roc_auc_baja": 0.9200680272108843,
+      "pr_auc_baja": 0.4876314162028447,
+      "recall_baja": 0.5714285714285714,
+      "precision_baja": 0.4444444444444444,
+      "roc_auc_sube": 0.7399789029535864,
+      "pr_auc_sube": 0.34501981228406514,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.37955143645339384
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.4725734162820256,
+      "balanced_acc": 0.4592092092092092,
+      "accuracy": 0.8045977011494253,
+      "roc_auc_baja": 0.822289156626506,
+      "pr_auc_baja": 0.1785714285714286,
+      "recall_baja": 0.25,
+      "precision_baja": 0.125,
+      "roc_auc_sube": 0.8034188034188035,
+      "pr_auc_sube": 0.41789577057120914,
+      "recall_sube": 0.2222222222222222,
+      "precision_sube": 1.0,
+      "brier": 0.2755108251199019
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.41937229437229434,
+      "balanced_acc": 0.39803094233473985,
+      "accuracy": 0.797752808988764,
+      "roc_auc_baja": 0.9083333333333333,
+      "pr_auc_baja": 0.44127204127204134,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.42857142857142855,
+      "roc_auc_sube": 0.5795454545454546,
+      "pr_auc_sube": 0.02631578947368421,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.19794792763830635
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.35276825085742286,
+      "balanced_acc": 0.5110389610389611,
+      "accuracy": 0.8275862068965517,
+      "roc_auc_baja": 0.8389610389610388,
+      "pr_auc_baja": 0.48067271909377174,
+      "recall_baja": 0.1,
+      "precision_baja": 0.3333333333333333,
+      "recall_sube": null,
+      "precision_sube": 0.0,
+      "brier": 0.2036148191435344
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.3945578231292517,
+      "balanced_acc": 0.38857142857142857,
+      "accuracy": 0.8192771084337349,
+      "roc_auc_baja": 0.7349624060150376,
+      "pr_auc_baja": 0.3374981038727669,
+      "recall_baja": 0.2857142857142857,
+      "precision_baja": 0.2857142857142857,
+      "roc_auc_sube": 0.7195121951219512,
+      "pr_auc_sube": 0.041666666666666664,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.17716816137804356
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.3659163326138349,
+      "balanced_acc": 0.3642857142857143,
+      "accuracy": 0.7209302325581395,
+      "roc_auc_baja": 0.8006756756756757,
+      "pr_auc_baja": 0.3308422724700314,
+      "recall_baja": 0.25,
+      "precision_baja": 0.2727272727272727,
+      "roc_auc_sube": 0.8170731707317074,
+      "pr_auc_sube": 0.1449915824915825,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3290001272618559
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.362106087296927,
+      "balanced_acc": 0.37186147186147184,
+      "accuracy": 0.6352941176470588,
+      "roc_auc_baja": 0.5643863179074446,
+      "pr_auc_baja": 0.18551758902422696,
+      "recall_baja": 0.14285714285714285,
+      "precision_baja": 0.16666666666666666,
+      "roc_auc_sube": 0.5925,
+      "pr_auc_sube": 0.15749019287348803,
+      "recall_sube": 0.2,
+      "precision_sube": 0.125,
+      "brier": 0.40110736136973496
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.34356589147286815,
+      "balanced_acc": 0.40277777777777785,
+      "accuracy": 0.6506024096385542,
+      "roc_auc_baja": 0.725108225108225,
+      "pr_auc_baja": 0.2822260041150596,
+      "recall_baja": 0.5,
+      "precision_baja": 0.15789473684210525,
+      "roc_auc_sube": 0.31025641025641026,
+      "pr_auc_sube": 0.05123762067113759,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.2402687731710539
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.5630892589655476,
+      "balanced_acc": 0.6759259259259259,
+      "accuracy": 0.8032786885245902,
+      "roc_auc_baja": 0.9649122807017543,
+      "pr_auc_baja": 0.5902777777777778,
+      "recall_baja": 1.0,
+      "precision_baja": 0.4444444444444444,
+      "roc_auc_sube": 0.6303418803418803,
+      "pr_auc_sube": 0.3395020625952829,
+      "recall_sube": 0.1111111111111111,
+      "precision_sube": 0.3333333333333333,
+      "brier": 0.36245662236748416
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.6096866096866097,
+      "balanced_acc": 0.6,
+      "accuracy": 0.8939393939393939,
+      "roc_auc_baja": 0.9639344262295082,
+      "pr_auc_baja": 0.8625,
+      "recall_baja": 0.8,
+      "precision_baja": 1.0,
+      "roc_auc_sube": 0.836111111111111,
+      "pr_auc_sube": 0.3960146782727427,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2863581814131797
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.42735042735042733,
+      "balanced_acc": 0.39999999999999997,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.9384615384615383,
+      "pr_auc_baja": 0.5383458646616541,
+      "recall_baja": 0.2,
+      "precision_baja": 1.0,
+      "roc_auc_sube": 0.8860759493670887,
+      "pr_auc_sube": 0.4599282296650718,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.19141678067578125
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.49990097048920584,
+      "balanced_acc": 0.4911111111111111,
+      "accuracy": 0.9156626506024096,
+      "roc_auc_baja": 0.8268398268398269,
+      "pr_auc_baja": 0.5901875278845184,
+      "recall_baja": 0.5,
+      "precision_baja": 0.6,
+      "roc_auc_sube": 0.3765432098765432,
+      "pr_auc_sube": 0.029236022193768675,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.16687552860310503
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.4780701754385965,
+      "balanced_acc": 0.48648648648648646,
+      "accuracy": 0.8809523809523809,
+      "roc_auc_baja": 0.8397435897435898,
+      "pr_auc_baja": 0.3284971067579764,
+      "recall_baja": 0.5,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.746875,
+      "pr_auc_sube": 0.4213934426229508,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.21054929076444556
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.4188034188034188,
+      "balanced_acc": 0.6306306306306306,
+      "accuracy": 0.8607594936708861,
+      "roc_auc_baja": 0.987012987012987,
+      "pr_auc_baja": 0.5833333333333333,
+      "recall_baja": 1.0,
+      "precision_baja": 0.2,
+      "roc_auc_sube": 0.6754385964912281,
+      "pr_auc_sube": 0.07816339066339066,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.11217720954489031
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.4380952380952381,
+      "balanced_acc": 0.6285714285714286,
+      "accuracy": 0.8024691358024691,
+      "roc_auc_baja": 0.9829059829059829,
+      "pr_auc_baja": 0.8095238095238095,
+      "recall_baja": 1.0,
+      "precision_baja": 0.2727272727272727,
+      "roc_auc_sube": 0.8972602739726028,
+      "pr_auc_sube": 0.6002047720797721,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.2409846796073213
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.28841607565011823,
+      "balanced_acc": 0.4552238805970149,
+      "accuracy": 0.7625,
+      "recall_baja": null,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.8541905855338691,
+      "pr_auc_sube": 0.5079340556570092,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.30774289551347067
+     }
+    }
+   },
+   "xgboost": {
+    "n": 1482,
+    "macro_f1": 0.42434439277218133,
+    "balanced_acc": 0.562125023823137,
+    "accuracy": 0.6201079622132254,
+    "roc_auc_baja": 0.8141598197720648,
+    "pr_auc_baja": 0.22948702628870585,
+    "recall_baja": 0.7727272727272727,
+    "precision_baja": 0.18599562363238512,
+    "roc_auc_sube": 0.6426519536903039,
+    "pr_auc_sube": 0.1099013633601943,
+    "recall_sube": 0.28,
+    "precision_sube": 0.1830065359477124,
+    "brier": 0.24132173713597171,
+    "ic_macro_f1": [
+     0.3753407539774565,
+     0.46892326193273115
+    ],
+    "dif_vs_base": {
+     "media": 0.11450885711914642,
+     "ic": [
+      0.06459633053993638,
+      0.16289363286665592
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.7390328675599126,
+     0.8773447900772096
+    ],
+    "ic_pr_auc_baja": [
+     0.13269523593909496,
+     0.36346369042052445
+    ],
+    "confusion": [
+     [
+      85,
+      18,
+      7
+     ],
+     [
+      348,
+      806,
+      118
+     ],
+     [
+      24,
+      48,
+      28
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.38766972668552624,
+      "balanced_acc": 0.4436743069678814,
+      "accuracy": 0.7790697674418605,
+      "roc_auc_baja": 0.7088192419825073,
+      "pr_auc_baja": 0.17743231531033188,
+      "recall_baja": 0.21428571428571427,
+      "precision_baja": 0.037037037037037035,
+      "roc_auc_sube": 0.7508447848614552,
+      "pr_auc_sube": 0.10704695625300811,
+      "recall_sube": 0.30434782608695654,
+      "precision_sube": 0.175,
+      "brier": 0.11584251095372214,
+      "confusion": [
+       [
+        3,
+        7,
+        4
+       ],
+       [
+        77,
+        459,
+        29
+       ],
+       [
+        1,
+        15,
+        7
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.4436054849661147,
+      "balanced_acc": 0.5921461579356316,
+      "accuracy": 0.6081081081081081,
+      "roc_auc_baja": 0.8851250144025808,
+      "pr_auc_baja": 0.42443326632201966,
+      "recall_baja": 0.9393939393939394,
+      "precision_baja": 0.3163265306122449,
+      "roc_auc_sube": 0.6008928571428571,
+      "pr_auc_sube": 0.09084061811892516,
+      "recall_sube": 0.25,
+      "precision_sube": 0.09523809523809523,
+      "brier": 0.26039006810083815,
+      "confusion": [
+       [
+        31,
+        2,
+        0
+       ],
+       [
+        64,
+        145,
+        38
+       ],
+       [
+        3,
+        9,
+        4
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.37873977873977865,
+      "balanced_acc": 0.5150264114621687,
+      "accuracy": 0.47869674185463656,
+      "roc_auc_baja": 0.7527027027027026,
+      "pr_auc_baja": 0.16275236855125572,
+      "recall_baja": 0.7931034482758621,
+      "precision_baja": 0.13609467455621302,
+      "roc_auc_sube": 0.5645070278034267,
+      "pr_auc_sube": 0.1770176606005347,
+      "recall_sube": 0.2631578947368421,
+      "precision_sube": 0.3125,
+      "brier": 0.37574715004406445,
+      "confusion": [
+       [
+        23,
+        5,
+        1
+       ],
+       [
+        128,
+        153,
+        32
+       ],
+       [
+        18,
+        24,
+        15
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.3432521799188466,
+      "balanced_acc": 0.5522875816993463,
+      "accuracy": 0.42702702702702705,
+      "roc_auc_baja": 0.6387806778340476,
+      "pr_auc_baja": 0.3271843771057754,
+      "recall_baja": 0.8235294117647058,
+      "precision_baja": 0.25688073394495414,
+      "roc_auc_sube": 0.9240331491712707,
+      "pr_auc_sube": 0.15476190476190477,
+      "recall_sube": 0.5,
+      "precision_sube": 0.08695652173913043,
+      "brier": 0.32920567468075435,
+      "confusion": [
+       [
+        28,
+        4,
+        2
+       ],
+       [
+        79,
+        49,
+        19
+       ],
+       [
+        2,
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.37182539682539684,
+      "balanced_acc": 0.4590643274853801,
+      "accuracy": 0.6627906976744186,
+      "roc_auc_baja": 0.6524390243902439,
+      "pr_auc_baja": 0.0945277149321267,
+      "recall_baja": 0.5,
+      "precision_baja": 0.11764705882352941,
+      "roc_auc_sube": 0.7125000000000001,
+      "pr_auc_sube": 0.14575813906309262,
+      "recall_sube": 0.16666666666666666,
+      "precision_sube": 0.1,
+      "brier": 0.21979736725593274
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.36219859994814624,
+      "balanced_acc": 0.4290540540540541,
+      "accuracy": 0.6022727272727273,
+      "roc_auc_baja": 0.7073170731707317,
+      "pr_auc_baja": 0.13886483886483886,
+      "recall_baja": 0.5,
+      "precision_baja": 0.13043478260869565,
+      "roc_auc_sube": 0.5828125,
+      "pr_auc_sube": 0.14859785868447067,
+      "recall_sube": 0.125,
+      "precision_sube": 0.16666666666666666,
+      "brier": 0.30392434726010115
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.5269588928332561,
+      "balanced_acc": 0.6329365079365079,
+      "accuracy": 0.6703296703296703,
+      "roc_auc_baja": 0.891156462585034,
+      "pr_auc_baja": 0.34590603918335006,
+      "recall_baja": 0.8571428571428571,
+      "precision_baja": 0.25,
+      "roc_auc_sube": 0.6729957805907173,
+      "pr_auc_sube": 0.29301845550415345,
+      "recall_sube": 0.3333333333333333,
+      "precision_sube": 0.5714285714285714,
+      "brier": 0.35846030134568185
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.40795815941164776,
+      "balanced_acc": 0.5357857857857858,
+      "accuracy": 0.5977011494252874,
+      "roc_auc_baja": 0.8207831325301205,
+      "pr_auc_baja": 0.16190476190476188,
+      "recall_baja": 0.75,
+      "precision_baja": 0.10714285714285714,
+      "roc_auc_sube": 0.6452991452991452,
+      "pr_auc_sube": 0.2260673482895705,
+      "recall_sube": 0.2222222222222222,
+      "precision_sube": 0.5,
+      "brier": 0.2772324420861662
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.40547601974795805,
+      "balanced_acc": 0.8068448195030472,
+      "accuracy": 0.5730337078651685,
+      "roc_auc_baja": 0.8944444444444444,
+      "pr_auc_baja": 0.373680640347307,
+      "recall_baja": 0.8888888888888888,
+      "precision_baja": 0.26666666666666666,
+      "roc_auc_sube": 0.8352272727272727,
+      "pr_auc_sube": 0.0625,
+      "recall_sube": 1.0,
+      "precision_sube": 0.0625,
+      "brier": 0.18774275855831418
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.4090909090909091,
+      "balanced_acc": 0.7357142857142858,
+      "accuracy": 0.6091954022988506,
+      "roc_auc_baja": 0.8532467532467533,
+      "pr_auc_baja": 0.5099258893280633,
+      "recall_baja": 0.9,
+      "precision_baja": 0.34615384615384615,
+      "recall_sube": null,
+      "precision_sube": 0.0,
+      "brier": 0.18392884338542703
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.2920289855072464,
+      "balanced_acc": 0.35047619047619044,
+      "accuracy": 0.4819277108433735,
+      "roc_auc_baja": 0.7321428571428571,
+      "pr_auc_baja": 0.3451295411781734,
+      "recall_baja": 0.5714285714285714,
+      "precision_baja": 0.16,
+      "roc_auc_sube": 0.7682926829268293,
+      "pr_auc_sube": 0.05,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.1713924711536782
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.3918918918918919,
+      "balanced_acc": 0.5277777777777778,
+      "accuracy": 0.5116279069767442,
+      "roc_auc_baja": 0.7798423423423423,
+      "pr_auc_baja": 0.346685327392464,
+      "recall_baja": 0.5833333333333334,
+      "precision_baja": 0.28,
+      "roc_auc_sube": 0.7439024390243902,
+      "pr_auc_sube": 0.24097222222222223,
+      "recall_sube": 0.5,
+      "precision_sube": 0.1,
+      "brier": 0.3028514314249955
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.3716329966329967,
+      "balanced_acc": 0.46132756132756136,
+      "accuracy": 0.49411764705882355,
+      "roc_auc_baja": 0.647887323943662,
+      "pr_auc_baja": 0.23274319778126948,
+      "recall_baja": 0.7142857142857143,
+      "precision_baja": 0.24390243902439024,
+      "roc_auc_sube": 0.6975,
+      "pr_auc_sube": 0.1348819716377956,
+      "recall_sube": 0.2,
+      "precision_sube": 0.09090909090909091,
+      "brier": 0.36109543575066844
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.23031446540880504,
+      "balanced_acc": 0.34722222222222215,
+      "accuracy": 0.37349397590361444,
+      "roc_auc_baja": 0.7056277056277056,
+      "pr_auc_baja": 0.31990536549469095,
+      "recall_baja": 0.6666666666666666,
+      "precision_baja": 0.0851063829787234,
+      "roc_auc_sube": 0.33333333333333337,
+      "pr_auc_sube": 0.05176434676434677,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.23666586150170715
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.40177431569836636,
+      "balanced_acc": 0.5856481481481483,
+      "accuracy": 0.5901639344262295,
+      "roc_auc_baja": 0.9473684210526315,
+      "pr_auc_baja": 0.6147186147186148,
+      "recall_baja": 1.0,
+      "precision_baja": 0.15384615384615385,
+      "roc_auc_sube": 0.5235042735042735,
+      "pr_auc_sube": 0.26076134166076764,
+      "recall_sube": 0.1111111111111111,
+      "precision_sube": 0.25,
+      "brier": 0.31615079482133285
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.5120892524035012,
+      "balanced_acc": 0.6494949494949495,
+      "accuracy": 0.7424242424242424,
+      "roc_auc_baja": 0.9836065573770493,
+      "pr_auc_baja": 0.9,
+      "recall_baja": 1.0,
+      "precision_baja": 0.2777777777777778,
+      "roc_auc_sube": 0.5638888888888889,
+      "pr_auc_sube": 0.4053820125325734,
+      "recall_sube": 0.16666666666666666,
+      "precision_sube": 0.5,
+      "brier": 0.2527465456288792
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.47708836258454584,
+      "balanced_acc": 0.6599099099099099,
+      "accuracy": 0.7228915662650602,
+      "roc_auc_baja": 0.9230769230769231,
+      "pr_auc_baja": 0.31320346320346326,
+      "recall_baja": 1.0,
+      "precision_baja": 0.23809523809523808,
+      "roc_auc_sube": 0.6028481012658227,
+      "pr_auc_sube": 0.31463011626055104,
+      "recall_sube": 0.25,
+      "precision_sube": 0.2,
+      "brier": 0.18200268427824104
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.3853046594982079,
+      "balanced_acc": 0.5222222222222223,
+      "accuracy": 0.7228915662650602,
+      "roc_auc_baja": 0.8419913419913421,
+      "pr_auc_baja": 0.5539529914529915,
+      "recall_baja": 0.8333333333333334,
+      "precision_baja": 0.2,
+      "roc_auc_sube": 0.49382716049382713,
+      "pr_auc_sube": 0.04038461538461539,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.15603966031872882
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.5353933031098386,
+      "balanced_acc": 0.6741741741741741,
+      "accuracy": 0.6904761904761905,
+      "roc_auc_baja": 0.842948717948718,
+      "pr_auc_baja": 0.3242400181488203,
+      "recall_baja": 0.8333333333333334,
+      "precision_baja": 0.18518518518518517,
+      "roc_auc_sube": 0.853125,
+      "pr_auc_sube": 0.5462765957446809,
+      "recall_sube": 0.5,
+      "precision_sube": 0.5,
+      "brier": 0.1942395778203757
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.31961904761904764,
+      "balanced_acc": 0.563063063063063,
+      "accuracy": 0.6708860759493671,
+      "roc_auc_baja": 1.0,
+      "pr_auc_baja": 1.0,
+      "recall_baja": 1.0,
+      "precision_baja": 0.07692307692307693,
+      "roc_auc_sube": 0.9649122807017544,
+      "pr_auc_sube": 0.41111111111111115,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.10976769414398606
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.559107559107559,
+      "balanced_acc": 0.7202380952380952,
+      "accuracy": 0.7530864197530864,
+      "roc_auc_baja": 0.9786324786324786,
+      "pr_auc_baja": 0.6111111111111112,
+      "recall_baja": 1.0,
+      "precision_baja": 0.16666666666666666,
+      "roc_auc_sube": 0.8133561643835617,
+      "pr_auc_sube": 0.35573746823746827,
+      "recall_sube": 0.375,
+      "precision_sube": 1.0,
+      "brier": 0.23236379855295364
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.4637002341920375,
+      "balanced_acc": 0.6808266360505166,
+      "accuracy": 0.725,
+      "recall_baja": null,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.796211251435132,
+      "pr_auc_sube": 0.5848793168229842,
+      "recall_sube": 0.6153846153846154,
+      "precision_sube": 0.5333333333333333,
+      "brier": 0.3012558952056299
+     }
+    }
+   },
+   "mlp": {
+    "n": 1482,
+    "macro_f1": 0.4668080961832082,
+    "balanced_acc": 0.44683247570040024,
+    "accuracy": 0.8346828609986505,
+    "roc_auc_baja": 0.7982109727007686,
+    "pr_auc_baja": 0.2990833901323392,
+    "recall_baja": 0.2818181818181818,
+    "precision_baja": 0.38271604938271603,
+    "roc_auc_sube": 0.6101374819102751,
+    "pr_auc_sube": 0.14127345243705924,
+    "recall_sube": 0.12,
+    "precision_sube": 0.27906976744186046,
+    "brier": 0.2462288060433208,
+    "ic_macro_f1": [
+     0.4035440956420633,
+     0.5287148558771675
+    ],
+    "dif_vs_base": {
+     "media": 0.15618225621057027,
+     "ic": [
+      0.09454685643898772,
+      0.22075261230026008
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.7135352205574248,
+     0.8624061850246773
+    ],
+    "ic_pr_auc_baja": [
+     0.17220805833005204,
+     0.44008092600338045
+    ],
+    "confusion": [
+     [
+      31,
+      78,
+      1
+     ],
+     [
+      48,
+      1194,
+      30
+     ],
+     [
+      2,
+      86,
+      12
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.44335089721215376,
+      "balanced_acc": 0.4342146246724931,
+      "accuracy": 0.9219269102990033,
+      "roc_auc_baja": 0.6533041788143829,
+      "pr_auc_baja": 0.14045602090852283,
+      "recall_baja": 0.2857142857142857,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.5544792370654051,
+      "pr_auc_sube": 0.06765898900550057,
+      "recall_sube": 0.043478260869565216,
+      "precision_sube": 0.1111111111111111,
+      "brier": 0.12132163203941855,
+      "confusion": [
+       [
+        4,
+        10,
+        0
+       ],
+       [
+        7,
+        550,
+        8
+       ],
+       [
+        1,
+        21,
+        1
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.45388871722685703,
+      "balanced_acc": 0.43963675213675213,
+      "accuracy": 0.8108108108108109,
+      "roc_auc_baja": 0.8695702269846757,
+      "pr_auc_baja": 0.45850210718363865,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.4583333333333333,
+      "roc_auc_sube": 0.5997767857142857,
+      "pr_auc_sube": 0.07781214697421453,
+      "recall_sube": 0.0625,
+      "precision_sube": 0.125,
+      "brier": 0.2731645574586752,
+      "confusion": [
+       [
+        11,
+        21,
+        1
+       ],
+       [
+        13,
+        228,
+        6
+       ],
+       [
+        0,
+        15,
+        1
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.4273261225662024,
+      "balanced_acc": 0.41520532262314563,
+      "accuracy": 0.7418546365914787,
+      "roc_auc_baja": 0.7836905871388631,
+      "pr_auc_baja": 0.21824304398862573,
+      "recall_baja": 0.1724137931034483,
+      "precision_baja": 0.20833333333333334,
+      "roc_auc_sube": 0.6242433569303375,
+      "pr_auc_sube": 0.27841378104110104,
+      "recall_sube": 0.17543859649122806,
+      "precision_sube": 0.4166666666666667,
+      "brier": 0.37806826759994483,
+      "confusion": [
+       [
+        5,
+        24,
+        0
+       ],
+       [
+        18,
+        281,
+        14
+       ],
+       [
+        1,
+        46,
+        10
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.42459546925566344,
+      "balanced_acc": 0.4139655862344938,
+      "accuracy": 0.7891891891891892,
+      "roc_auc_baja": 0.6671211530970004,
+      "pr_auc_baja": 0.4408528120893686,
+      "recall_baja": 0.3235294117647059,
+      "precision_baja": 0.5238095238095238,
+      "roc_auc_sube": 0.7058011049723757,
+      "pr_auc_sube": 0.043052834832931625,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3252406502071657,
+      "confusion": [
+       [
+        11,
+        23,
+        0
+       ],
+       [
+        10,
+        135,
+        2
+       ],
+       [
+        0,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.3037974683544304,
+      "balanced_acc": 0.3157894736842105,
+      "accuracy": 0.8372093023255814,
+      "roc_auc_baja": 0.5884146341463414,
+      "pr_auc_baja": 0.09161267548081288,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.4520833333333333,
+      "pr_auc_sube": 0.06918397922134024,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.25682621235037867
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.2929936305732484,
+      "balanced_acc": 0.3108108108108108,
+      "accuracy": 0.7840909090909091,
+      "roc_auc_baja": 0.7682926829268293,
+      "pr_auc_baja": 0.1681544547643619,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.3390625,
+      "pr_auc_sube": 0.07441707572111114,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.33360005882508725
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.4329004329004329,
+      "balanced_acc": 0.4530423280423281,
+      "accuracy": 0.7692307692307693,
+      "roc_auc_baja": 0.8979591836734694,
+      "pr_auc_baja": 0.6177433677433677,
+      "recall_baja": 0.42857142857142855,
+      "precision_baja": 0.42857142857142855,
+      "roc_auc_sube": 0.6244725738396624,
+      "pr_auc_sube": 0.21267942240078463,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3365892917139145
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.4725734162820256,
+      "balanced_acc": 0.4592092092092092,
+      "accuracy": 0.8045977011494253,
+      "roc_auc_baja": 0.8614457831325301,
+      "pr_auc_baja": 0.18069264069264068,
+      "recall_baja": 0.25,
+      "precision_baja": 0.125,
+      "roc_auc_sube": 0.6723646723646723,
+      "pr_auc_sube": 0.4283333109492842,
+      "recall_sube": 0.2222222222222222,
+      "precision_sube": 1.0,
+      "brier": 0.3022022641855823
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.5007487271638215,
+      "balanced_acc": 0.4603844350679793,
+      "accuracy": 0.8764044943820225,
+      "roc_auc_baja": 0.9472222222222222,
+      "pr_auc_baja": 0.7098290598290597,
+      "recall_baja": 0.4444444444444444,
+      "precision_baja": 0.8,
+      "roc_auc_sube": 0.40909090909090906,
+      "pr_auc_sube": 0.018867924528301886,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.16507975097848757
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.35975135975135974,
+      "balanced_acc": 0.5045454545454545,
+      "accuracy": 0.8160919540229885,
+      "roc_auc_baja": 0.8285714285714286,
+      "pr_auc_baja": 0.5552128427128427,
+      "recall_baja": 0.1,
+      "precision_baja": 1.0,
+      "recall_sube": null,
+      "precision_sube": 0.0,
+      "brier": 0.20223648010195897
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.3783549783549784,
+      "balanced_acc": 0.36761904761904757,
+      "accuracy": 0.8795180722891566,
+      "roc_auc_baja": 0.5263157894736842,
+      "pr_auc_baja": 0.2343504318117321,
+      "recall_baja": 0.14285714285714285,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.6951219512195121,
+      "pr_auc_sube": 0.038461538461538464,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.18965767928457056
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.4594594594594595,
+      "balanced_acc": 0.44841269841269843,
+      "accuracy": 0.7906976744186046,
+      "roc_auc_baja": 0.7117117117117118,
+      "pr_auc_baja": 0.31838383424204325,
+      "recall_baja": 0.16666666666666666,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.8475609756097562,
+      "pr_auc_sube": 0.22043740573152337,
+      "recall_sube": 0.25,
+      "precision_sube": 0.25,
+      "brier": 0.325707174395068
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.3045912653975364,
+      "balanced_acc": 0.3116883116883117,
+      "accuracy": 0.6823529411764706,
+      "roc_auc_baja": 0.5754527162977867,
+      "pr_auc_baja": 0.2238186618246692,
+      "recall_baja": 0.07142857142857142,
+      "precision_baja": 0.2,
+      "roc_auc_sube": 0.695,
+      "pr_auc_sube": 0.16061594202898552,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.4066820707288474
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.3945578231292517,
+      "balanced_acc": 0.4166666666666667,
+      "accuracy": 0.8192771084337349,
+      "roc_auc_baja": 0.6558441558441559,
+      "pr_auc_baja": 0.28655017463156995,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.25,
+      "roc_auc_sube": 0.517948717948718,
+      "pr_auc_sube": 0.09119854925775978,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.25515837338395125
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.46369636963696365,
+      "balanced_acc": 0.5625,
+      "accuracy": 0.7868852459016393,
+      "roc_auc_baja": 0.9385964912280701,
+      "pr_auc_baja": 0.40158730158730155,
+      "recall_baja": 0.75,
+      "precision_baja": 0.375,
+      "roc_auc_sube": 0.42735042735042733,
+      "pr_auc_sube": 0.1549884426869262,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.34672541596793566
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.49859943977591037,
+      "balanced_acc": 0.4666666666666666,
+      "accuracy": 0.8636363636363636,
+      "roc_auc_baja": 0.9672131147540984,
+      "pr_auc_baja": 0.731111111111111,
+      "recall_baja": 0.4,
+      "precision_baja": 1.0,
+      "roc_auc_sube": 0.5194444444444444,
+      "pr_auc_sube": 0.11637425074925076,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.26979706067577863
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.42735042735042733,
+      "balanced_acc": 0.39999999999999997,
+      "accuracy": 0.9036144578313253,
+      "roc_auc_baja": 0.8256410256410257,
+      "pr_auc_baja": 0.42525879917184267,
+      "recall_baja": 0.2,
+      "precision_baja": 1.0,
+      "roc_auc_sube": 0.5854430379746834,
+      "pr_auc_sube": 0.1672414294860602,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.1867563691533457
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.5787060621497707,
+      "balanced_acc": 0.6022222222222222,
+      "accuracy": 0.9397590361445783,
+      "roc_auc_baja": 0.9004329004329005,
+      "pr_auc_baja": 0.8525641025641025,
+      "recall_baja": 0.8333333333333334,
+      "precision_baja": 0.7142857142857143,
+      "roc_auc_sube": 0.95679012345679,
+      "pr_auc_sube": 0.30952380952380953,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.1016797463488532
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.5966036200935529,
+      "balanced_acc": 0.5885885885885885,
+      "accuracy": 0.8690476190476191,
+      "roc_auc_baja": 0.9081196581196581,
+      "pr_auc_baja": 0.5507936507936507,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.4,
+      "roc_auc_sube": 0.8999999999999999,
+      "pr_auc_sube": 0.6038961038961039,
+      "recall_sube": 0.5,
+      "precision_sube": 0.5,
+      "brier": 0.15984729157985542
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.7083333333333334,
+      "balanced_acc": 0.8663663663663663,
+      "accuracy": 0.9240506329113924,
+      "roc_auc_baja": 0.974025974025974,
+      "pr_auc_baja": 0.41666666666666663,
+      "recall_baja": 1.0,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.9122807017543859,
+      "pr_auc_sube": 0.4365079365079365,
+      "recall_sube": 0.6666666666666666,
+      "precision_sube": 0.6666666666666666,
+      "brier": 0.10972093394373532
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.4423076923076923,
+      "balanced_acc": 0.4575396825396825,
+      "accuracy": 0.8148148148148148,
+      "roc_auc_baja": 0.9444444444444444,
+      "pr_auc_baja": 0.30357142857142855,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.2,
+      "roc_auc_sube": 0.6746575342465753,
+      "pr_auc_sube": 0.3075890050366522,
+      "recall_sube": 0.125,
+      "precision_sube": 0.3333333333333333,
+      "brier": 0.23992330002615633
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.4580073030777256,
+      "balanced_acc": 0.6463834672789897,
+      "accuracy": 0.875,
+      "recall_baja": null,
+      "precision_baja": null,
+      "roc_auc_sube": 0.8002296211251435,
+      "pr_auc_sube": 0.514577864183377,
+      "recall_sube": 0.3076923076923077,
+      "precision_sube": 0.8,
+      "brier": 0.2541855507283593
+     }
+    }
+   },
+   "gru": {
+    "n": 1482,
+    "macro_f1": 0.4324991849867472,
+    "balanced_acc": 0.43064131884886603,
+    "accuracy": 0.819838056680162,
+    "roc_auc_baja": 0.7688974291015108,
+    "pr_auc_baja": 0.23609850851709277,
+    "recall_baja": 0.3181818181818182,
+    "precision_baja": 0.330188679245283,
+    "roc_auc_sube": 0.5723733719247468,
+    "pr_auc_sube": 0.0874396506327342,
+    "recall_sube": 0.05,
+    "precision_sube": 0.14285714285714285,
+    "brier": 0.2791968354575458,
+    "ic_macro_f1": [
+     0.382092190065766,
+     0.4760377462721322
+    ],
+    "dif_vs_base": {
+     "media": 0.12212174003848299,
+     "ic": [
+      0.07264394145725707,
+      0.16925325273678912
+     ]
+    },
+    "ic_roc_auc_baja": [
+     0.6677211258835084,
+     0.8471717035959249
+    ],
+    "ic_pr_auc_baja": [
+     0.13261863235810264,
+     0.356834221402128
+    ],
+    "confusion": [
+     [
+      35,
+      74,
+      1
+     ],
+     [
+      68,
+      1175,
+      29
+     ],
+     [
+      3,
+      92,
+      5
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.358974358974359,
+      "balanced_acc": 0.3568863482291724,
+      "accuracy": 0.9003322259136213,
+      "roc_auc_baja": 0.581025267249757,
+      "pr_auc_baja": 0.07757341181121793,
+      "recall_baja": 0.07142857142857142,
+      "precision_baja": 0.08333333333333333,
+      "roc_auc_sube": 0.5165577832845235,
+      "pr_auc_sube": 0.048673396107883904,
+      "recall_sube": 0.043478260869565216,
+      "precision_sube": 0.06666666666666667,
+      "brier": 0.13851569189789417,
+      "confusion": [
+       [
+        1,
+        13,
+        0
+       ],
+       [
+        11,
+        540,
+        14
+       ],
+       [
+        0,
+        22,
+        1
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.49673985362608114,
+      "balanced_acc": 0.49349517441622703,
+      "accuracy": 0.8141891891891891,
+      "roc_auc_baja": 0.847102200714368,
+      "pr_auc_baja": 0.42725607263347737,
+      "recall_baja": 0.5151515151515151,
+      "precision_baja": 0.53125,
+      "roc_auc_sube": 0.7238839285714286,
+      "pr_auc_sube": 0.10958348723554791,
+      "recall_sube": 0.0625,
+      "precision_sube": 0.1,
+      "brier": 0.3120204606244203,
+      "confusion": [
+       [
+        17,
+        16,
+        0
+       ],
+       [
+        15,
+        223,
+        9
+       ],
+       [
+        0,
+        15,
+        1
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.3754495989805126,
+      "balanced_acc": 0.39299830495043375,
+      "accuracy": 0.7192982456140351,
+      "roc_auc_baja": 0.6869524697110904,
+      "pr_auc_baja": 0.14684414785802927,
+      "recall_baja": 0.2413793103448276,
+      "precision_baja": 0.16666666666666666,
+      "roc_auc_sube": 0.5412947573612393,
+      "pr_auc_sube": 0.18031891936992728,
+      "recall_sube": 0.05263157894736842,
+      "precision_sube": 0.375,
+      "brier": 0.441259966165818,
+      "confusion": [
+       [
+        7,
+        21,
+        1
+       ],
+       [
+        32,
+        277,
+        4
+       ],
+       [
+        3,
+        51,
+        3
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.4137793707686181,
+      "balanced_acc": 0.40416166466586634,
+      "accuracy": 0.7837837837837838,
+      "roc_auc_baja": 0.7080249318270354,
+      "pr_auc_baja": 0.4062688341804438,
+      "recall_baja": 0.29411764705882354,
+      "precision_baja": 0.5,
+      "roc_auc_sube": 0.7886740331491713,
+      "pr_auc_sube": 0.1045147204860097,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.334932328543572,
+      "confusion": [
+       [
+        10,
+        24,
+        0
+       ],
+       [
+        10,
+        135,
+        2
+       ],
+       [
+        0,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.3037974683544304,
+      "balanced_acc": 0.3157894736842105,
+      "accuracy": 0.8372093023255814,
+      "roc_auc_baja": 0.5945121951219512,
+      "pr_auc_baja": 0.14079457364341086,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.6083333333333334,
+      "pr_auc_sube": 0.09448500178683106,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.2736978477334982
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.34818775995246587,
+      "balanced_acc": 0.3528528528528529,
+      "accuracy": 0.7613636363636364,
+      "roc_auc_baja": 0.8658536585365854,
+      "pr_auc_baja": 0.2776772247360483,
+      "recall_baja": 0.16666666666666666,
+      "precision_baja": 0.2,
+      "roc_auc_sube": 0.428125,
+      "pr_auc_sube": 0.09050054837233573,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.3574894311937833
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.47631103074141046,
+      "balanced_acc": 0.44708994708994704,
+      "accuracy": 0.8021978021978022,
+      "roc_auc_baja": 0.8758503401360545,
+      "pr_auc_baja": 0.39445662322900166,
+      "recall_baja": 0.2857142857142857,
+      "precision_baja": 0.6666666666666666,
+      "roc_auc_sube": 0.5052742616033755,
+      "pr_auc_sube": 0.16891634707138792,
+      "recall_sube": 0.08333333333333333,
+      "precision_sube": 0.5,
+      "brier": 0.3958332697345504
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.35975135975135974,
+      "balanced_acc": 0.35235235235235235,
+      "accuracy": 0.8160919540229885,
+      "roc_auc_baja": 0.6897590361445783,
+      "pr_auc_baja": 0.11098484848484849,
+      "recall_baja": 0.0,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.7421652421652422,
+      "pr_auc_sube": 0.3811254486027269,
+      "recall_sube": 0.1111111111111111,
+      "precision_sube": 0.5,
+      "brier": 0.28968118433074697
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.46660335549224435,
+      "balanced_acc": 0.43178621659634314,
+      "accuracy": 0.8876404494382022,
+      "roc_auc_baja": 0.7777777777777778,
+      "pr_auc_baja": 0.5047117314358693,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.75,
+      "roc_auc_sube": 0.3977272727272727,
+      "pr_auc_sube": 0.018518518518518517,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.17635371482536288
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.35736171585228194,
+      "balanced_acc": 0.5240259740259741,
+      "accuracy": 0.8505747126436781,
+      "roc_auc_baja": 0.7025974025974027,
+      "pr_auc_baja": 0.390050301476063,
+      "recall_baja": 0.1,
+      "precision_baja": 0.3333333333333333,
+      "recall_sube": null,
+      "precision_sube": 0.0,
+      "brier": 0.22870331436730953
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.34857934857934864,
+      "balanced_acc": 0.34095238095238095,
+      "accuracy": 0.8072289156626506,
+      "roc_auc_baja": 0.3477443609022556,
+      "pr_auc_baja": 0.13421947081939672,
+      "recall_baja": 0.14285714285714285,
+      "precision_baja": 0.16666666666666666,
+      "roc_auc_sube": 0.5975609756097561,
+      "pr_auc_sube": 0.029411764705882353,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.25930681417908624
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.458664546899841,
+      "balanced_acc": 0.4301587301587302,
+      "accuracy": 0.8255813953488372,
+      "roc_auc_baja": 0.9076576576576576,
+      "pr_auc_baja": 0.6806713711125476,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.8,
+      "roc_auc_sube": 0.4146341463414634,
+      "pr_auc_sube": 0.05222110066437441,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.33263381248877094
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.36314699792960664,
+      "balanced_acc": 0.3643578643578644,
+      "accuracy": 0.7176470588235294,
+      "roc_auc_baja": 0.6911468812877264,
+      "pr_auc_baja": 0.30055468799142077,
+      "recall_baja": 0.21428571428571427,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.5625,
+      "pr_auc_sube": 0.09291847041847043,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.42083857739029296
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.4174603174603175,
+      "balanced_acc": 0.5046296296296297,
+      "accuracy": 0.7831325301204819,
+      "roc_auc_baja": 0.7272727272727273,
+      "pr_auc_baja": 0.20733854752842093,
+      "recall_baja": 0.6666666666666666,
+      "precision_baja": 0.26666666666666666,
+      "roc_auc_sube": 0.6743589743589743,
+      "pr_auc_sube": 0.23377624167946748,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.30110575568591275
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.4656465646564656,
+      "balanced_acc": 0.5486111111111112,
+      "accuracy": 0.7540983606557377,
+      "roc_auc_baja": 0.9385964912280702,
+      "pr_auc_baja": 0.5769230769230769,
+      "recall_baja": 0.75,
+      "precision_baja": 0.42857142857142855,
+      "roc_auc_sube": 0.5854700854700854,
+      "pr_auc_sube": 0.2619166424922319,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.36026729481126046
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.5146958304853042,
+      "balanced_acc": 0.49797979797979797,
+      "accuracy": 0.8181818181818182,
+      "roc_auc_baja": 0.898360655737705,
+      "pr_auc_baja": 0.3252272727272727,
+      "recall_baja": 0.4,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.5222222222222221,
+      "pr_auc_sube": 0.34918778427550357,
+      "recall_sube": 0.16666666666666666,
+      "precision_sube": 1.0,
+      "brier": 0.29381346775973977
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.43026289383905275,
+      "balanced_acc": 0.4486486486486487,
+      "accuracy": 0.8674698795180723,
+      "roc_auc_baja": 0.9512820512820512,
+      "pr_auc_baja": 0.43571428571428567,
+      "recall_baja": 0.4,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.560126582278481,
+      "pr_auc_sube": 0.12872023809523808,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.19230732558435618
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.4664277180406213,
+      "balanced_acc": 0.44,
+      "accuracy": 0.9156626506024096,
+      "roc_auc_baja": 0.8528138528138527,
+      "pr_auc_baja": 0.5016778256017854,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.6666666666666666,
+      "roc_auc_sube": 0.7901234567901234,
+      "pr_auc_sube": 0.13125,
+      "recall_sube": 0.0,
+      "precision_sube": null,
+      "brier": 0.15396710616898454
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.4201618837380427,
+      "balanced_acc": 0.4264264264264264,
+      "accuracy": 0.8571428571428571,
+      "roc_auc_baja": 0.8376068376068375,
+      "pr_auc_baja": 0.3103632478632478,
+      "recall_baja": 0.3333333333333333,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.6875000000000001,
+      "pr_auc_sube": 0.19102080094751644,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.2100100461988184
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.41843971631205673,
+      "balanced_acc": 0.6261261261261262,
+      "accuracy": 0.8481012658227848,
+      "roc_auc_baja": 0.8961038961038961,
+      "pr_auc_baja": 0.15555555555555556,
+      "recall_baja": 1.0,
+      "precision_baja": 0.2,
+      "roc_auc_sube": 0.7017543859649122,
+      "pr_auc_sube": 0.09047619047619047,
+      "recall_sube": 0.0,
+      "precision_sube": 0.0,
+      "brier": 0.1557744623150599
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.5099195208684261,
+      "balanced_acc": 0.6607142857142857,
+      "accuracy": 0.7901234567901234,
+      "roc_auc_baja": 0.9358974358974359,
+      "pr_auc_baja": 0.2757936507936508,
+      "recall_baja": 1.0,
+      "precision_baja": 0.3333333333333333,
+      "roc_auc_sube": 0.6866438356164384,
+      "pr_auc_sube": 0.18245706667222011,
+      "recall_sube": 0.125,
+      "precision_sube": 0.2,
+      "brier": 0.31306113820243286
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.34231678486997635,
+      "balanced_acc": 0.5086107921928817,
+      "accuracy": 0.8,
+      "recall_baja": null,
+      "precision_baja": 0.0,
+      "roc_auc_sube": 0.6406429391504018,
+      "pr_auc_sube": 0.31464367091897455,
+      "recall_sube": 0.07692307692307693,
+      "precision_sube": 0.5,
+      "brier": 0.3206385650721022
+     }
+    }
+   }
+  },
+  "mejor": "mlp",
+  "frecuencias": [
+   0.07422402159244265,
+   0.8582995951417004,
+   0.06747638326585695
+  ],
+  "mejor_vs_otros": {
+   "logistica": [
+    -0.05163401597381358,
+    0.048039470066675825
+   ],
+   "random_forest": [
+    0.0007871846532547738,
+    0.1063704720976481
+   ],
+   "xgboost": [
+    -0.013080030312269198,
+    0.10011874173686926
+   ],
+   "gru": [
+    -0.029447809876851194,
+    0.10520987239584413
+   ]
+  }
+ },
+ "letra": {
+  "clases": [
+   "A",
+   "B",
+   "C",
+   "D/E"
+  ],
+  "modelos": {
+   "persistencia": {
+    "n": 1482,
+    "macro_f1": 0.9226954027978285,
+    "balanced_acc": 0.9152130486456845,
+    "accuracy": 0.9460188933873145,
+    "ic_macro_f1": [
+     0.7015084576683973,
+     0.9484581428180887
+    ],
+    "dif_vs_base": {
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "confusion": [
+     [
+      677,
+      25,
+      0,
+      0
+     ],
+     [
+      4,
+      435,
+      10,
+      0
+     ],
+     [
+      0,
+      26,
+      236,
+      5
+     ],
+     [
+      0,
+      1,
+      9,
+      54
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4787173124642107,
+      "balanced_acc": 0.6479148439778362,
+      "accuracy": 0.9767441860465116,
+      "confusion": [
+       [
+        502,
+        6,
+        0,
+        0
+       ],
+       [
+        4,
+        86,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.6691242784992785,
+      "balanced_acc": 0.6597480213212727,
+      "accuracy": 0.9121621621621622,
+      "confusion": [
+       [
+        137,
+        14,
+        0,
+        0
+       ],
+       [
+        0,
+        103,
+        0,
+        0
+       ],
+       [
+        0,
+        11,
+        30,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.9053755748280323,
+      "balanced_acc": 0.8849840241907161,
+      "accuracy": 0.9348370927318296,
+      "confusion": [
+       [
+        12,
+        5,
+        0,
+        0
+       ],
+       [
+        0,
+        208,
+        10,
+        0
+       ],
+       [
+        0,
+        4,
+        110,
+        5
+       ],
+       [
+        0,
+        0,
+        2,
+        43
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.8999919900676838,
+      "balanced_acc": 0.8857874865156419,
+      "accuracy": 0.9243243243243243,
+      "confusion": [
+       [
+        26,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        38,
+        0,
+        0
+       ],
+       [
+        0,
+        7,
+        96,
+        0
+       ],
+       [
+        0,
+        1,
+        6,
+        11
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.9208333333333334,
+      "balanced_acc": 0.9,
+      "accuracy": 0.9767441860465116
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.9267329162066005,
+      "balanced_acc": 0.9098003629764065,
+      "accuracy": 0.9431818181818182
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.9065849011669446,
+      "balanced_acc": 0.9067122067122068,
+      "accuracy": 0.8901098901098901
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.9505659751823434,
+      "balanced_acc": 0.9584037162162162,
+      "accuracy": 0.9310344827586207
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.9755208333333334,
+      "balanced_acc": 0.96875,
+      "accuracy": 0.9775280898876404
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.9786021505376344,
+      "balanced_acc": 0.9727047146401986,
+      "accuracy": 0.9770114942528736
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.9768421052631578,
+      "balanced_acc": 0.9760018639328985,
+      "accuracy": 0.963855421686747
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.9094806853427543,
+      "balanced_acc": 0.9068223443223443,
+      "accuracy": 0.9069767441860465
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.785835113960114,
+      "balanced_acc": 0.7861111111111111,
+      "accuracy": 0.8588235294117647
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.8852029731275015,
+      "balanced_acc": 0.9276315789473685,
+      "accuracy": 0.927710843373494
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.8873449131513649,
+      "balanced_acc": 0.9333333333333333,
+      "accuracy": 0.9344262295081968
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.8085129310344827,
+      "balanced_acc": 0.8,
+      "accuracy": 0.9393939393939394
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.84863216875412,
+      "balanced_acc": 0.8486842105263158,
+      "accuracy": 0.963855421686747
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.9001843593512543,
+      "balanced_acc": 0.8694444444444445,
+      "accuracy": 0.9759036144578314
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.8858891108891108,
+      "balanced_acc": 0.8528985507246376,
+      "accuracy": 0.9642857142857143
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 1.0,
+      "balanced_acc": 1.0,
+      "accuracy": 1.0
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.8775867455213349,
+      "balanced_acc": 0.86,
+      "accuracy": 0.9506172839506173
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.9438095238095239,
+      "balanced_acc": 0.9568627450980393,
+      "accuracy": 0.95
+     }
+    }
+   },
+   "transicion": {
+    "n": 1482,
+    "macro_f1": 0.9226954027978285,
+    "balanced_acc": 0.9152130486456845,
+    "accuracy": 0.9460188933873145,
+    "ic_macro_f1": [
+     0.7015084576683973,
+     0.9484581428180887
+    ],
+    "dif_vs_base": {
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "confusion": [
+     [
+      677,
+      25,
+      0,
+      0
+     ],
+     [
+      4,
+      435,
+      10,
+      0
+     ],
+     [
+      0,
+      26,
+      236,
+      5
+     ],
+     [
+      0,
+      1,
+      9,
+      54
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4787173124642107,
+      "balanced_acc": 0.6479148439778362,
+      "accuracy": 0.9767441860465116,
+      "confusion": [
+       [
+        502,
+        6,
+        0,
+        0
+       ],
+       [
+        4,
+        86,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.6691242784992785,
+      "balanced_acc": 0.6597480213212727,
+      "accuracy": 0.9121621621621622,
+      "confusion": [
+       [
+        137,
+        14,
+        0,
+        0
+       ],
+       [
+        0,
+        103,
+        0,
+        0
+       ],
+       [
+        0,
+        11,
+        30,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.9053755748280323,
+      "balanced_acc": 0.8849840241907161,
+      "accuracy": 0.9348370927318296,
+      "confusion": [
+       [
+        12,
+        5,
+        0,
+        0
+       ],
+       [
+        0,
+        208,
+        10,
+        0
+       ],
+       [
+        0,
+        4,
+        110,
+        5
+       ],
+       [
+        0,
+        0,
+        2,
+        43
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.8999919900676838,
+      "balanced_acc": 0.8857874865156419,
+      "accuracy": 0.9243243243243243,
+      "confusion": [
+       [
+        26,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        38,
+        0,
+        0
+       ],
+       [
+        0,
+        7,
+        96,
+        0
+       ],
+       [
+        0,
+        1,
+        6,
+        11
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.9208333333333334,
+      "balanced_acc": 0.9,
+      "accuracy": 0.9767441860465116
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.9267329162066005,
+      "balanced_acc": 0.9098003629764065,
+      "accuracy": 0.9431818181818182
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.9065849011669446,
+      "balanced_acc": 0.9067122067122068,
+      "accuracy": 0.8901098901098901
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.9505659751823434,
+      "balanced_acc": 0.9584037162162162,
+      "accuracy": 0.9310344827586207
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.9755208333333334,
+      "balanced_acc": 0.96875,
+      "accuracy": 0.9775280898876404
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.9786021505376344,
+      "balanced_acc": 0.9727047146401986,
+      "accuracy": 0.9770114942528736
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.9768421052631578,
+      "balanced_acc": 0.9760018639328985,
+      "accuracy": 0.963855421686747
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.9094806853427543,
+      "balanced_acc": 0.9068223443223443,
+      "accuracy": 0.9069767441860465
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.785835113960114,
+      "balanced_acc": 0.7861111111111111,
+      "accuracy": 0.8588235294117647
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.8852029731275015,
+      "balanced_acc": 0.9276315789473685,
+      "accuracy": 0.927710843373494
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.8873449131513649,
+      "balanced_acc": 0.9333333333333333,
+      "accuracy": 0.9344262295081968
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.8085129310344827,
+      "balanced_acc": 0.8,
+      "accuracy": 0.9393939393939394
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.84863216875412,
+      "balanced_acc": 0.8486842105263158,
+      "accuracy": 0.963855421686747
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.9001843593512543,
+      "balanced_acc": 0.8694444444444445,
+      "accuracy": 0.9759036144578314
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.8858891108891108,
+      "balanced_acc": 0.8528985507246376,
+      "accuracy": 0.9642857142857143
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 1.0,
+      "balanced_acc": 1.0,
+      "accuracy": 1.0
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.8775867455213349,
+      "balanced_acc": 0.86,
+      "accuracy": 0.9506172839506173
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.9438095238095239,
+      "balanced_acc": 0.9568627450980393,
+      "accuracy": 0.95
+     }
+    }
+   },
+   "logistica": {
+    "n": 1482,
+    "macro_f1": 0.757823110304423,
+    "balanced_acc": 0.7881325253772179,
+    "accuracy": 0.8225371120107963,
+    "ic_macro_f1": [
+     0.6371624601953062,
+     0.8180794029329894
+    ],
+    "dif_vs_base": {
+     "media": -0.1620555142027398,
+     "ic": [
+      -0.23425369954765599,
+      -0.05384341241816004
+     ]
+    },
+    "confusion": [
+     [
+      593,
+      107,
+      2,
+      0
+     ],
+     [
+      24,
+      392,
+      26,
+      7
+     ],
+     [
+      0,
+      37,
+      187,
+      43
+     ],
+     [
+      0,
+      4,
+      13,
+      47
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.495599136688883,
+      "balanced_acc": 0.6534266550014581,
+      "accuracy": 0.920265780730897,
+      "confusion": [
+       [
+        485,
+        23,
+        0,
+        0
+       ],
+       [
+        20,
+        68,
+        2,
+        0
+       ],
+       [
+        0,
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.6177859261230357,
+      "balanced_acc": 0.7764555657837168,
+      "accuracy": 0.7195945945945946,
+      "confusion": [
+       [
+        94,
+        57,
+        0,
+        0
+       ],
+       [
+        4,
+        95,
+        4,
+        0
+       ],
+       [
+        0,
+        14,
+        23,
+        4
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.6230216802168022,
+      "balanced_acc": 0.6366467076127087,
+      "accuracy": 0.7794486215538847,
+      "confusion": [
+       [
+        3,
+        14,
+        0,
+        0
+       ],
+       [
+        0,
+        202,
+        16,
+        0
+       ],
+       [
+        0,
+        15,
+        66,
+        38
+       ],
+       [
+        0,
+        1,
+        4,
+        40
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.6249567881835323,
+      "balanced_acc": 0.6021710362538161,
+      "accuracy": 0.7621621621621621,
+      "confusion": [
+       [
+        11,
+        13,
+        2,
+        0
+       ],
+       [
+        0,
+        27,
+        4,
+        7
+       ],
+       [
+        0,
+        5,
+        97,
+        1
+       ],
+       [
+        0,
+        3,
+        9,
+        6
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.8246499870365569,
+      "balanced_acc": 0.8246499870365569,
+      "accuracy": 0.9069767441860465
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.881425364758698,
+      "balanced_acc": 0.850892316999395,
+      "accuracy": 0.9090909090909091
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.7932371370993135,
+      "balanced_acc": 0.7853034353034353,
+      "accuracy": 0.8461538461538461
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.8076696832579185,
+      "balanced_acc": 0.8408036642411643,
+      "accuracy": 0.8505747126436781
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.8170228897140077,
+      "balanced_acc": 0.8290186355710549,
+      "accuracy": 0.8426966292134831
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.8762965193102179,
+      "balanced_acc": 0.8874320971095165,
+      "accuracy": 0.8620689655172413
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.8535470085470085,
+      "balanced_acc": 0.881280183004321,
+      "accuracy": 0.8433734939759037
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.7183901292596945,
+      "balanced_acc": 0.7765567765567766,
+      "accuracy": 0.7674418604651163
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.5969309812497989,
+      "balanced_acc": 0.7041666666666666,
+      "accuracy": 0.6352941176470588
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.6231125571697606,
+      "balanced_acc": 0.7675438596491229,
+      "accuracy": 0.6987951807228916
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.7223184223184222,
+      "balanced_acc": 0.8214285714285714,
+      "accuracy": 0.7704918032786885
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.5913352007469654,
+      "balanced_acc": 0.6196969696969697,
+      "accuracy": 0.7424242424242424
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.6829312310030394,
+      "balanced_acc": 0.7334273182957394,
+      "accuracy": 0.8313253012048193
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.7458076517296908,
+      "balanced_acc": 0.7802083333333334,
+      "accuracy": 0.891566265060241
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.819006734006734,
+      "balanced_acc": 0.7865942028985508,
+      "accuracy": 0.8928571428571429
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.6299308817352121,
+      "balanced_acc": 0.6470342522974102,
+      "accuracy": 0.8607594936708861
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.5808068558493007,
+      "balanced_acc": 0.6102380952380952,
+      "accuracy": 0.8148148148148148
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.5731537989602506,
+      "balanced_acc": 0.5981900452488688,
+      "accuracy": 0.8
+     }
+    }
+   },
+   "random_forest": {
+    "n": 1482,
+    "macro_f1": 0.8400685229333846,
+    "balanced_acc": 0.8437337660005543,
+    "accuracy": 0.9021592442645074,
+    "ic_macro_f1": [
+     0.6908322777014825,
+     0.8833667569051593
+    ],
+    "dif_vs_base": {
+     "media": -0.08155529419132448,
+     "ic": [
+      -0.14538346305688551,
+      -0.009218971437807023
+     ]
+    },
+    "confusion": [
+     [
+      650,
+      52,
+      0,
+      0
+     ],
+     [
+      4,
+      426,
+      15,
+      4
+     ],
+     [
+      0,
+      32,
+      217,
+      18
+     ],
+     [
+      0,
+      0,
+      20,
+      44
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4757589773778488,
+      "balanced_acc": 0.6466025080198309,
+      "accuracy": 0.973421926910299,
+      "confusion": [
+       [
+        500,
+        8,
+        0,
+        0
+       ],
+       [
+        4,
+        86,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.5890002809312511,
+      "balanced_acc": 0.5778549507349378,
+      "accuracy": 0.8175675675675675,
+      "confusion": [
+       [
+        117,
+        34,
+        0,
+        0
+       ],
+       [
+        0,
+        103,
+        0,
+        0
+       ],
+       [
+        0,
+        19,
+        22,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.7743172567763876,
+      "balanced_acc": 0.7538795946513163,
+      "accuracy": 0.8696741854636592,
+      "confusion": [
+       [
+        7,
+        10,
+        0,
+        0
+       ],
+       [
+        0,
+        204,
+        14,
+        0
+       ],
+       [
+        0,
+        3,
+        98,
+        18
+       ],
+       [
+        0,
+        0,
+        7,
+        38
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.7991281019450033,
+      "balanced_acc": 0.7858754896951116,
+      "accuracy": 0.8756756756756757,
+      "confusion": [
+       [
+        26,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        33,
+        1,
+        4
+       ],
+       [
+        0,
+        6,
+        97,
+        0
+       ],
+       [
+        0,
+        0,
+        12,
+        6
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.8504569504569505,
+      "balanced_acc": 0.8464285714285714,
+      "accuracy": 0.9418604651162791
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.8349658869395711,
+      "balanced_acc": 0.8247126436781609,
+      "accuracy": 0.9090909090909091
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.8903471915081822,
+      "balanced_acc": 0.8761261261261261,
+      "accuracy": 0.9120879120879121
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.901268115942029,
+      "balanced_acc": 0.9277546777546778,
+      "accuracy": 0.9195402298850575
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.8630666208791209,
+      "balanced_acc": 0.90625,
+      "accuracy": 0.9325842696629213
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.9786021505376344,
+      "balanced_acc": 0.9727047146401986,
+      "accuracy": 0.9770114942528736
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.87701464336325,
+      "balanced_acc": 0.8705343274308791,
+      "accuracy": 0.9036144578313253
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.8436462324393359,
+      "balanced_acc": 0.8761446886446886,
+      "accuracy": 0.8604651162790697
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.7250384024577573,
+      "balanced_acc": 0.7986111111111112,
+      "accuracy": 0.7529411764705882
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.7641366223908918,
+      "balanced_acc": 0.8421052631578947,
+      "accuracy": 0.8072289156626506
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.7838576653231826,
+      "balanced_acc": 0.8833333333333333,
+      "accuracy": 0.8688524590163934
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.7531884781884782,
+      "balanced_acc": 0.7590909090909091,
+      "accuracy": 0.8939393939393939
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.6856060606060607,
+      "balanced_acc": 0.6973684210526316,
+      "accuracy": 0.927710843373494
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.7177075375604787,
+      "balanced_acc": 0.7388888888888889,
+      "accuracy": 0.9518072289156626
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.6774958891237961,
+      "balanced_acc": 0.6986542443064183,
+      "accuracy": 0.9166666666666666
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.6938088439574008,
+      "balanced_acc": 0.7125730994152046,
+      "accuracy": 0.9367088607594937
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.6614583333333334,
+      "balanced_acc": 0.6966666666666667,
+      "accuracy": 0.9012345679012346
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.6511059907834101,
+      "balanced_acc": 0.6735294117647059,
+      "accuracy": 0.9125
+     }
+    }
+   },
+   "xgboost": {
+    "n": 1482,
+    "macro_f1": 0.9019815708178114,
+    "balanced_acc": 0.9117895935895048,
+    "accuracy": 0.9392712550607287,
+    "ic_macro_f1": [
+     0.7361300306008222,
+     0.9357644705561808
+    ],
+    "dif_vs_base": {
+     "media": -0.017757465644978567,
+     "ic": [
+      -0.0602143088120865,
+      0.03882097796793883
+     ]
+    },
+    "confusion": [
+     [
+      677,
+      25,
+      0,
+      0
+     ],
+     [
+      4,
+      435,
+      10,
+      0
+     ],
+     [
+      0,
+      26,
+      224,
+      17
+     ],
+     [
+      0,
+      1,
+      7,
+      56
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4787173124642107,
+      "balanced_acc": 0.6479148439778362,
+      "accuracy": 0.9767441860465116,
+      "confusion": [
+       [
+        502,
+        6,
+        0,
+        0
+       ],
+       [
+        4,
+        86,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.6691242784992785,
+      "balanced_acc": 0.6597480213212727,
+      "accuracy": 0.9121621621621622,
+      "confusion": [
+       [
+        137,
+        14,
+        0,
+        0
+       ],
+       [
+        0,
+        103,
+        0,
+        0
+       ],
+       [
+        0,
+        11,
+        30,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.8684364620073279,
+      "balanced_acc": 0.8653294957126583,
+      "accuracy": 0.9072681704260651,
+      "confusion": [
+       [
+        12,
+        5,
+        0,
+        0
+       ],
+       [
+        0,
+        208,
+        10,
+        0
+       ],
+       [
+        0,
+        4,
+        98,
+        17
+       ],
+       [
+        0,
+        0,
+        1,
+        44
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.9114845938375349,
+      "balanced_acc": 0.8996763754045307,
+      "accuracy": 0.9297297297297298,
+      "confusion": [
+       [
+        26,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        38,
+        0,
+        0
+       ],
+       [
+        0,
+        7,
+        96,
+        0
+       ],
+       [
+        0,
+        1,
+        5,
+        12
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.8642857142857143,
+      "balanced_acc": 0.8642857142857143,
+      "accuracy": 0.9534883720930233
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.9569314533016893,
+      "balanced_acc": 0.9514670296430732,
+      "accuracy": 0.9545454545454546
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.9065849011669446,
+      "balanced_acc": 0.9067122067122068,
+      "accuracy": 0.8901098901098901
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.8881585677749361,
+      "balanced_acc": 0.9199421777546778,
+      "accuracy": 0.9080459770114943
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.9148065476190477,
+      "balanced_acc": 0.9375,
+      "accuracy": 0.9550561797752809
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.9786021505376344,
+      "balanced_acc": 0.9727047146401986,
+      "accuracy": 0.9770114942528736
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.9768421052631578,
+      "balanced_acc": 0.9760018639328985,
+      "accuracy": 0.963855421686747
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.9094806853427543,
+      "balanced_acc": 0.9068223443223443,
+      "accuracy": 0.9069767441860465
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.8389985164178713,
+      "balanced_acc": 0.8694444444444445,
+      "accuracy": 0.8705882352941177
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.7814150943396226,
+      "balanced_acc": 0.8881578947368421,
+      "accuracy": 0.891566265060241
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.806163594470046,
+      "balanced_acc": 0.9,
+      "accuracy": 0.9016393442622951
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.7819940476190477,
+      "balanced_acc": 0.7833333333333333,
+      "accuracy": 0.9242424242424242
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.9300135501355014,
+      "balanced_acc": 0.9736842105263158,
+      "accuracy": 0.9759036144578314
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.9001843593512543,
+      "balanced_acc": 0.8694444444444445,
+      "accuracy": 0.9759036144578314
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.7116955625020142,
+      "balanced_acc": 0.7278985507246376,
+      "accuracy": 0.9523809523809523
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 1.0,
+      "balanced_acc": 1.0,
+      "accuracy": 1.0
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.8775867455213349,
+      "balanced_acc": 0.86,
+      "accuracy": 0.9506172839506173
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.9438095238095239,
+      "balanced_acc": 0.9568627450980393,
+      "accuracy": 0.95
+     }
+    }
+   },
+   "mlp": {
+    "n": 1482,
+    "macro_f1": 0.7534533867553254,
+    "balanced_acc": 0.7690023321950975,
+    "accuracy": 0.8178137651821862,
+    "ic_macro_f1": [
+     0.6137673249481755,
+     0.8226681058141896
+    ],
+    "dif_vs_base": {
+     "media": -0.16892082392748622,
+     "ic": [
+      -0.26656771364683685,
+      -0.050222358683826525
+     ]
+    },
+    "confusion": [
+     [
+      582,
+      117,
+      3,
+      0
+     ],
+     [
+      19,
+      395,
+      27,
+      8
+     ],
+     [
+      0,
+      44,
+      194,
+      29
+     ],
+     [
+      0,
+      3,
+      20,
+      41
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4290257432829716,
+      "balanced_acc": 0.5890347039953339,
+      "accuracy": 0.920265780730897,
+      "confusion": [
+       [
+        480,
+        28,
+        0,
+        0
+       ],
+       [
+        15,
+        74,
+        1,
+        0
+       ],
+       [
+        0,
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.634342875033375,
+      "balanced_acc": 0.7494131004448988,
+      "accuracy": 0.6959459459459459,
+      "confusion": [
+       [
+        88,
+        63,
+        0,
+        0
+       ],
+       [
+        4,
+        98,
+        1,
+        0
+       ],
+       [
+        0,
+        20,
+        19,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.6548345991576716,
+      "balanced_acc": 0.654754623561963,
+      "accuracy": 0.8070175438596491,
+      "confusion": [
+       [
+        3,
+        14,
+        0,
+        0
+       ],
+       [
+        0,
+        200,
+        18,
+        0
+       ],
+       [
+        0,
+        12,
+        81,
+        26
+       ],
+       [
+        0,
+        1,
+        6,
+        38
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.5339373795256148,
+      "balanced_acc": 0.513018137826518,
+      "accuracy": 0.7027027027027027,
+      "confusion": [
+       [
+        11,
+        12,
+        3,
+        0
+       ],
+       [
+        0,
+        23,
+        7,
+        8
+       ],
+       [
+        0,
+        9,
+        94,
+        0
+       ],
+       [
+        0,
+        2,
+        14,
+        2
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.814367816091954,
+      "balanced_acc": 0.8180710396681359,
+      "accuracy": 0.8953488372093024
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.8610361621137483,
+      "balanced_acc": 0.8428463399879008,
+      "accuracy": 0.9090909090909091
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.7871397063266663,
+      "balanced_acc": 0.7973913473913473,
+      "accuracy": 0.8461538461538461
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.8146544149029651,
+      "balanced_acc": 0.8226286382536383,
+      "accuracy": 0.8390804597701149
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.764416177429876,
+      "balanced_acc": 0.7821436355710549,
+      "accuracy": 0.8089887640449438
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.8117549117549118,
+      "balanced_acc": 0.8134710392774909,
+      "accuracy": 0.8505747126436781
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.7812511812511813,
+      "balanced_acc": 0.7911900929142308,
+      "accuracy": 0.8072289156626506
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.6664954337899544,
+      "balanced_acc": 0.7112179487179486,
+      "accuracy": 0.7325581395348837
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.6330608860459607,
+      "balanced_acc": 0.7243055555555555,
+      "accuracy": 0.6352941176470588
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.6104004033307312,
+      "balanced_acc": 0.743969298245614,
+      "accuracy": 0.6746987951807228
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.6794149945093342,
+      "balanced_acc": 0.7892857142857143,
+      "accuracy": 0.7377049180327869
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.7685483870967742,
+      "balanced_acc": 0.753030303030303,
+      "accuracy": 0.8636363636363636
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.6086658439599617,
+      "balanced_acc": 0.6221804511278195,
+      "accuracy": 0.8192771084337349
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.7225063078216989,
+      "balanced_acc": 0.7555555555555555,
+      "accuracy": 0.8313253012048193
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.8319494028645501,
+      "balanced_acc": 0.8073498964803312,
+      "accuracy": 0.8928571428571429
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.6561849348278714,
+      "balanced_acc": 0.6760025062656642,
+      "accuracy": 0.8987341772151899
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.5918905996916652,
+      "balanced_acc": 0.628095238095238,
+      "accuracy": 0.8271604938271605
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.5949392712550607,
+      "balanced_acc": 0.6246606334841629,
+      "accuracy": 0.8375
+     }
+    }
+   },
+   "gru": {
+    "n": 1482,
+    "macro_f1": 0.7837860882044477,
+    "balanced_acc": 0.803760835840942,
+    "accuracy": 0.8468286099865048,
+    "ic_macro_f1": [
+     0.6345550263881532,
+     0.837414993544355
+    ],
+    "dif_vs_base": {
+     "media": -0.13777595544762425,
+     "ic": [
+      -0.20386706300239044,
+      -0.06425098484101323
+     ]
+    },
+    "confusion": [
+     [
+      616,
+      86,
+      0,
+      0
+     ],
+     [
+      23,
+      381,
+      37,
+      8
+     ],
+     [
+      0,
+      25,
+      214,
+      28
+     ],
+     [
+      0,
+      0,
+      20,
+      44
+     ]
+    ],
+    "por_tipo": {
+     "Bancos": {
+      "n": 602,
+      "macro_f1": 0.4379737460414751,
+      "balanced_acc": 0.6021143190434529,
+      "accuracy": 0.9302325581395349,
+      "confusion": [
+       [
+        483,
+        25,
+        0,
+        0
+       ],
+       [
+        13,
+        77,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "Financieras": {
+      "n": 296,
+      "macro_f1": 0.5906021491088956,
+      "balanced_acc": 0.5784665494697125,
+      "accuracy": 0.777027027027027,
+      "confusion": [
+       [
+        107,
+        44,
+        0,
+        0
+       ],
+       [
+        7,
+        95,
+        1,
+        0
+       ],
+       [
+        0,
+        6,
+        28,
+        7
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ]
+     },
+     "Cajas municipales": {
+      "n": 399,
+      "macro_f1": 0.7594273815357292,
+      "balanced_acc": 0.7664510146566272,
+      "accuracy": 0.8070175438596491,
+      "confusion": [
+       [
+        11,
+        6,
+        0,
+        0
+       ],
+       [
+        3,
+        185,
+        29,
+        1
+       ],
+       [
+        0,
+        10,
+        89,
+        20
+       ],
+       [
+        0,
+        0,
+        8,
+        37
+       ]
+      ]
+     },
+     "Cajas rurales": {
+      "n": 185,
+      "macro_f1": 0.6666776276656914,
+      "balanced_acc": 0.6347846214989802,
+      "accuracy": 0.772972972972973,
+      "confusion": [
+       [
+        15,
+        11,
+        0,
+        0
+       ],
+       [
+        0,
+        24,
+        7,
+        7
+       ],
+       [
+        0,
+        6,
+        97,
+        0
+       ],
+       [
+        0,
+        0,
+        11,
+        7
+       ]
+      ]
+     }
+    },
+    "por_periodo": {
+     "201701": {
+      "n": 86,
+      "macro_f1": 0.8429074823811666,
+      "balanced_acc": 0.837807881773399,
+      "accuracy": 0.9302325581395349
+     },
+     "201702": {
+      "n": 88,
+      "macro_f1": 0.8749260233437448,
+      "balanced_acc": 0.894313369630974,
+      "accuracy": 0.8977272727272727
+     },
+     "201801": {
+      "n": 91,
+      "macro_f1": 0.8632248117542235,
+      "balanced_acc": 0.8924264924264924,
+      "accuracy": 0.8681318681318682
+     },
+     "201802": {
+      "n": 87,
+      "macro_f1": 0.9565126050420167,
+      "balanced_acc": 0.9594594594594594,
+      "accuracy": 0.9310344827586207
+     },
+     "201901": {
+      "n": 89,
+      "macro_f1": 0.9337013405978923,
+      "balanced_acc": 0.9234824542284219,
+      "accuracy": 0.9213483146067416
+     },
+     "201902": {
+      "n": 87,
+      "macro_f1": 0.8528846153846154,
+      "balanced_acc": 0.8574849663559341,
+      "accuracy": 0.8850574712643678
+     },
+     "202001": {
+      "n": 83,
+      "macro_f1": 0.8049140325083721,
+      "balanced_acc": 0.8127312265243299,
+      "accuracy": 0.8674698795180723
+     },
+     "202002": {
+      "n": 86,
+      "macro_f1": 0.6760436978533201,
+      "balanced_acc": 0.6907509157509159,
+      "accuracy": 0.7674418604651163
+     },
+     "202101": {
+      "n": 85,
+      "macro_f1": 0.54484425349087,
+      "balanced_acc": 0.5444444444444445,
+      "accuracy": 0.7411764705882353
+     },
+     "202102": {
+      "n": 83,
+      "macro_f1": 0.6354269194567702,
+      "balanced_acc": 0.7785087719298246,
+      "accuracy": 0.7228915662650602
+     },
+     "202201": {
+      "n": 61,
+      "macro_f1": 0.6963958146151543,
+      "balanced_acc": 0.8214285714285714,
+      "accuracy": 0.7704918032786885
+     },
+     "202202": {
+      "n": 66,
+      "macro_f1": 0.6766136162687887,
+      "balanced_acc": 0.6984848484848486,
+      "accuracy": 0.7727272727272727
+     },
+     "202301": {
+      "n": 83,
+      "macro_f1": 0.7557148446232953,
+      "balanced_acc": 0.7396929824561403,
+      "accuracy": 0.7710843373493976
+     },
+     "202302": {
+      "n": 83,
+      "macro_f1": 0.6837613480910334,
+      "balanced_acc": 0.7097222222222221,
+      "accuracy": 0.9036144578313253
+     },
+     "202401": {
+      "n": 84,
+      "macro_f1": 0.6388392857142857,
+      "balanced_acc": 0.6473084886128364,
+      "accuracy": 0.8571428571428571
+     },
+     "202402": {
+      "n": 79,
+      "macro_f1": 0.6303995006242198,
+      "balanced_acc": 0.6318295739348371,
+      "accuracy": 0.8607594936708861
+     },
+     "202501": {
+      "n": 81,
+      "macro_f1": 0.7695931714887485,
+      "balanced_acc": 0.7488095238095238,
+      "accuracy": 0.8518518518518519
+     },
+     "202502": {
+      "n": 80,
+      "macro_f1": 0.6034798534798534,
+      "balanced_acc": 0.6066365007541478,
+      "accuracy": 0.875
+     }
+    }
+   }
+  },
+  "mejor": "xgboost",
+  "frecuencias": [
+   0.47368421052631576,
+   0.3029689608636977,
+   0.18016194331983806,
+   0.043184885290148446
+  ],
+  "mejor_vs_otros": {
+   "logistica": [
+    0.08960964633668134,
+    0.19656518374348925
+   ],
+   "random_forest": [
+    0.02750035315416207,
+    0.11332009196224928
+   ],
+   "mlp": [
+    0.07855832864327619,
+    0.24880975372548073
+   ],
+   "gru": [
+    0.07178969148030594,
+    0.18032986684160923
+   ]
+  }
+ },
+ "ablacion": {
+  "logistica": {
+   "n": 1482,
+   "macro_f1": 0.43706559025070796,
+   "balanced_acc": 0.4232294644558796,
+   "accuracy": 0.815114709851552,
+   "roc_auc_baja": 0.799655446594222,
+   "pr_auc_baja": 0.23418860335656175,
+   "recall_baja": 0.20909090909090908,
+   "precision_baja": 0.22115384615384615,
+   "roc_auc_sube": 0.5994428364688857,
+   "pr_auc_sube": 0.14030047144832308,
+   "recall_sube": 0.14,
+   "precision_sube": 0.34146341463414637,
+   "brier": 0.239757838117037
+  },
+  "random_forest": {
+   "n": 1482,
+   "macro_f1": 0.376013453708621,
+   "balanced_acc": 0.37661044406327426,
+   "accuracy": 0.8414304993252362,
+   "roc_auc_baja": 0.8243440233236152,
+   "pr_auc_baja": 0.25185935312817903,
+   "recall_baja": 0.16363636363636364,
+   "precision_baja": 0.3103448275862069,
+   "roc_auc_sube": 0.5936324167872649,
+   "pr_auc_sube": 0.09432175797692813,
+   "recall_sube": 0.0,
+   "precision_sube": 0.0,
+   "brier": 0.23781571709595756
+  },
+  "xgboost": {
+   "n": 1482,
+   "macro_f1": 0.40573427164976456,
+   "balanced_acc": 0.4048675433581094,
+   "accuracy": 0.8097165991902834,
+   "roc_auc_baja": 0.8199774715080839,
+   "pr_auc_baja": 0.2508168733862012,
+   "recall_baja": 0.23636363636363636,
+   "precision_baja": 0.23214285714285715,
+   "roc_auc_sube": 0.6266136034732273,
+   "pr_auc_sube": 0.10180668698014587,
+   "recall_sube": 0.06,
+   "precision_sube": 0.14285714285714285,
+   "brier": 0.23994323755877028
+  },
+  "mlp": {
+   "n": 1482,
+   "macro_f1": 0.4436700692141369,
+   "balanced_acc": 0.43571088240899564,
+   "accuracy": 0.8218623481781376,
+   "roc_auc_baja": 0.7985555261065465,
+   "pr_auc_baja": 0.2426350408692856,
+   "recall_baja": 0.2818181818181818,
+   "precision_baja": 0.2743362831858407,
+   "roc_auc_sube": 0.600123010130246,
+   "pr_auc_sube": 0.12938806922711407,
+   "recall_sube": 0.1,
+   "precision_sube": 0.30303030303030304,
+   "brier": 0.24156283269514067
+  }
+ },
+ "etiquetas_barajadas": {
+  "n": 1482,
+  "macro_f1": 0.3331529874298905,
+  "balanced_acc": 0.34449685534591196,
+  "accuracy": 0.8475033738191633,
+  "roc_auc_baja": 0.42996289424860856,
+  "pr_auc_baja": 0.06259780785045878,
+  "recall_baja": 0.0,
+  "precision_baja": 0.0,
+  "roc_auc_sube": 0.5191316931982634,
+  "pr_auc_sube": 0.098801396614939,
+  "recall_sube": 0.05,
+  "precision_sube": 0.22727272727272727,
+  "brier": 0.27106377081277977
+ },
+ "importancia": [
+  {
+   "familia": "Calidad de cartera",
+   "pr_auc": 0.09337362296851794,
+   "macro_f1": 0.04819535348746191,
+   "sd_pr_auc": 0.00959989729206331,
+   "sd_macro_f1": 0.008875527240661492
+  },
+  {
+   "familia": "Rentabilidad",
+   "pr_auc": 0.08825107135703322,
+   "macro_f1": 0.044013433311631225,
+   "sd_pr_auc": 0.017275942737399134,
+   "sd_macro_f1": 0.010007083182417989
+  },
+  {
+   "familia": "Tipo de entidad",
+   "pr_auc": 0.03169248133540873,
+   "macro_f1": 0.014317010033154687,
+   "sd_pr_auc": 0.009821235983200402,
+   "sd_macro_f1": 0.007835145591980975
+  },
+  {
+   "familia": "Solvencia",
+   "pr_auc": 0.026044091678186988,
+   "macro_f1": 0.020861400363809107,
+   "sd_pr_auc": 0.019739567406798962,
+   "sd_macro_f1": 0.0103833696270647
+  },
+  {
+   "familia": "Liquidez",
+   "pr_auc": 0.02176230147603394,
+   "macro_f1": 0.021565878948611568,
+   "sd_pr_auc": 0.015904755427239053,
+   "sd_macro_f1": 0.007571867680122072
+  },
+  {
+   "familia": "Otras clasificadoras",
+   "pr_auc": 0.019316145654265628,
+   "macro_f1": 0.02161293187551267,
+   "sd_pr_auc": 0.012341991117173707,
+   "sd_macro_f1": 0.007143851478968648
+  },
+  {
+   "familia": "Nota actual",
+   "pr_auc": 0.019307217968243383,
+   "macro_f1": 0.04134679324801755,
+   "sd_pr_auc": 0.007328899869945894,
+   "sd_macro_f1": 0.009305241960223634
+  },
+  {
+   "familia": "Eficiencia",
+   "pr_auc": 0.015540014375695355,
+   "macro_f1": 0.015795816931519234,
+   "sd_pr_auc": 0.013163290144819102,
+   "sd_macro_f1": 0.010672581004290707
+  },
+  {
+   "familia": "Identidad de la clasificadora",
+   "pr_auc": 0.010357482488344016,
+   "macro_f1": 0.021231299351017936,
+   "sd_pr_auc": 0.007398148023344846,
+   "sd_macro_f1": 0.009505969234291216
+  },
+  {
+   "familia": "Historial de la nota",
+   "pr_auc": 0.005267980957828588,
+   "macro_f1": 0.018574225732284094,
+   "sd_pr_auc": 0.01298424871507387,
+   "sd_macro_f1": 0.005738947003304764
+  }
+ ],
+ "vigente": {
+  "origen": "202602",
+  "modelo": "xgboost",
+  "filas": [
+   {
+    "entidad_id": "crac-los-andes",
+    "entidad": "CRAC LOS ANDES",
+    "ecr": "jcr",
+    "tipo": "Cajas rurales",
+    "nota": "B-",
+    "p_baja": 0.2284,
+    "p_mantiene": 0.7386,
+    "p_sube": 0.033,
+    "senal": "baja"
+   },
+   {
+    "entidad_id": "cmac-del-santa",
+    "entidad": "CMAC DEL SANTA",
+    "ecr": "apoyo",
+    "tipo": "Cajas municipales",
+    "nota": "C-",
+    "p_baja": 0.1691,
+    "p_mantiene": 0.8025,
+    "p_sube": 0.0283,
+    "senal": "baja"
+   },
+   {
+    "entidad_id": "crac-los-andes",
+    "entidad": "CRAC LOS ANDES",
+    "ecr": "microrate",
+    "tipo": "Cajas rurales",
+    "nota": "C+",
+    "p_baja": 0.1529,
+    "p_mantiene": 0.7766,
+    "p_sube": 0.0705,
+    "senal": "baja"
+   },
+   {
+    "entidad_id": "cmac-paita",
+    "entidad": "CMAC PAITA",
+    "ecr": "microrate",
+    "tipo": "Cajas municipales",
+    "nota": "C",
+    "p_baja": 0.1247,
+    "p_mantiene": 0.8268,
+    "p_sube": 0.0485,
+    "senal": "baja"
+   },
+   {
+    "entidad_id": "cmac-paita",
+    "entidad": "CMAC PAITA",
+    "ecr": "apoyo",
+    "tipo": "Cajas municipales",
+    "nota": "C",
+    "p_baja": 0.124,
+    "p_mantiene": 0.8275,
+    "p_sube": 0.0485,
+    "senal": "baja"
+   },
+   {
+    "entidad_id": "cmac-del-santa",
+    "entidad": "CMAC DEL SANTA",
+    "ecr": "microrate",
+    "tipo": "Cajas municipales",
+    "nota": "D+",
+    "p_baja": 0.1118,
+    "p_mantiene": 0.8274,
+    "p_sube": 0.0608,
+    "senal": "baja"
+   },
+   {
+    "entidad_id": "financ-proempresa",
+    "entidad": "FINANC. PROEMPRESA",
+    "ecr": "apoyo",
+    "tipo": "Financieras",
+    "nota": "C",
+    "p_baja": 0.0942,
+    "p_mantiene": 0.7634,
+    "p_sube": 0.1423,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "financ-proempresa",
+    "entidad": "FINANC. PROEMPRESA",
+    "ecr": "moodys",
+    "tipo": "Financieras",
+    "nota": "C",
+    "p_baja": 0.0939,
+    "p_mantiene": 0.7653,
+    "p_sube": 0.1408,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "infinance-xp-s-a",
+    "entidad": "INFINANCE XP S.A.",
+    "ecr": "apoyo",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.0627,
+    "p_mantiene": 0.8547,
+    "p_sube": 0.0826,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "infinance-xp-s-a",
+    "entidad": "INFINANCE XP S.A.",
+    "ecr": "moodys",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.0624,
+    "p_mantiene": 0.858,
+    "p_sube": 0.0796,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "crac-incasur",
+    "entidad": "CRAC INCASUR",
+    "ecr": "moodys",
+    "tipo": "Cajas rurales",
+    "nota": "C-",
+    "p_baja": 0.0536,
+    "p_mantiene": 0.8723,
+    "p_sube": 0.0741,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "crac-incasur",
+    "entidad": "CRAC INCASUR",
+    "ecr": "apoyo",
+    "tipo": "Cajas rurales",
+    "nota": "C-",
+    "p_baja": 0.0529,
+    "p_mantiene": 0.8728,
+    "p_sube": 0.0743,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-pichincha",
+    "entidad": "BANCO PICHINCHA",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A-",
+    "p_baja": 0.046,
+    "p_mantiene": 0.9033,
+    "p_sube": 0.0507,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-pichincha",
+    "entidad": "BANCO PICHINCHA",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A-",
+    "p_baja": 0.0451,
+    "p_mantiene": 0.9036,
+    "p_sube": 0.0514,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "crac-prymera",
+    "entidad": "CRAC PRYMERA",
+    "ecr": "jcr",
+    "tipo": "Cajas rurales",
+    "nota": "C",
+    "p_baja": 0.0406,
+    "p_mantiene": 0.8595,
+    "p_sube": 0.0999,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-maynas",
+    "entidad": "CMAC MAYNAS",
+    "ecr": "moodys",
+    "tipo": "Cajas municipales",
+    "nota": "B-",
+    "p_baja": 0.0381,
+    "p_mantiene": 0.8205,
+    "p_sube": 0.1414,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-maynas",
+    "entidad": "CMAC MAYNAS",
+    "ecr": "apoyo",
+    "tipo": "Cajas municipales",
+    "nota": "B-",
+    "p_baja": 0.0376,
+    "p_mantiene": 0.8207,
+    "p_sube": 0.1418,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "bancom",
+    "entidad": "BANCOM",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "B+",
+    "p_baja": 0.0352,
+    "p_mantiene": 0.8783,
+    "p_sube": 0.0865,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "bancom",
+    "entidad": "BANCOM",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "B+",
+    "p_baja": 0.0339,
+    "p_mantiene": 0.8812,
+    "p_sube": 0.0849,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "crac-prymera",
+    "entidad": "CRAC PRYMERA",
+    "ecr": "apoyo",
+    "tipo": "Cajas rurales",
+    "nota": "C",
+    "p_baja": 0.0328,
+    "p_mantiene": 0.8886,
+    "p_sube": 0.0786,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "alfin-banco",
+    "entidad": "ALFIN BANCO",
+    "ecr": "jcr",
+    "tipo": "Bancos",
+    "nota": "A-",
+    "p_baja": 0.0325,
+    "p_mantiene": 0.9217,
+    "p_sube": 0.0458,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "alfin-banco",
+    "entidad": "ALFIN BANCO",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "B+",
+    "p_baja": 0.0314,
+    "p_mantiene": 0.8521,
+    "p_sube": 0.1164,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "crac-cencosud-scotia",
+    "entidad": "CRAC CENCOSUD SCOTIA",
+    "ecr": "moodys",
+    "tipo": "Cajas rurales",
+    "nota": "A-",
+    "p_baja": 0.0243,
+    "p_mantiene": 0.8492,
+    "p_sube": 0.1265,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-ripley",
+    "entidad": "BANCO RIPLEY",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "B+",
+    "p_baja": 0.0241,
+    "p_mantiene": 0.8463,
+    "p_sube": 0.1296,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-ripley",
+    "entidad": "BANCO RIPLEY",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "B+",
+    "p_baja": 0.0241,
+    "p_mantiene": 0.8461,
+    "p_sube": 0.1298,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "crac-cencosud-scotia",
+    "entidad": "CRAC CENCOSUD SCOTIA",
+    "ecr": "apoyo",
+    "tipo": "Cajas rurales",
+    "nota": "A-",
+    "p_baja": 0.0236,
+    "p_mantiene": 0.8496,
+    "p_sube": 0.1269,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "financiera-confianza",
+    "entidad": "FINANCIERA CONFIANZA",
+    "ecr": "apoyo",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.0233,
+    "p_mantiene": 0.9264,
+    "p_sube": 0.0504,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "financiera-surgir",
+    "entidad": "FINANCIERA SURGIR",
+    "ecr": "moodys",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.023,
+    "p_mantiene": 0.9343,
+    "p_sube": 0.0427,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "financiera-confianza",
+    "entidad": "FINANCIERA CONFIANZA",
+    "ecr": "moodys",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.0228,
+    "p_mantiene": 0.9275,
+    "p_sube": 0.0498,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "financiera-surgir",
+    "entidad": "FINANCIERA SURGIR",
+    "ecr": "apoyo",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.0223,
+    "p_mantiene": 0.9349,
+    "p_sube": 0.0428,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-piura",
+    "entidad": "CMAC PIURA",
+    "ecr": "microrate",
+    "tipo": "Cajas municipales",
+    "nota": "B+",
+    "p_baja": 0.0221,
+    "p_mantiene": 0.9118,
+    "p_sube": 0.0661,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-gnb",
+    "entidad": "BANCO GNB",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0208,
+    "p_mantiene": 0.891,
+    "p_sube": 0.0883,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-gnb",
+    "entidad": "BANCO GNB",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0205,
+    "p_mantiene": 0.8922,
+    "p_sube": 0.0873,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-trujillo",
+    "entidad": "CMAC TRUJILLO",
+    "ecr": "moodys",
+    "tipo": "Cajas municipales",
+    "nota": "B+",
+    "p_baja": 0.0185,
+    "p_mantiene": 0.7832,
+    "p_sube": 0.1983,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-trujillo",
+    "entidad": "CMAC TRUJILLO",
+    "ecr": "apoyo",
+    "tipo": "Cajas municipales",
+    "nota": "B+",
+    "p_baja": 0.018,
+    "p_mantiene": 0.7833,
+    "p_sube": 0.1987,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-piura",
+    "entidad": "CMAC PIURA",
+    "ecr": "moodys",
+    "tipo": "Cajas municipales",
+    "nota": "B",
+    "p_baja": 0.0174,
+    "p_mantiene": 0.8075,
+    "p_sube": 0.1751,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "bank-of-china-peru",
+    "entidad": "BANK OF CHINA (PERU)",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0162,
+    "p_mantiene": 0.955,
+    "p_sube": 0.0288,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "bn-santander-cons",
+    "entidad": "BN. SANTANDER CONS.",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0158,
+    "p_mantiene": 0.928,
+    "p_sube": 0.0562,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "bn-santander-cons",
+    "entidad": "BN. SANTANDER CONS.",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0155,
+    "p_mantiene": 0.9281,
+    "p_sube": 0.0564,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "mitsui-auto-finance",
+    "entidad": "MITSUI AUTO FINANCE",
+    "ecr": "apoyo",
+    "tipo": "Financieras",
+    "nota": "A",
+    "p_baja": 0.0143,
+    "p_mantiene": 0.9522,
+    "p_sube": 0.0335,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "financiera-qapaq",
+    "entidad": "FINANCIERA QAPAQ",
+    "ecr": "apoyo",
+    "tipo": "Financieras",
+    "nota": "C+",
+    "p_baja": 0.0143,
+    "p_mantiene": 0.9378,
+    "p_sube": 0.048,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banbif",
+    "entidad": "BANBIF",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0143,
+    "p_mantiene": 0.948,
+    "p_sube": 0.0377,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmcp-lima",
+    "entidad": "CMCP LIMA",
+    "ecr": "microrate",
+    "tipo": "Cajas municipales",
+    "nota": "B-",
+    "p_baja": 0.0141,
+    "p_mantiene": 0.875,
+    "p_sube": 0.1109,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-ica",
+    "entidad": "CMAC ICA",
+    "ecr": "pcr",
+    "tipo": "Cajas municipales",
+    "nota": "B+",
+    "p_baja": 0.014,
+    "p_mantiene": 0.8569,
+    "p_sube": 0.1291,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-bci",
+    "entidad": "BANCO BCI",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.014,
+    "p_mantiene": 0.958,
+    "p_sube": 0.0281,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-tacna",
+    "entidad": "CMAC TACNA",
+    "ecr": "jcr",
+    "tipo": "Cajas municipales",
+    "nota": "C+",
+    "p_baja": 0.0139,
+    "p_mantiene": 0.8582,
+    "p_sube": 0.1278,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-bci",
+    "entidad": "BANCO BCI",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0139,
+    "p_mantiene": 0.958,
+    "p_sube": 0.0281,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-tacna",
+    "entidad": "CMAC TACNA",
+    "ecr": "moodys",
+    "tipo": "Cajas municipales",
+    "nota": "C+",
+    "p_baja": 0.0138,
+    "p_mantiene": 0.8555,
+    "p_sube": 0.1307,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-ica",
+    "entidad": "CMAC ICA",
+    "ecr": "jcr",
+    "tipo": "Cajas municipales",
+    "nota": "B+",
+    "p_baja": 0.0136,
+    "p_mantiene": 0.8342,
+    "p_sube": 0.1522,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmcp-lima",
+    "entidad": "CMCP LIMA",
+    "ecr": "jcr",
+    "tipo": "Cajas municipales",
+    "nota": "B-",
+    "p_baja": 0.0132,
+    "p_mantiene": 0.8555,
+    "p_sube": 0.1313,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-falabella",
+    "entidad": "BANCO FALABELLA",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0125,
+    "p_mantiene": 0.8812,
+    "p_sube": 0.1063,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "banco-falabella",
+    "entidad": "BANCO FALABELLA",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0121,
+    "p_mantiene": 0.8813,
+    "p_sube": 0.1065,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "icbc-peru-bank-s-a",
+    "entidad": "ICBC PERU BANK S.A.",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0113,
+    "p_mantiene": 0.9348,
+    "p_sube": 0.054,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "compartamos-banco",
+    "entidad": "COMPARTAMOS BANCO",
+    "ecr": "jcr",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0112,
+    "p_mantiene": 0.9613,
+    "p_sube": 0.0275,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "bank-of-china-peru",
+    "entidad": "BANK OF CHINA (PERU)",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0104,
+    "p_mantiene": 0.984,
+    "p_sube": 0.0056,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "financiera-qapaq",
+    "entidad": "FINANCIERA QAPAQ",
+    "ecr": "pcr",
+    "tipo": "Financieras",
+    "nota": "C",
+    "p_baja": 0.0104,
+    "p_mantiene": 0.9105,
+    "p_sube": 0.0791,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "compartamos-banco",
+    "entidad": "COMPARTAMOS BANCO",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0097,
+    "p_mantiene": 0.9699,
+    "p_sube": 0.0204,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "santander-peru",
+    "entidad": "SANTANDER PERU",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0097,
+    "p_mantiene": 0.9773,
+    "p_sube": 0.013,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "santander-peru",
+    "entidad": "SANTANDER PERU",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0096,
+    "p_mantiene": 0.9769,
+    "p_sube": 0.0134,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "mitsui-auto-finance",
+    "entidad": "MITSUI AUTO FINANCE",
+    "ecr": "moodys",
+    "tipo": "Financieras",
+    "nota": "A-",
+    "p_baja": 0.0092,
+    "p_mantiene": 0.9339,
+    "p_sube": 0.0569,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banbif",
+    "entidad": "BANBIF",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0089,
+    "p_mantiene": 0.9834,
+    "p_sube": 0.0077,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-efectiva",
+    "entidad": "BANCO EFECTIVA",
+    "ecr": "jcr",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0088,
+    "p_mantiene": 0.9614,
+    "p_sube": 0.0298,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "mibanco",
+    "entidad": "MIBANCO",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.0083,
+    "p_mantiene": 0.9334,
+    "p_sube": 0.0583,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "mibanco",
+    "entidad": "MIBANCO",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A",
+    "p_baja": 0.008,
+    "p_mantiene": 0.9335,
+    "p_sube": 0.0584,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "compartamos-banco",
+    "entidad": "COMPARTAMOS BANCO",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A-",
+    "p_baja": 0.0079,
+    "p_mantiene": 0.9401,
+    "p_sube": 0.052,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-arequipa",
+    "entidad": "CMAC AREQUIPA",
+    "ecr": "pcr",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.0079,
+    "p_mantiene": 0.9433,
+    "p_sube": 0.0488,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-arequipa",
+    "entidad": "CMAC AREQUIPA",
+    "ecr": "jcr",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.0078,
+    "p_mantiene": 0.9322,
+    "p_sube": 0.06,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "icbc-peru-bank-s-a",
+    "entidad": "ICBC PERU BANK S.A.",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0077,
+    "p_mantiene": 0.9835,
+    "p_sube": 0.0088,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "bbva",
+    "entidad": "BBVA",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0065,
+    "p_mantiene": 0.9618,
+    "p_sube": 0.0317,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "bbva",
+    "entidad": "BBVA",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0064,
+    "p_mantiene": 0.9615,
+    "p_sube": 0.0321,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-efectiva",
+    "entidad": "BANCO EFECTIVA",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "A-",
+    "p_baja": 0.0063,
+    "p_mantiene": 0.9409,
+    "p_sube": 0.0529,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-efectiva",
+    "entidad": "BANCO EFECTIVA",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A-",
+    "p_baja": 0.0063,
+    "p_mantiene": 0.941,
+    "p_sube": 0.0528,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-cusco",
+    "entidad": "CMAC CUSCO",
+    "ecr": "jcr",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.0055,
+    "p_mantiene": 0.9164,
+    "p_sube": 0.0781,
+    "senal": "sube"
+   },
+   {
+    "entidad_id": "cmac-cusco",
+    "entidad": "CMAC CUSCO",
+    "ecr": "pcr",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.0055,
+    "p_mantiene": 0.9303,
+    "p_sube": 0.0642,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-huancayo",
+    "entidad": "CMAC HUANCAYO",
+    "ecr": "pcr",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.005,
+    "p_mantiene": 0.9676,
+    "p_sube": 0.0274,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "scotiabank-peru",
+    "entidad": "SCOTIABANK PERU",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0049,
+    "p_mantiene": 0.9753,
+    "p_sube": 0.0199,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "interbank",
+    "entidad": "INTERBANK",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0049,
+    "p_mantiene": 0.9665,
+    "p_sube": 0.0286,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-cusco",
+    "entidad": "CMAC CUSCO",
+    "ecr": "apoyo",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.0048,
+    "p_mantiene": 0.9364,
+    "p_sube": 0.0588,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "scotiabank-peru",
+    "entidad": "SCOTIABANK PERU",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0047,
+    "p_mantiene": 0.9754,
+    "p_sube": 0.0199,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "cmac-huancayo",
+    "entidad": "CMAC HUANCAYO",
+    "ecr": "jcr",
+    "tipo": "Cajas municipales",
+    "nota": "A-",
+    "p_baja": 0.0046,
+    "p_mantiene": 0.9653,
+    "p_sube": 0.0301,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "interbank",
+    "entidad": "INTERBANK",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0043,
+    "p_mantiene": 0.9699,
+    "p_sube": 0.0258,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-de-credito",
+    "entidad": "BANCO DE CREDITO",
+    "ecr": "moodys",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0026,
+    "p_mantiene": 0.9792,
+    "p_sube": 0.0182,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-de-credito",
+    "entidad": "BANCO DE CREDITO",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0026,
+    "p_mantiene": 0.9792,
+    "p_sube": 0.0182,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "banco-de-credito",
+    "entidad": "BANCO DE CREDITO",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0026,
+    "p_mantiene": 0.9798,
+    "p_sube": 0.0176,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "citibank-del-peru",
+    "entidad": "CITIBANK DEL PERU",
+    "ecr": "pcr",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0021,
+    "p_mantiene": 0.9916,
+    "p_sube": 0.0063,
+    "senal": "mantiene"
+   },
+   {
+    "entidad_id": "citibank-del-peru",
+    "entidad": "CITIBANK DEL PERU",
+    "ecr": "apoyo",
+    "tipo": "Bancos",
+    "nota": "A+",
+    "p_baja": 0.0021,
+    "p_mantiene": 0.9916,
+    "p_sube": 0.0063,
+    "senal": "mantiene"
+   }
+  ]
+ },
+ "calibracion": {
+  "logistica": [
+   {
+    "tramo": "0-2 %",
+    "n": 572,
+    "prevista": 0.009309248251748252,
+    "observada": 0.013986013986013986
+   },
+   {
+    "tramo": "2-5 %",
+    "n": 450,
+    "prevista": 0.03191344444444444,
+    "observada": 0.03333333333333333
+   },
+   {
+    "tramo": "5-10 %",
+    "n": 203,
+    "prevista": 0.07103064039408867,
+    "observada": 0.10344827586206896
+   },
+   {
+    "tramo": "10-20 %",
+    "n": 125,
+    "prevista": 0.14463608000000003,
+    "observada": 0.192
+   },
+   {
+    "tramo": "más de 20 %",
+    "n": 132,
+    "prevista": 0.4046522727272727,
+    "observada": 0.3181818181818182
+   }
+  ],
+  "random_forest": [
+   {
+    "tramo": "0-2 %",
+    "n": 701,
+    "prevista": 0.008811098430813125,
+    "observada": 0.012838801711840228
+   },
+   {
+    "tramo": "2-5 %",
+    "n": 388,
+    "prevista": 0.032334742268041235,
+    "observada": 0.05670103092783505
+   },
+   {
+    "tramo": "5-10 %",
+    "n": 286,
+    "prevista": 0.07026828671328672,
+    "observada": 0.17132867132867133
+   },
+   {
+    "tramo": "10-20 %",
+    "n": 102,
+    "prevista": 0.12928833333333334,
+    "observada": 0.28431372549019607
+   },
+   {
+    "tramo": "más de 20 %",
+    "n": 5,
+    "prevista": 0.23070199999999996,
+    "observada": 0.2
+   }
+  ],
+  "xgboost": [
+   {
+    "tramo": "0-2 %",
+    "n": 523,
+    "prevista": 0.008913499043977055,
+    "observada": 0.009560229445506692
+   },
+   {
+    "tramo": "2-5 %",
+    "n": 252,
+    "prevista": 0.03401984126984127,
+    "observada": 0.023809523809523808
+   },
+   {
+    "tramo": "5-10 %",
+    "n": 272,
+    "prevista": 0.0722766544117647,
+    "observada": 0.058823529411764705
+   },
+   {
+    "tramo": "10-20 %",
+    "n": 297,
+    "prevista": 0.1390693602693603,
+    "observada": 0.15488215488215487
+   },
+   {
+    "tramo": "más de 20 %",
+    "n": 138,
+    "prevista": 0.2637077536231884,
+    "observada": 0.26811594202898553
+   }
+  ],
+  "mlp": [
+   {
+    "tramo": "0-2 %",
+    "n": 1102,
+    "prevista": 0.0020101179673321238,
+    "observada": 0.029945553539019964
+   },
+   {
+    "tramo": "2-5 %",
+    "n": 121,
+    "prevista": 0.03297884297520662,
+    "observada": 0.14049586776859505
+   },
+   {
+    "tramo": "5-10 %",
+    "n": 92,
+    "prevista": 0.0703425,
+    "observada": 0.13043478260869565
+   },
+   {
+    "tramo": "10-20 %",
+    "n": 68,
+    "prevista": 0.14384867647058824,
+    "observada": 0.22058823529411764
+   },
+   {
+    "tramo": "más de 20 %",
+    "n": 99,
+    "prevista": 0.41632878787878785,
+    "observada": 0.3333333333333333
+   }
+  ],
+  "gru": [
+   {
+    "tramo": "0-2 %",
+    "n": 1102,
+    "prevista": 0.0013727858439201452,
+    "observada": 0.03720508166969147
+   },
+   {
+    "tramo": "2-5 %",
+    "n": 80,
+    "prevista": 0.033676124999999994,
+    "observada": 0.075
+   },
+   {
+    "tramo": "5-10 %",
+    "n": 97,
+    "prevista": 0.07410134020618557,
+    "observada": 0.10309278350515463
+   },
+   {
+    "tramo": "10-20 %",
+    "n": 85,
+    "prevista": 0.14529882352941176,
+    "observada": 0.16470588235294117
+   },
+   {
+    "tramo": "más de 20 %",
+    "n": 118,
+    "prevista": 0.4744133050847458,
+    "observada": 0.3305084745762712
+   }
+  ]
+ }
+}

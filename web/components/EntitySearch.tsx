@@ -47,7 +47,7 @@ export default function EntitySearch({ entidades }: { entidades: Item[] }) {
         }}
         placeholder="Buscar entidad…"
         aria-label="Buscar entidad"
-        className="w-56 rounded-md border border-line bg-surface px-3 py-1.5 text-sm outline-none placeholder:text-ink-3 focus:border-accent"
+        className="w-44 rounded-md border border-line bg-surface px-3 py-1.5 text-sm outline-none placeholder:text-ink-3 focus:border-accent"
       />
       {abierto && resultados.length > 0 && (
         <ul className="card absolute right-0 z-20 mt-1 w-80 overflow-hidden p-1 shadow-lg" role="listbox">

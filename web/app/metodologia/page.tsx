@@ -11,7 +11,8 @@ const PASOS = [
   ["3. Normalización", "Las notas se convierten a una escala ordinal de 15 escalones (A+ = 15 … E- = 1). Los valores que no son categorías de riesgo (RET = clasificación retirada) se conservan y se marcan, sin asignarles un número."],
   ["4. Analítica", "Se calculan los cambios entre informes consecutivos, la matriz de transición, las discrepancias entre clasificadoras y su exigencia relativa, y la composición por sector."],
   ["5. Verificación", "La SBS publica una flecha cuando una nota sube o baja respecto al informe anterior. Cada cambio calculado se contrasta con esa flecha."],
-  ["6. Publicación", "Los resultados se exportan a archivos estáticos que alimentan este sitio (Next.js en Vercel). No hay servidor ni base de datos: todo lo que se ve es reproducible desde los archivos descargados."],
+  ["6. Predicción", "Las notas se cruzan con 945 cuadros mensuales de indicadores financieros de la SBS (solvencia, cartera, rentabilidad, eficiencia y liquidez), usando solo lo que ya se había publicado en cada fecha. Cinco modelos se comparan con una validación que avanza en el tiempo: siempre se entrena con el pasado y se prueba con el futuro."],
+  ["7. Publicación", "Los resultados se exportan a archivos estáticos que alimentan este sitio (Next.js en Vercel). No hay servidor ni base de datos: todo lo que se ve es reproducible desde los archivos descargados."],
 ];
 
 export default function Metodologia() {
@@ -97,6 +98,7 @@ export default function Metodologia() {
           <li>Las entidades se agrupan por su tipo más reciente; una financiera que se convirtió en banco aparece en su sector actual durante toda la serie.</li>
           <li>La escala ordinal permite promediar y comparar, pero la distancia entre escalones no es necesariamente uniforme: el “promedio” y la “nota de consenso” son resúmenes descriptivos.</li>
           <li>Que una entidad deje de figurar no implica un deterioro: puede deberse a fusiones, salida del mercado o al fin del contrato con la clasificadora.</li>
+          <li>La predicción cubre bancos, financieras y cajas, salvo Banco de la Nación, COFIDE y Agrobanco, que no figuran en los cuadros de indicadores. Hay pocos cambios de nota de los que aprender y no se incluyen variables macroeconómicas, así que no anticipa una crisis.</li>
           <li>Las notas reflejan la opinión de cada clasificadora y no la de la SBS. Este sitio no constituye una recomendación de inversión.</li>
         </ul>
       </Section>

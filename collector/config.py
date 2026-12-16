@@ -3,8 +3,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-RAW_HTML = DATA / "raw" / "html"
-RAW_XLS = DATA / "raw" / "xls"
+RAW = DATA / "raw"
+RAW_HTML = RAW / "html"
+RAW_XLS = RAW / "xls"
 REF = DATA / "ref"
 PROCESSED = DATA / "processed"
 WEB_DATA = ROOT / "web" / "public" / "data"

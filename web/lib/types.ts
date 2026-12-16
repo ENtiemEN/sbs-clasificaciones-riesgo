@@ -54,3 +54,42 @@ export type Meta = {
   totales: { registros: number; entidades: number; periodos: number; clasificadoras: number };
   fuentes: Record<string, string>;
 };
+
+export type Metricas = {
+  n: number;
+  macro_f1: number;
+  balanced_acc: number;
+  accuracy: number;
+  roc_auc_baja?: number | null;
+  pr_auc_baja?: number | null;
+  recall_baja?: number | null;
+  precision_baja?: number | null;
+};
+export type ResultadoModelo = Metricas & {
+  ic_macro_f1: [number, number];
+  dif_vs_base: { media: number; ic: [number, number] };
+  confusion: number[][];
+  por_tipo: Record<string, Metricas & { confusion: number[][] }>;
+};
+export type Objetivo = { clases: string[]; modelos: Record<string, ResultadoModelo>; mejor: string; frecuencias: number[] };
+export type Vigente = {
+  entidad_id: string;
+  entidad: string;
+  ecr: string;
+  tipo: string;
+  nota: string;
+  p_baja: number;
+  p_mantiene: number;
+  p_sube: number;
+  senal: "baja" | "mantiene" | "sube";
+};
+export type Prediccion = {
+  periodos_prueba: [string, string];
+  panel: { filas: number; con_objetivo: number; entidades: number; variables: number };
+  nombres: Record<string, string>;
+  cambio: Objetivo;
+  letra: Objetivo;
+  ablacion: Record<string, Metricas>;
+  importancia: { familia: string; pr_auc: number }[];
+  vigente: { origen: string; modelo: string; filas: Vigente[] };
+};
