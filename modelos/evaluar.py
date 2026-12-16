@@ -147,8 +147,11 @@ def resumen_intuitivo(R):
     def niveles(g):
         return [dict(nivel=n, desde=a, hasta=b, n=int((g["nivel"] == n).sum()), bajas=int(g.loc[g["nivel"] == n, "baja"].sum()),
                      tasa=float(g.loc[g["nivel"] == n, "baja"].mean()) if (g["nivel"] == n).any() else None) for n, a, b in NIVELES]
-    o = d.sort_values("p", ascending=False, kind="stable")["baja"].to_numpy()
-    rev = [dict(revisado=q / 100, encontrado=float(o[:round(len(o) * q / 100)].sum() / o.sum())) for q in range(0, 101, 5)]
+    def ordenadas(p):  # los casos con la misma probabilidad se reparten por igual: su orden no es información
+        return d["baja"].groupby(p).transform("mean").loc[p.sort_values(ascending=False, kind="stable").index].to_numpy()
+    o, regla = ordenadas(d["p"]), ordenadas(d["transicion_p0"])
+    rev = [dict(revisado=q / 100, encontrado=float(o[:k].sum() / o.sum()), regla=float(regla[:k].sum() / regla.sum()))
+           for q in range(0, 101, 5) for k in [round(len(o) * q / 100)]]
     ej = []
     for e, c, clase in EJEMPLOS:
         g = d[(d["entidad_id"] == e) & (d["ecr"] == c)].sort_values("periodo")

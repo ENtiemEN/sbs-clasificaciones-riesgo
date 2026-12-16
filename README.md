@@ -96,13 +96,15 @@ uv pip install -e . pytest nbformat nbconvert ipykernel
 .venv/Scripts/python -m playwright install chromium     # en Linux/Mac: .venv/bin/python
 
 # 2. Pruebas
-.venv/Scripts/python -m pytest                          # 44 pruebas
+.venv/Scripts/python -m pytest                          # 45 pruebas
 
 # 3. Dashboard en local
 cd web
 npm install
 npm run dev                                              # http://localhost:3000
 ```
+
+Para repetir los resultados con las mismas versiones: `uv pip install -r requirements-lock.txt`.
 
 Los datos ya procesados vienen en el repositorio. Para ver el dashboard **no hace falta descargar nada**.
 
@@ -203,7 +205,7 @@ clasificada), **SC** (sin clasificación) y **EP** (en proceso).
   semestre y que no haya duplicados. Si algo no cuadra, el proceso se detiene.
 - **Validación externa:** la SBS marca con una flecha cada nota que sube o baja. El programa calcula los
   cambios por su cuenta y los compara: **232 de 232** coinciden, sin falsos positivos.
-- 44 pruebas automáticas cubren la lectura, la escala, la analítica y la ausencia de fuga de datos.
+- 45 pruebas automáticas cubren la lectura, la escala, la analítica y la ausencia de fuga de datos.
 
 **Limitaciones:**
 - **2012 es un año parcial:** la serie empieza en marzo de 2012.
@@ -230,17 +232,17 @@ clasificada), **SC** (sin clasificación) y **EP** (en proceso).
 | Medio (5 % a 15 %) | 9,7 % |
 | Bajo (menos de 5 %) | 1,4 % |
 
-Revisando solo el 20 % de notas con más riesgo se encuentra el 61 % de las bajas. Se usa **XGBoost**: empata con MLP, regresión logística y GRU dentro del margen de error, y da las probabilidades más fiables.
+Revisando solo el 20 % de notas con más riesgo se encuentra el 61 % de las bajas; con una regla simple basada en la letra actual, el 47 %; al azar, el 20 %. Se usa **XGBoost**: empata con MLP, regresión logística y GRU, y entre ellos tiene el menor error de Brier, por poco.
 
-| Modelo | Macro-F1 | ROC-AUC baja | PR-AUC baja |
-|---|---|---|---|
-| Persistencia (línea base) | 0,308 | 0,500 | 0,074 |
-| Matriz de transición | 0,308 | 0,719 | 0,139 |
-| Regresión logística | 0,465 | 0,812 | 0,274 |
-| Random Forest | 0,417 | 0,812 | 0,230 |
-| XGBoost | 0,424 | 0,814 | 0,229 |
-| MLP | 0,467 | 0,798 | 0,299 |
-| GRU | 0,432 | 0,769 | 0,236 |
+| Modelo | Macro-F1 | ROC-AUC baja | PR-AUC baja | Brier (menor es mejor) |
+|---|---|---|---|---|
+| Persistencia (línea base) | 0,308 | 0,500 | 0,074 | 0,283 |
+| Matriz de transición | 0,308 | 0,719 | 0,139 | 0,240 |
+| Regresión logística | 0,465 | 0,812 | 0,274 | 0,249 |
+| Random Forest | 0,417 | 0,812 | 0,230 | 0,255 |
+| XGBoost | 0,424 | 0,814 | 0,229 | 0,241 |
+| MLP | 0,467 | 0,798 | 0,299 | 0,246 |
+| GRU | 0,432 | 0,769 | 0,236 | 0,279 |
 
 - **Fuente complementaria:** indicadores financieros mensuales de la SBS (solvencia, cartera, rentabilidad, eficiencia y liquidez), 2011–2026.
 - **Sin fuga de datos:** indicadores con 2 meses de rezago y entrenamiento solo con resultados ya conocidos en cada fecha.

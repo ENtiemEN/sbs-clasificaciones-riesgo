@@ -6613,87 +6613,108 @@
   "revision": [
    {
     "revisado": 0.0,
-    "encontrado": 0.0
+    "encontrado": 0.0,
+    "regla": 0.0
    },
    {
     "revisado": 0.05,
-    "encontrado": 0.22727272727272727
+    "encontrado": 0.22727272727272727,
+    "regla": 0.05714285714285715
    },
    {
     "revisado": 0.1,
-    "encontrado": 0.35454545454545455
+    "encontrado": 0.35454545454545455,
+    "regla": 0.18181818181818182
    },
    {
     "revisado": 0.15,
-    "encontrado": 0.4636363636363636
+    "encontrado": 0.4636363636363636,
+    "regla": 0.34363636363636363
    },
    {
     "revisado": 0.2,
-    "encontrado": 0.6090909090909091
+    "encontrado": 0.6090909090909091,
+    "regla": 0.46969696969696967
    },
    {
     "revisado": 0.25,
-    "encontrado": 0.6636363636363637
+    "encontrado": 0.6636363636363637,
+    "regla": 0.5565217391304348
    },
    {
     "revisado": 0.3,
-    "encontrado": 0.7636363636363637
+    "encontrado": 0.7636363636363637,
+    "regla": 0.5846889952153109
    },
    {
     "revisado": 0.35,
-    "encontrado": 0.8454545454545455
+    "encontrado": 0.8454545454545455,
+    "regla": 0.6290909090909091
    },
    {
     "revisado": 0.4,
-    "encontrado": 0.8636363636363636
+    "encontrado": 0.8636363636363636,
+    "regla": 0.6818181818181818
    },
    {
     "revisado": 0.45,
-    "encontrado": 0.8818181818181818
+    "encontrado": 0.8818181818181818,
+    "regla": 0.7671840354767184
    },
    {
     "revisado": 0.5,
-    "encontrado": 0.9
+    "encontrado": 0.9,
+    "regla": 0.8203030303030303
    },
    {
     "revisado": 0.55,
-    "encontrado": 0.9090909090909091
+    "encontrado": 0.9090909090909091,
+    "regla": 0.9090909090909091
    },
    {
     "revisado": 0.6,
-    "encontrado": 0.9363636363636364
+    "encontrado": 0.9363636363636364,
+    "regla": 0.9090909090909091
    },
    {
     "revisado": 0.65,
-    "encontrado": 0.9545454545454546
+    "encontrado": 0.9545454545454546,
+    "regla": 0.9272727272727272
    },
    {
     "revisado": 0.7,
-    "encontrado": 0.9636363636363636
+    "encontrado": 0.9636363636363636,
+    "regla": 0.9288401253918497
    },
    {
     "revisado": 0.75,
-    "encontrado": 0.990909090909091
+    "encontrado": 0.9939393939393939,
+    "regla": 0.9411483253588518
    },
    {
     "revisado": 0.8,
-    "encontrado": 1.0
+    "encontrado": 1.0,
+    "regla": 0.9454545454545454
    },
    {
     "revisado": 0.85,
-    "encontrado": 1.0
+    "encontrado": 1.0,
+    "regla": 0.9454545454545454
    },
    {
     "revisado": 0.9,
-    "encontrado": 1.0
+    "encontrado": 1.0,
+    "regla": 0.9454545454545454
    },
    {
     "revisado": 0.95,
-    "encontrado": 1.0
+    "encontrado": 1.0,
+    "regla": 0.9555023923444976
    },
    {
     "revisado": 1.0,
-    "encontrado": 1.0
+    "encontrado": 1.0,
+    "regla": 1.0
    }
   ],
   "ejemplos": [

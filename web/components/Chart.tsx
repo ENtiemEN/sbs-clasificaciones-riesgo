@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import ReactECharts from "echarts-for-react";
 import type { EChartsOption } from "echarts";
 
@@ -15,6 +15,8 @@ function useThemeTick() {
   }, []);
   return tick;
 }
+
+const sinCambios = () => () => {};
 
 const VAR_RE = /var\((--[\w-]+)\)/g;
 
@@ -51,8 +53,7 @@ export default function Chart({
   onClick?: (params: { data?: unknown; name?: string; seriesName?: string; value?: unknown }) => void;
 }) {
   const tick = useThemeTick();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(sinCambios, () => true, () => false);
   const resolved = useMemo(() => {
     if (!mounted) return null;
     const css = getComputedStyle(document.documentElement);

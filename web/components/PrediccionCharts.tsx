@@ -58,16 +58,18 @@ export function Importancia({ filas }: { filas: { familia: string; pr_auc: numbe
 const pct0 = (v: number) => `${Math.round(v)}%`;
 
 /** Cuántas bajas se encuentran al revisar las notas de mayor a menor riesgo. */
-export function CurvaRevision({ puntos }: { puntos: { revisado: number; encontrado: number }[] }) {
+export function CurvaRevision({ puntos }: { puntos: { revisado: number; encontrado: number; regla: number }[] }) {
   const clave = puntos.find((p) => Math.round(100 * p.revisado) === 20)!;
   const option: EChartsOption = {
-    grid: { left: 8, right: 20, top: 16, bottom: 28, containLabel: true },
+    grid: { left: 8, right: 20, top: 36, bottom: 28, containLabel: true },
+    legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 14, itemHeight: 3, textStyle: { color: "var(--ink-2)" }, data: ["Con el modelo", "Regla simple", "Al azar"] },
     tooltip: {
       ...tooltipBase,
       trigger: "axis",
       formatter: (p) => {
         const [x, y] = (p as unknown as { value: [number, number] }[])[0].value;
-        return `Revisando el <b>${pct0(x)}</b> de las notas<br/>se encuentra el <b>${pct0(y)}</b> de las bajas<br/><span style="color:var(--ink-2)">Al azar: ${pct0(x)}</span>`;
+        const regla = puntos.find((q) => Math.abs(100 * q.revisado - x) < 0.01)?.regla ?? 0;
+        return `Revisando el <b>${pct0(x)}</b> de las notas<br/>se encuentra el <b>${pct0(y)}</b> de las bajas<br/><span style="color:var(--ink-2)">Regla simple: ${pct0(100 * regla)}<br/>Al azar: ${pct0(x)}</span>`;
       },
     },
     xAxis: { type: "value", max: 100, name: "Notas revisadas, de mayor a menor riesgo", nameLocation: "middle", nameGap: 28, nameTextStyle: { color: "var(--ink-2)" }, axisLabel: { color: "var(--ink-2)", formatter: "{value}%" }, splitLine: { show: false } },
@@ -78,23 +80,32 @@ export function CurvaRevision({ puntos }: { puntos: { revisado: number; encontra
         type: "line",
         symbol: "none",
         lineStyle: { width: 2.5, color: "var(--series-1)" },
+        itemStyle: { color: "var(--series-1)" },
         data: puntos.map((p) => [100 * p.revisado, 100 * p.encontrado]),
         markPoint: {
           symbol: "circle",
           symbolSize: 11,
           itemStyle: { color: "var(--series-1)", borderColor: "var(--surface)", borderWidth: 2 },
-          label: { show: true, position: "right", distance: 10, offset: [0, 10], backgroundColor: "var(--surface)", padding: [2, 4], color: "var(--ink)", fontWeight: 600, formatter: `20% revisado:\n${pct0(100 * clave.encontrado)} encontrado` },
+          label: { show: false },
           data: [{ name: "20%", coord: [20, 100 * clave.encontrado] }],
         },
+      },
+      {
+        name: "Regla simple",
+        type: "line",
+        symbol: "none",
+        lineStyle: { width: 2, color: "var(--series-2)" },
+        itemStyle: { color: "var(--series-2)" },
+        data: puntos.map((p) => [100 * p.revisado, 100 * p.regla]),
       },
       {
         name: "Al azar",
         type: "line",
         silent: true,
-        showSymbol: true,
-        symbolSize: 0.01,
+        symbol: "none",
         lineStyle: { width: 1.5, type: "dashed", color: "var(--ink-3)" },
-        data: [[0, 0], { value: [70, 70], label: { show: true, position: "bottom", offset: [26, 8], color: "var(--ink-2)", formatter: "Al azar" } }, [100, 100]],
+        itemStyle: { color: "var(--ink-3)" },
+        data: [[0, 0], [100, 100]],
       },
     ],
   };

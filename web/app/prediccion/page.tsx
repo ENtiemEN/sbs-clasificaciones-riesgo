@@ -4,6 +4,7 @@ import { COLOR_NIVEL, RANGO_NIVEL } from "@/lib/riesgo";
 import { etiquetaPeriodo } from "@/lib/scale";
 import CasosReales from "@/components/CasosReales";
 import { ComparaModelos, CurvaRevision, Importancia } from "@/components/PrediccionCharts";
+import ModelosResumen from "@/components/ModelosResumen";
 import Vigilar from "@/components/Vigilar";
 import { PageHeader, Section, td, th } from "@/components/ui";
 
@@ -35,12 +36,20 @@ export default function PaginaPrediccion() {
   const ids = Object.keys(c.modelos);
   const niveles = [...r.niveles].reverse();
   const tope = Math.max(...niveles.map((x) => x.tasa));
-  const encontrado = r.revision.find((x) => Math.round(100 * x.revisado) === 20)!.encontrado;
+  const revision20 = r.revision.find((x) => Math.round(100 * x.revisado) === 20)!;
+  const comparados = ids
+    .filter((m) => !BASES.includes(m))
+    .map((m) => {
+      const [baja, ...resto] = c.modelos[m].confusion;
+      return { nombre: d.nombres[m], bajas: baja[0], falsas: resto.reduce((a, f) => a + f[0], 0), elegido: m === v.modelo };
+    })
+    .sort((a, b) => b.bajas - a.bajas);
+  const totalBajas = uso.confusion[0].reduce((a, b) => a + b, 0);
   return (
     <div className="space-y-6">
       <PageHeader
         titulo={`${r.vigente.Alto} de ${v.filas.length} notas tienen riesgo alto de bajar en 12 meses`}
-        bajada={`Estimación desde ${etiquetaPeriodo(v.origen)} para bancos, financieras y cajas, según el historial de cada nota y los indicadores financieros que publica la SBS. Incluso con riesgo alto, lo más probable es que la nota se mantenga.`}
+        bajada={`Estimación desde ${etiquetaPeriodo(v.origen)} para bancos, financieras y cajas, con datos de la SBS. Incluso con riesgo alto, lo más probable es que la nota se mantenga.`}
       />
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -55,12 +64,20 @@ export default function PaginaPrediccion() {
         ))}
       </div>
 
-      <Section titulo="¿A quién vigilar?" nota="Probabilidad de que la nota cambie en 12 meses. Una fila por entidad y clasificadora; pulsa una para ver su historia. Ejercicio académico, no es una recomendación de inversión.">
+      <Section
+        titulo={`Cinco modelos comparados: se usa ${d.nombres[v.modelo]}`}
+        nota="Empata con los mejores y, entre ellos, tiene el menor error de probabilidad, por poco."
+      >
+        <ModelosResumen filas={comparados} total={totalBajas} />
+        <p className="mt-4 text-[13px] text-ink-2">{d.nombres[v.modelo]} avisa más: encuentra más bajas, con más falsas alarmas. Por eso se muestran niveles de riesgo y no un sí o no.</p>
+      </Section>
+
+      <Section titulo="¿A quién vigilar?" nota="Probabilidad de cambio en 12 meses. Pulsa una fila para ver su historia. Ejercicio académico, no es una recomendación de inversión.">
         <Vigilar filas={v.filas} />
       </Section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section titulo="¿Se puede confiar en los niveles?" nota={`Se probó con ${uso.n.toLocaleString("es-PE")} casos de ${etiquetaPeriodo(d.periodos_prueba[0])} a ${etiquetaPeriodo(d.periodos_prueba[1])} que el modelo no había visto. Esto es lo que pasó de verdad.`}>
+        <Section titulo="¿Se puede confiar en los niveles?" nota={`Lo que pasó en ${uso.n.toLocaleString("es-PE")} casos que el modelo no había visto (${etiquetaPeriodo(d.periodos_prueba[0])} a ${etiquetaPeriodo(d.periodos_prueba[1])}).`}>
           <div className="space-y-5 pt-2">
             {niveles.map((x) => (
               <div key={x.nivel}>
@@ -74,7 +91,7 @@ export default function PaginaPrediccion() {
             ))}
           </div>
         </Section>
-        <Section titulo={`Revisando 1 de cada 5 notas se encuentra el ${pct(encontrado)} de las bajas`} nota="Si se revisan primero las notas que el modelo marca con más riesgo, se encuentran muchas más bajas que eligiendo al azar.">
+        <Section titulo={`Revisando 1 de cada 5 notas se encuentra el ${pct(revision20.encontrado)} de las bajas`} nota={`Con una regla simple, basada en la letra actual, el ${pct(revision20.regla)}. Al azar, el 20%.`}>
           <CurvaRevision puntos={r.revision} />
         </Section>
       </div>
@@ -84,10 +101,10 @@ export default function PaginaPrediccion() {
       </Section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section titulo="¿En qué se fija el modelo?" nota="Cuánto empeora la detección de bajas si se desordena cada tipo de información. Cerca de cero: casi no la necesita.">
+        <Section titulo="¿En qué se fija el modelo?" nota="Cuánto empeora al quitarle cada tipo de información. Cerca de cero: casi no la necesita.">
           <Importancia filas={d.importancia.map((x) => ({ ...x, familia: FAMILIA[x.familia] ?? x.familia }))} />
         </Section>
-        <Section titulo="¿Dónde avisa mejor?" nota="Bajas ocurridas que el modelo había marcado con riesgo medio o alto, por tipo de entidad.">
+        <Section titulo="¿Dónde avisa mejor?" nota="Bajas que el modelo había marcado con riesgo medio o alto.">
           <div className="space-y-5 pt-2">
             {r.tipos.map((t) => (
               <div key={t.tipo}>
@@ -97,29 +114,26 @@ export default function PaginaPrediccion() {
             ))}
           </div>
           <p className="mt-5 text-[13px] leading-relaxed text-ink-2">
-            En bancos se escapa la mitad: casi nunca bajan y hay pocos casos de los que aprender. Para lograr esta cobertura, el modelo marca cerca de la mitad de todas las notas.
+            En bancos se escapa la mitad: casi nunca bajan. Para lograr esta cobertura, el modelo marca cerca de la mitad de las notas.
           </p>
         </Section>
       </div>
 
       <details className="group">
         <summary className="card cursor-pointer px-5 py-4 text-[15px] font-semibold">
-          Detalle técnico: comparación de los cinco modelos y métricas
+          Detalle técnico: todas las métricas
         </summary>
         <div className="mt-6 space-y-6">
-          <p className="max-w-3xl text-sm leading-relaxed text-ink-2">
-            Todos los modelos superan a suponer que nada cambia. {d.nombres[c.mejor]} tiene el macro-F1 más alto, pero su ventaja sobre otros tres cae dentro del margen de error. Entre los empatados se usa {d.nombres[v.modelo]}, porque sus probabilidades son las que mejor coinciden con lo que ocurre.
-          </p>
-        <Section titulo="Comparación de modelos" nota="Macro-F1: promedio del acierto en bajas, permanencias y subidas, con el mismo peso para cada una. La línea es el intervalo del 95%. En gris, las referencias sin aprendizaje automático.">
+        <Section titulo="Cuatro modelos empatan" nota="Macro-F1: acierto en bajas, permanencias y subidas por igual. La línea es el margen de error (95%). En gris, las reglas sin aprendizaje.">
           <ComparaModelos filas={ids.map((m) => ({ nombre: d.nombres[m], f1: c.modelos[m].macro_f1, ic: c.modelos[m].ic_macro_f1, base: BASES.includes(m) }))} />
         </Section>
-      <Section titulo="Resultados por modelo" nota="Macro-F1: promedio del acierto en las tres clases. ROC-AUC: qué tan bien ordena el riesgo (0.5 es azar; 1, perfecto). PR-AUC: calidad de los avisos de baja (el azar daría 0.07). La exactitud se muestra solo como referencia: repetir siempre la nota actual logra una exactitud alta sin anticipar ningún cambio.">
+      <Section titulo="Resultados por modelo" nota="ROC-AUC: qué tan bien ordena el riesgo (azar: 0.5). PR-AUC: calidad de los avisos de baja (azar: 0.07). Error de Brier: fallo de las probabilidades (menor es mejor). La exactitud engaña: decir siempre «no cambia» logra 86%.">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr>
                 <th className={th}>Modelo</th>
-                {["Macro-F1", "Exactitud balanceada", "ROC-AUC baja", "PR-AUC baja", "Bajas detectadas", "Avisos de baja correctos", "Exactitud"].map((x) => <th key={x} className={`${th} text-right`}>{x}</th>)}
+                {["Macro-F1", "Exactitud balanceada", "ROC-AUC baja", "PR-AUC baja", "Bajas detectadas", "Avisos de baja correctos", "Error de Brier", "Exactitud"].map((x) => <th key={x} className={`${th} text-right`}>{x}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -128,7 +142,7 @@ export default function PaginaPrediccion() {
                 return (
                   <tr key={m} className={m === v.modelo ? "font-semibold" : ""}>
                     <td className={td}>{d.nombres[m]}</td>
-                    {[n(r.macro_f1), n(r.balanced_acc), n(r.roc_auc_baja), n(r.pr_auc_baja), pct(r.recall_baja), pct(r.precision_baja), pct(r.accuracy)].map((x, j) => <td key={j} className={`${td} text-right num`}>{x}</td>)}
+                    {[n(r.macro_f1), n(r.balanced_acc), n(r.roc_auc_baja), n(r.pr_auc_baja), pct(r.recall_baja), pct(r.precision_baja), n(r.brier), pct(r.accuracy)].map((x, j) => <td key={j} className={`${td} text-right num`}>{x}</td>)}
                   </tr>
                 );
               })}

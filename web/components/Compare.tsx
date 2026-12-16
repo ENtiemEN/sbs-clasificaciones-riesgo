@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import RatingTimeline from "./RatingTimeline";
 import type { Serie } from "@/lib/series";
 import { ECR_NOMBRE, ECR_ORDEN, notaDeRango, RANGO, sectorCorto } from "@/lib/scale";
@@ -14,26 +14,31 @@ export type EntCompare = {
 };
 
 const MAX = 4;
+const INICIALES = ["mibanco", "banco-falabella", "banco-ripley", "alfin-banco"];
+const sinCambios = () => () => {};
 
 export default function Compare({ entidades, periodos }: { entidades: EntCompare[]; periodos: string[] }) {
-  const [sel, setSel] = useState<string[]>([]);
-  const [fuente, setFuente] = useState<string>("consenso");
+  const [selElegida, setSel] = useState<string[] | null>(null);
+  const [fuenteElegida, setFuente] = useState<string | null>(null);
   const [q, setQ] = useState("");
 
-  // Estado en la URL para poder compartir la vista.
+  // Estado en la URL para poder compartir la vista: manda lo elegido aquí; si no, lo que trae el enlace.
+  const url = useSyncExternalStore(sinCambios, () => window.location.search, () => "");
+  const deUrl = useMemo(() => {
+    const u = new URLSearchParams(url);
+    const existe = (id: string) => entidades.some((e) => e.id === id);
+    const ids = (u.get("e") ?? "").split(",").filter(existe).slice(0, MAX);
+    return { sel: ids.length ? ids : INICIALES.filter(existe), fuente: u.get("f") || "consenso" };
+  }, [url, entidades]);
+  const sel = selElegida ?? deUrl.sel;
+  const fuente = fuenteElegida ?? deUrl.fuente;
   useEffect(() => {
-    const u = new URLSearchParams(window.location.search);
-    const ids = (u.get("e") ?? "").split(",").filter((id) => entidades.some((e) => e.id === id)).slice(0, MAX);
-    setSel(ids.length ? ids : ["mibanco", "banco-falabella", "banco-ripley", "alfin-banco"].filter((id) => entidades.some((e) => e.id === id)));
-    const f = u.get("f");
-    if (f) setFuente(f);
-  }, [entidades]);
-  useEffect(() => {
+    if (!selElegida && !fuenteElegida) return;
     const u = new URL(window.location.href);
     u.searchParams.set("e", sel.join(","));
     u.searchParams.set("f", fuente);
     window.history.replaceState(null, "", u);
-  }, [sel, fuente]);
+  }, [sel, fuente, selElegida, fuenteElegida]);
 
   const byId = useMemo(() => new Map(entidades.map((e) => [e.id, e])), [entidades]);
   const sugerencias = q.trim()

@@ -105,3 +105,10 @@ def test_niveles_de_riesgo_cubren_toda_la_prueba():
     assert sum(x["n"] for x in N) == C["n"] and sum(x["bajas"] for x in N) == sum(C["confusion"][0])
     assert sum(R["resumen"]["vigente"].values()) == len(R["vigente"]["filas"])
     assert [x["tasa"] for x in N] == sorted(x["tasa"] for x in N)
+
+
+def test_revision_supera_a_la_regla_simple_y_al_azar():
+    R = json.loads((SALIDA / "resultados.json").read_text(encoding="utf-8"))["resumen"]["revision"]
+    x = next(r for r in R if round(100 * r["revisado"]) == 20)
+    assert x["encontrado"] > x["regla"] > x["revisado"]
+    assert R[-1]["encontrado"] == R[-1]["regla"] == 1

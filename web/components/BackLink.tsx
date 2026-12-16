@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV } from "./NavLinks";
 
@@ -19,16 +19,20 @@ export function RouteTracker() {
   return null;
 }
 
+const sinCambios = () => () => {};
+const leePrevia = () => {
+  try {
+    return sessionStorage.getItem(CLAVE);
+  } catch {
+    return null;
+  }
+};
+
 /** "← Volver": regresa a la página anterior del sitio o, si se entró directo, a la sección madre. */
 export default function BackLink() {
   const path = usePathname();
   const router = useRouter();
-  const [previa, setPrevia] = useState<string | null>(null);
-  useEffect(() => {
-    try {
-      setPrevia(sessionStorage.getItem(CLAVE));
-    } catch {}
-  }, [path]);
+  const previa = useSyncExternalStore(sinCambios, leePrevia, () => null);
 
   if (path === "/") return null;
   const madre = path.startsWith("/entidad/") ? "/entidades" : "/";

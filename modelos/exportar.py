@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 import matplotlib
+import matplotlib.lines
 import matplotlib.patches
 import matplotlib.ticker
 
@@ -13,7 +14,7 @@ import numpy as np
 
 from collector.config import WEB_DATA
 
-from .evaluar import BASES, ML, SALIDA
+from .evaluar import BASES, ML, SALIDA, resumen_intuitivo
 
 TINTA, GRIS, AZUL, CLARO, NARANJA = "#191919", "#5f5f5f", "#1757ac", "#b9b9b6", "#f47230"
 ORDEN = BASES + ML
@@ -135,10 +136,15 @@ def figuras_intuitivas(R):
     fig, ax = plt.subplots(figsize=(5.4, 3.3))
     x, y = [100 * r["revisado"] for r in S["revision"]], [100 * r["encontrado"] for r in S["revision"]]
     ax.plot([0, 100], [0, 100], color="#8a8a8a", lw=1.5, ls=(0, (4, 3))); ax.plot(x, y, color=AZUL, lw=2.4)
+    ax.plot(x, [100 * r["regla"] for r in S["revision"]], color=NARANJA, lw=1.8)
     k = x.index(20); ax.plot([20, 20], [0, y[k]], color=TINTA, lw=.8); ax.plot([0, 20], [y[k], y[k]], color=TINTA, lw=.8)
     ax.plot(20, y[k], "o", ms=9, color=AZUL, mec="white", mew=1.5)
-    ax.annotate(f"Revisando el 20 %\nse encuentra el {y[k]:.0f} %", (20, y[k]), xytext=(23, y[k] + 1), va="top", fontsize=10.5, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1.5))
-    ax.text(66, 56, "Eligiendo al azar", color=GRIS, fontsize=9.5); ax.text(62, 88, "Con el modelo", color=AZUL, fontsize=9.5, va="top")
+    g = 100 * S["revision"][k]["regla"]; ax.plot(20, g, "o", ms=7, color=NARANJA, mec="white", mew=1.5)
+    ax.text(17, y[k] + 3, f"{y[k]:.0f} %", ha="right", fontsize=12, fontweight="bold", color=AZUL)
+    ax.text(22.5, g - 2, f"{g:.0f} %", va="top", fontsize=12, fontweight="bold", color="#b84a12")
+    ax.legend(handles=[matplotlib.lines.Line2D([], [], color=c, lw=2, ls=s, label=t) for c, s, t in
+                       ((AZUL, "-", "Con el modelo"), (NARANJA, "-", "Regla simple: letra actual"), ("#8a8a8a", "--", "Al azar"))],
+              frameon=False, loc="lower right", fontsize=9, labelcolor=GRIS)
     ax.set_xlim(0, 100); ax.set_ylim(0, 102); ax.set_xlabel("% de notas revisadas, de mayor a menor riesgo"); ax.set_ylabel("% de bajas encontradas")
     ax.grid(color="#eeeeee", lw=.8); limpio(ax); _guarda(fig, "revision")
     # Ejemplos: dos gráficos alineados por entidad
@@ -187,8 +193,8 @@ def _macros_resumen(R):
         k = x["nivel"]
         m.update({f"Niv{k}": pct(x["tasa"]), f"Niv{k}N": x["n"], f"Niv{k}B": x["bajas"], f"Niv{k}Uno": uno_de(x["tasa"]), f"Hoy{k}": S["vigente"][k]})
     tot = sum(x["bajas"] for x in S["niveles"]); al = sum(x["bajas"] for x in S["niveles"][1:]); casos = sum(x["n"] for x in S["niveles"])
-    r = {round(100 * q["revisado"]): q["encontrado"] for q in S["revision"]}
-    m.update(RevVeinte=pct(r[20], 0), BajasTot=tot, BajasAlerta=al, PctAlerta=pct(sum(x["n"] for x in S["niveles"][1:]) / casos, 0), PctBajasAlerta=pct(al / tot, 0))
+    r = {round(100 * q["revisado"]): q for q in S["revision"]}
+    m.update(RevVeinte=pct(r[20]["encontrado"], 0), ReglaVeinte=pct(r[20]["regla"], 0), BajasTot=tot, BajasAlerta=al, PctAlerta=pct(sum(x["n"] for x in S["niveles"][1:]) / casos, 0), PctBajasAlerta=pct(al / tot, 0))
     return m
 
 
@@ -213,7 +219,8 @@ def latex(R):
                VigDifhi=n(C["modelos"][R["vigente"]["modelo"]]["dif_vs_base"]["ic"][1]),
                Vig=N[R["vigente"]["modelo"]], VigRecall=pct(C["modelos"][R["vigente"]["modelo"]]["recall_baja"], 0),
                VigPrec=pct(C["modelos"][R["vigente"]["modelo"]]["precision_baja"], 0), VigN=len(R["vigente"]["filas"]),
-               VigROC=n(C["modelos"][R["vigente"]["modelo"]]["roc_auc_baja"]),
+               VigBrier=n(C["modelos"][R["vigente"]["modelo"]]["brier"]), TransBrier=n(C["modelos"]["transicion"]["brier"]),
+               MejorBrier=n(mej["brier"]), VigROC=n(C["modelos"][R["vigente"]["modelo"]]["roc_auc_baja"]),
                PruebaN=f"{int(mej['n']):,}".replace(",", "."), BarF=n(R["etiquetas_barajadas"]["macro_f1"]), BarROC=n(R["etiquetas_barajadas"]["roc_auc_baja"]),
                LetraMejor=N[L["mejor"]], LetraMejorF=n(L["modelos"][L["mejor"]]["macro_f1"]), LetraBaseF=n(L["modelos"]["persistencia"]["macro_f1"]),
                LetraBaseAcc=pct(L["modelos"]["persistencia"]["accuracy"]),
@@ -224,7 +231,7 @@ def latex(R):
         (SALIDA / f"tabla_{nombre}.tex").write_text("".join(" & ".join(f) + r" \\" + "\n" for f in filas), encoding="utf-8")
     neg = lambda m, o, s: rf"\textbf{{{s}}}" if m == o["mejor"] else s
     tabla("cambio", [[neg(m, C, N[m]), neg(m, C, n(r["macro_f1"])), f"[{n(r['ic_macro_f1'][0])}; {n(r['ic_macro_f1'][1])}]", n(r["balanced_acc"]),
-                      n(r["roc_auc_baja"]), n(r["pr_auc_baja"]), n(r["roc_auc_sube"]), n(r["pr_auc_sube"]), n(r["accuracy"])]
+                      n(r["roc_auc_baja"]), n(r["pr_auc_baja"]), n(r["roc_auc_sube"]), n(r["pr_auc_sube"]), n(r["accuracy"]), n(r["brier"])]
                      for m in ORDEN for r in [C["modelos"][m]]])
     tabla("letra", [[neg(m, L, N[m]), neg(m, L, n(r["macro_f1"])), f"[{n(r['ic_macro_f1'][0])}; {n(r['ic_macro_f1'][1])}]", n(r["balanced_acc"]), n(r["accuracy"])]
                     for m in ORDEN for r in [L["modelos"][m]]])
@@ -252,5 +259,7 @@ def web(R):
 
 def todo():
     R = json.loads((SALIDA / "resultados.json").read_text(encoding="utf-8"))
+    R["resumen"] = resumen_intuitivo(R)
+    (SALIDA / "resultados.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
     figuras(R); figuras_intuitivas(R); latex(R); web(R)
     print("Figuras, tablas LaTeX y JSON de la web actualizados.")

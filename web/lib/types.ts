@@ -60,6 +60,7 @@ export type Metricas = {
   macro_f1: number;
   balanced_acc: number;
   accuracy: number;
+  brier?: number | null;
   roc_auc_baja?: number | null;
   pr_auc_baja?: number | null;
   recall_baja?: number | null;
@@ -95,7 +96,7 @@ export type Prediccion = {
   vigente: { origen: string; modelo: string; filas: Vigente[] };
   resumen: {
     niveles: { nivel: NivelRiesgo; n: number; bajas: number; tasa: number }[];
-    revision: { revisado: number; encontrado: number }[];
+    revision: { revisado: number; encontrado: number; regla: number }[];
     ejemplos: { entidad_id: string; entidad: string; ecr: string; clase: "acierto" | "fallo"; puntos: { periodo: string; p: number; nota: string; rango: number; bajo: boolean }[] }[];
     tipos: { tipo: string; n: number; bajas: number; en_alerta: number }[];
     vigente: Record<NivelRiesgo, number>;
